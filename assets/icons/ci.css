@@ -1,0 +1,43 @@
+/* CHOSING© — iconografia aplicada no site. Tamanhos fixos da grade (16/20/24/32/48); currentColor herdado do texto. */
+svg.ci{display:inline-block;width:1em;height:1em;flex:none;vertical-align:middle;overflow:visible;fill:currentColor;stroke:none}
+html body svg.ci.ci--16:not(#a):not(#b):not(#c):not(#d):not(#e){width:16px;height:16px;min-width:16px}
+html body svg.ci.ci--20:not(#a):not(#b):not(#c):not(#d):not(#e){width:20px;height:20px;min-width:20px}
+html body svg.ci.ci--24:not(#a):not(#b):not(#c):not(#d):not(#e){width:24px;height:24px;min-width:24px}
+html body svg.ci.ci--32:not(#a):not(#b):not(#c):not(#d):not(#e){width:32px;height:32px;min-width:32px}
+html body svg.ci.ci--48:not(#a):not(#b):not(#c):not(#d):not(#e){width:48px;height:48px;min-width:48px}
+.ci-wrap{display:inline-flex;align-items:center;gap:.4em}
+/* estado ativo/selecionado → Sólido (dois <use> no mesmo ícone) */
+svg.ci .ci-s{display:none}
+[aria-selected="true"]>svg.ci .ci-s,[aria-pressed="true"]>svg.ci .ci-s,.ci-on>svg.ci .ci-s{display:inline}
+[aria-selected="true"]>svg.ci .ci-o,[aria-pressed="true"]>svg.ci .ci-o,.ci-on>svg.ci .ci-o{display:none}
+/* cores que antes vinham de stroke no próprio svg */
+.careers-bar__search>svg.ci{color:#4a4a4a}
+.careers-bar__area-btn>svg.ci{color:#6b6b6b}
+.careers-bar__menu svg.ci.area-ic{color:#6b6b6b;transition:color .15s}
+.careers-bar__menu button:hover svg.ci.area-ic,.careers-bar__menu button[aria-selected="true"] svg.ci.area-ic{color:#0a0a0a}
+svg.ci.careers-job__arrow{color:#0a0a0a}
+html body .footer__col a>svg.ci.arrow,html body a>svg.ci.arrow{color:inherit}
+/* seletor de idioma: chevron no lugar do caret em CSS (mesma rotação ao abrir) */
+html body svg.ci.nav__lang-caret{border:0;transform:none;opacity:.7;transition:transform .2s}
+html body .nav__lang-btn[aria-expanded="true"] svg.ci.nav__lang-caret{transform:rotate(180deg)}
+/* botão do menu: menu ↔ fechar */
+html body .nav__mb-i.ci-mb{position:relative;display:block;width:24px;height:24px;gap:0}
+.ci-mb>svg.ci{position:absolute;left:0;top:0;transition:opacity .2s ease,transform .3s var(--ease-out,cubic-bezier(.2,.7,.2,1))}
+.ci-mb>.ci-mb__x{opacity:0;transform:rotate(-45deg)}
+.nav__mb-btn[aria-expanded="true"] .ci-mb>.ci-mb__o{opacity:0;transform:rotate(45deg)}
+.nav__mb-btn[aria-expanded="true"] .ci-mb>.ci-mb__x{opacity:1;transform:none}
+/* movimento: setas translateX(3px) .42s; link externo translate(2px,-2px) */
+html .tlink__i.ci,html .b-gen__ar.ci,html .pq__ar.ci,html .ft__arr.ci,html .mo__box-ar.ci,html .b-acc__cta svg.ci,html .mo .mo__lk--lg .mo__ar.ci,html .sc-arr,html .sc-more i,html svg.ci.careers-job__arrow,html .pj-i__ar{transition:transform .42s var(--hv-ease,cubic-bezier(.2,.7,.2,1))}
+html body .tlink:hover .tlink__i,html body .b-gen__btn:hover .b-gen__ar,html body .pq__card:hover .pq__ar,html body .ft__box:hover .ft__arr,html body .mo__box:hover .mo__box-ar,html body .b-acc__cta:hover svg.ci{transform:translateX(3px)}
+@media (hover:hover) and (pointer:fine){html body .mo .mo__lk--lg:hover .mo__ar{transform:translateX(3px)}}
+html body .sc.is-h .sc-arr,html body .sc.is-h .sc-more i{transform:translateX(3px)}
+html body .careers-job:hover .careers-job__arrow,html body .pj-i:hover .pj-i__ar{transform:translate(2px,-2px)}
+.pj-i__ar{display:inline-flex;align-items:center}
+.sc-arr,.sc-more i{display:inline-flex;vertical-align:middle}
+/* envio do modal: loader Pixel (8 quadrados) acendendo em sequência */
+@property --ci-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+svg.ci-load{-webkit-mask:conic-gradient(from var(--ci-a),#000 0 70%,rgba(0,0,0,.25) 70%);mask:conic-gradient(from var(--ci-a),#000 0 70%,rgba(0,0,0,.25) 70%);animation:ci-load 1s steps(8) infinite}
+@keyframes ci-load{to{--ci-a:360deg}}
+.lead-modal__submit .ci-load{margin-left:.5em}
+.lead-done__ok{display:block;margin:0 0 16px}
+@media (prefers-reduced-motion:reduce){svg.ci-load{animation:none}.ci-mb>svg.ci{transition:none}}

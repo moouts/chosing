@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preload" href="assets/c-anim-v6.png" as="image" fetchpriority="high" />
+<title>Infrajus — CHOSING© DEPT. ❘ Digital Engineering AI First</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"></noscript>
+<style id="intro-critical">
+html.intro-lock,html.intro-lock body{overflow:hidden!important;height:100%}
+#intro-loader{position:fixed;inset:0;z-index:100000;background:#000;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .6s cubic-bezier(.4,0,.2,1);will-change:opacity}
+#intro-loader canvas{display:block;width:min(38vmin,340px);aspect-ratio:1;opacity:0;transition:opacity .3s ease}
+#intro-loader.intro-ready canvas{opacity:1}
+#intro-loader.intro-hide{opacity:0;pointer-events:none}
+</style>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="case.css" />
+<link rel="stylesheet" href="case-cta.css" />
+<script src="image-slot.js" defer></script>
+<link rel="icon" type="image/png" href="assets/favicon-light.png" media="(prefers-color-scheme: light)" />
+<link rel="icon" type="image/png" href="assets/favicon-dark.png" media="(prefers-color-scheme: dark)" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<script src="lead-config.js"></script>
+</head>
+<body>
+
+<!-- ================ INTRO LOADING SCREEN ================ -->
+<div id="intro-loader" role="status" aria-label="Carregando"><canvas aria-hidden="true"></canvas></div>
+<script src="intro-c.js?v=6"></script>
+
+<!-- ================ NAV ================ -->
+<nav class="nav nav--blend" id="nav">
+  <a class="nav__logo" href="index.html">
+    <img src="assets/chosing-logo.png" alt="CHOSING" decoding="async" />
+  </a>
+  <div class="nav__links">
+    <a href="about.html">Sobre</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="careers.html">Trabalhe conosco</a>
+    <a href="contato.html">Suporte</a>
+  </div>
+</nav>
+<div class="nav-aux">
+  <div class="nav__lang" id="nav-lang">
+    <button class="nav__lang-btn" id="nav-lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+      <span class="nav__lang-current">PT-BR</span>
+      <span class="nav__lang-caret" aria-hidden="true"></span>
+    </button>
+    <ul class="nav__lang-menu" role="listbox" aria-label="Idioma">
+      <li class="nav__lang-head" aria-hidden="true">Idioma</li>
+      <li><button type="button" data-lang="pt-BR" role="option" aria-selected="true"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-br"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-br)"><rect width="26" height="17" fill="#1E8A4C"/><path d="M13 2.4 23 8.5 13 14.6 3 8.5Z" fill="#FFD22E"/><circle cx="13" cy="8.5" r="2.9" fill="#16327F"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">PT-BR</span></button></li>
+      <li><button type="button" data-lang="en-US" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-us"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-us)"><rect width="26" height="17" fill="#ffffff"/><g fill="#B22234"><rect width="26" height="2.43"/><rect y="4.86" width="26" height="2.43"/><rect y="9.71" width="26" height="2.43"/><rect y="14.57" width="26" height="2.43"/></g><rect width="11" height="9.71" fill="#3C3B6E"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">EN-US</span></button></li>
+      <li><button type="button" data-lang="es-ES" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-es"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-es)"><rect width="26" height="17" fill="#C60B1E"/><rect y="4.25" width="26" height="8.5" fill="#FFC400"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">ES-ES</span></button></li>
+      <li><button type="button" data-lang="it-IT" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-it"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-it)"><rect width="8.67" height="17" fill="#008C45"/><rect x="8.67" width="8.67" height="17" fill="#ffffff"/><rect x="17.34" width="8.66" height="17" fill="#CD212A"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">IT-IT</span></button></li>
+      <li><button type="button" data-lang="fr-FR" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-fr"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-fr)"><rect width="8.67" height="17" fill="#0055A4"/><rect x="8.67" width="8.67" height="17" fill="#ffffff"/><rect x="17.34" width="8.66" height="17" fill="#EF4135"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">FR-FR</span></button></li>
+    </ul>
+  </div>
+  <a href="#contato" class="nav__cta" data-open-lead>
+    Agendar reunião
+  </a>
+</div>
+
+<!-- ================ CASE ================ -->
+<main class="case" id="case">
+
+  <!-- HERO — o retângulo cinza é um PLACEHOLDER de imagem. Para preencher,
+       insira uma imagem como primeiro filho da .case-hero:
+       <img class="case-hero__img" src="assets/SUA-IMAGEM.jpg" alt=""> -->
+  <section class="case-hero">
+    <img class="case-hero__img" src="assets/infrajus-hero.png" alt="Aplicativo Infrajus aberto em um smartphone" />
+    <div class="case-hero__inner">
+      <span class="case-hero__eyebrow reveal">SaaS Jurídico</span>
+      <h1 class="case-hero__title reveal reveal--delay-1">Infrajus</h1>
+    </div>
+  </section>
+
+  <!-- METADADOS + SOBRE -->
+  <section class="case-body">
+    <aside class="case-meta reveal">
+      <div class="case-meta__item">
+        <span class="case-meta__label">Projeto selecionado</span>
+        <span class="case-meta__value">Infrajus</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Abordagem</span>
+        <span class="case-meta__value">Software as a service (SaaS) jurídico para nicho de direito de trânsito</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Tipo</span>
+        <span class="case-meta__value">Plataforma SaaS multi-tenant</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Fundação técnica</span>
+        <span class="case-meta__value">AIT, JARI, CETRAN, DETRAN</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Frente</span>
+        <span class="case-meta__value">B2B</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Escopo</span>
+        <span class="case-meta__value">End-to-end, do desenvolvimento ao onboarding</span>
+      </div>
+    </aside>
+
+    <div class="case-main">
+      <div class="case-about reveal reveal--delay-1">
+        <span class="case-about__label">Sobre</span>
+        <p class="case-about__text">A Infrajus é uma plataforma SaaS de gestão para escritórios de advocacia especializados em direito de trânsito. Construímos o sistema ao lado do time fundador, da arquitetura de dados à operação, com uma diretriz clara: nada de ERP genérico adaptado. Cada tela, cada campo e cada fluxo foi desenhado para o dia a dia de quem trabalha com multas, recursos administrativos, suspensão e cassação de CNH.</p>
+        <p class="case-about__text">A base do produto é a verticalização. O sistema entende AIT, JARI, CETRAN, prazo de defesa prévia e pontuação da CNH como entidades de primeira classe, não como campos genéricos de texto. Sobre essa fundação, integramos captação automática de multas diretamente do DETRAN por raspagem autorizada, com snapshot histórico que preserva o estado de cada infração em qualquer data. Escritórios deixam de consultar o portal cliente por cliente e passam a receber atualizações por padrão.</p>
+        <p class="case-about__text">A arquitetura multi-tenant garante que cada escritório opere em ambiente isolado, com seus próprios clientes, processos, financeiro e usuários. A mesma plataforma serve carteiras de cinquenta a cinco mil clientes ativos sem perda de performance. Camadas adicionais cobrem geração de documentos em massa a partir de modelos do escritório, integração financeira para boletos e Pix, controle de acesso por papel e relatórios profissionais prontos para envio ao cliente final.</p>
+      </div>
+
+      <!-- GALERIA — cada retângulo é um PLACEHOLDER de imagem. Para preencher,
+           troque a <div class="case-shot"> por:
+           <img class="case-shot" src="assets/SUA-IMAGEM.jpg" alt=""> -->
+      <div class="case-gallery">
+        <div class="case-shot reveal"><span class="case-shot__note">Imagem do projeto</span></div>
+        <img class="case-shot reveal" src="assets/infrajus-headline.png" alt="Defesa prévia, Jari e CETRAN na palma da mão." />
+        <img class="case-shot reveal" src="assets/infrajus-mockup2.jpg" alt="Tela do produto Infrajus" />
+        <img class="case-shot reveal" src="assets/infrajus-mockup3.png" alt="Tela de clientes do produto Infrajus" />
+        <img class="case-shot reveal" src="assets/infrajus-mockup4.png" alt="App Infrajus de autos de infração em uso" />
+        <video class="case-shot reveal" src="assets/infrajus-gallery-loop.mp4" autoplay loop muted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="Animação do produto Infrajus"></video>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-cta" data-screen-label="CTA Demonstração">
+<div class="case-cta__col reveal">
+<span class="case-also__eyebrow">Demonstração</span>
+<h2 class="case-cta__title">Sua operação em<br>um sistema só.</h2>
+<p class="case-cta__sub">Em 30 minutos, mostramos como um sistema feito para a sua operação, com a sua marca e IA desde o primeiro dia, funciona na prática.</p>
+<div class="case-cta__actions"><a class="cta-final__cta" href="#demo" data-open-form>Agendar demonstração <span class="arrow"></span></a><p class="case-cta__note"><span>30 minutos, online, com quem vai<br>construir o seu sistema.</span></p></div>
+</div>
+<div class="case-cta__media reveal reveal--delay-1"><img src="assets/case-cta-team-2.png" alt="Time CHOSING trabalhando" loading="lazy" /></div>
+</section>
+
+  <!-- VEJA TAMBÉM — os retângulos cinza são PLACEHOLDERS de case. Para preencher,
+       troque o conteúdo do <a class="case-also__item"> por uma imagem:
+       <img src="assets/SUA-IMAGEM.jpg" alt=""> -->
+  <section class="case-also">
+    <div class="case-also__head reveal">
+      <span class="case-also__eyebrow">Outros projetos</span>
+      <h2 class="case-also__title">Veja também</h2>
+    </div>
+    <div class="case-carousel">
+      <!-- Carrossel animado de cases: os outros dois cases, repetidos 4x (duas metades iguais) para o loop contínuo sem faixa vazia em telas largas. -->
+      <div class="case-carousel__track">
+        <a class="case-ccard" href="licinexus.html">
+          <div class="project__media">
+            <video class="project__video" src="assets/licinexus-animation3.mp4" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="project__meta">
+              <span class="project__name">LiciNexus</span>
+              <span class="project__tags"><span class="project__tag">AI / LLM</span><span class="project__tag">Modelo próprio</span></span>
+            </div>
+          </div>
+        </a>
+        <a class="case-ccard" href="mse-naval.html">
+          <div class="project__media">
+            <video class="project__video" src="assets/mse/mse-site-naval.mp4" poster="assets/mse/mse-site-naval-home.jpg" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="project__meta">
+              <span class="project__name">MSE Naval</span>
+              <span class="project__tags"><span class="project__tag">Maritime Tech</span><span class="project__tag">Engenharia naval</span></span>
+            </div>
+          </div>
+        </a>
+        <a class="case-ccard" href="licinexus.html" aria-hidden="true" tabindex="-1">
+          <div class="project__media">
+            <video class="project__video" src="assets/licinexus-animation3.mp4" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="project__meta">
+              <span class="project__name">LiciNexus</span>
+              <span class="project__tags"><span class="project__tag">AI / LLM</span><span class="project__tag">Modelo próprio</span></span>
+            </div>
+          </div>
+        </a>
+        <a class="case-ccard" href="mse-naval.html" aria-hidden="true" tabindex="-1">
+          <div class="project__media">
+            <video class="project__video" src="assets/mse/mse-site-naval.mp4" poster="assets/mse/mse-site-naval-home.jpg" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="project__meta">
+              <span class="project__name">MSE Naval</span>
+              <span class="project__tags"><span class="project__tag">Maritime Tech</span><span class="project__tag">Engenharia naval</span></span>
+            </div>
+          </div>
+        </a>
+        <a class="case-ccard" href="licinexus.html" aria-hidden="true" tabindex="-1">
+          <div class="project__media">
+            <video class="project__video" src="assets/licinexus-animation3.mp4" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="project__meta">
+              <span class="project__name">LiciNexus</span>
+              <span class="project__tags"><span class="project__tag">AI / LLM</span><span class="project__tag">Modelo próprio</span></span>
+            </div>
+          </div>
+        </a>
+        <a class="case-ccard" href="mse-naval.html" aria-hidden="true" tabindex="-1">
+          <div class="project__media">
+            <video class="project__video" src="assets/mse/mse-site-naval.mp4" poster="assets/mse/mse-site-naval-home.jpg" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="project__meta">
+              <span class="project__name">MSE Naval</span>
+              <span class="project__tags"><span class="project__tag">Maritime Tech</span><span class="project__tag">Engenharia naval</span></span>
+            </div>
+          </div>
+        </a>
+        <a class="case-ccard" href="licinexus.html" aria-hidden="true" tabindex="-1">
+          <div class="project__media">
+            <video class="project__video" src="assets/licinexus-animation3.mp4" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="project__meta">
+              <span class="project__name">LiciNexus</span>
+              <span class="project__tags"><span class="project__tag">AI / LLM</span><span class="project__tag">Modelo próprio</span></span>
+            </div>
+          </div>
+        </a>
+        <a class="case-ccard" href="mse-naval.html" aria-hidden="true" tabindex="-1">
+          <div class="project__media">
+            <video class="project__video" src="assets/mse/mse-site-naval.mp4" poster="assets/mse/mse-site-naval-home.jpg" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="project__meta">
+              <span class="project__name">MSE Naval</span>
+              <span class="project__tags"><span class="project__tag">Maritime Tech</span><span class="project__tag">Engenharia naval</span></span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================ FOOTER ================ -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <div class="footer__brand-mark">
+        <video class="footer__brand-video" src="assets/footer-mark.mp4" autoplay loop muted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="CHOSING"></video>
+      </div>
+      <p>Companhia de engenharia digital<br>AI First. Plataformas, sistemas, modelos proprietários e infraestrutura crítica especializada.</p>
+    </div>
+
+    <div class="footer__col">
+      <h4>A CHOSING</h4>
+      <ul>
+        <li><a href="contato.html">Suporte</a></li>
+        <li><a href="projetos.html">Projetos</a></li>
+        <li><a href="#contato" data-open-lead>Agende uma reunião</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="about.html">Quem somos</a></li>
+        <li><a href="compliance.html">Compliance</a></li>
+        <li><a href="careers.html">Trabalhe conosco</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Social</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/poweredbychosing/" target="_blank" rel="noopener">Instagram<span class="arrow"></span></a></li>
+        <li><a href="https://www.linkedin.com/company/chosingdept/about/" target="_blank" rel="noopener">LinkedIn<span class="arrow"></span></a></li>
+        <li><a href="#">Behance<span class="arrow"></span></a></li>
+        <li><a href="#">Dribbble<span class="arrow"></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__giant">
+    <div class="footer__giant-stack" aria-label="CHOSING">
+      <canvas id="footer-logo-canvas" class="footer__giant-logo" aria-hidden="true"></canvas>
+    </div>
+    <span class="year">2026 / DEPT.</span>
+  </div>
+
+  <div class="footer__legal">
+    <span>Todos os direitos reservados.</span>
+    <div class="footer__legal-links">
+      <a href="privacy.html">Política de Privacidade</a>
+      <a href="cookies.html">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Cursor customizado sobre os cards -->
+<div class="case-cursor" id="case-cursor">Abrir projeto</div>
+
+<!-- ================ LEAD MODAL ================ -->
+<div class="lead-modal" id="lead-modal" aria-hidden="true">
+  <div class="lead-modal__card" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title">
+    <button class="lead-modal__close" type="button" aria-label="Fechar" data-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+        <line x1="7" y1="7" x2="17" y2="17"></line>
+        <line x1="17" y1="7" x2="7" y2="17"></line>
+      </svg>
+    </button>
+    <h2 class="lead-modal__title" id="lead-modal-title">Fale com um especialista <strong>CHOSING©</strong></h2>
+    <p class="lead-modal__sub">Insira seus dados abaixo:</p>
+    <form class="lead-modal__form" novalidate>
+      <div class="lead-modal__row">
+        <div class="lead-modal__field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"></path></svg>
+          <input type="text" name="nome" placeholder="Nome e sobrenome" autocomplete="name" required />
+        </div>
+        <div class="lead-modal__field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6.5 4h3l1.4 4-2 1.3a11 11 0 0 0 5.3 5.3l1.3-2 4 1.4v3a1.6 1.6 0 0 1-1.7 1.6A15.5 15.5 0 0 1 4.9 5.7 1.6 1.6 0 0 1 6.5 4Z"></path></svg>
+          <input type="tel" name="telefone" placeholder="Telefone com DDD" autocomplete="tel" inputmode="tel" required />
+        </div>
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="6" width="18" height="12"></rect><path d="m4 7.5 8 5L20 7.5"></path></svg>
+        <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 20V6a1.6 1.6 0 0 1 1.6-1.6h7A1.6 1.6 0 0 1 14.2 6v14"></path><path d="M14.2 9.5h4.2A1.6 1.6 0 0 1 20 11.1V20"></path><path d="M3 20h18"></path><path d="M7.2 8.2h3.6M7.2 11.6h3.6M7.2 15h3.6"></path></svg>
+        <input type="text" name="empresa" placeholder="Nome da sua empresa" autocomplete="organization" />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="8" width="18" height="12"></rect><path d="M9 8V6.2A1.6 1.6 0 0 1 10.6 4.6h2.8A1.6 1.6 0 0 1 15 6.2V8"></path></svg>
+        <input type="text" name="cargo" placeholder="Seu cargo" autocomplete="organization-title" />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="9" cy="8.5" r="2.8"></circle><path d="M3.5 19c0-3 2.4-4.8 5.5-4.8s5.5 1.8 5.5 4.8"></path><path d="M16.5 6.4a2.6 2.6 0 0 1 0 4.9"></path><path d="M17.5 14.4c2.3.5 3.6 2 3.6 4.2"></path></svg>
+        <select name="time" class="lead-modal__select" required>
+          <option value="" disabled selected hidden>Quantas pessoas há no time?</option>
+          <option value="1-10">1 a 10</option>
+          <option value="11-50">11 a 50</option>
+          <option value="51-200">51 a 200</option>
+          <option value="200+">Mais de 200</option>
+        </select>
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z"></path><path d="m4 12 8 4.5 8-4.5"></path><path d="m4 16.5 8 4.5 8-4.5"></path></svg>
+        <select name="necessidade" class="lead-modal__select" required>
+          <option value="" disabled selected hidden>Você precisa de um...</option>
+          <option value="plataforma">Plataforma com IA</option>
+          <option value="sistema">Sistema interno</option>
+          <option value="modelo">Modelo proprietário</option>
+          <option value="automacao">Automação inteligente</option>
+          <option value="consultoria">Consultoria / discovery</option>
+        </select>
+      </div>
+      <label class="lead-modal__check">
+        <input type="checkbox" name="termos" required />
+        <span>Eu li e concordo com a <a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+      </label>
+      <button type="submit" class="lead-modal__submit">Agendar reunião</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// ---------- NAV scroll state
+(function () {
+  const nav = document.getElementById('nav');
+  if (!nav) return;
+  window.addEventListener('scroll', () => {
+    var y = window.scrollY, on = nav.classList.contains('scrolled'); if (!on && y > 60) nav.classList.add('scrolled'); else if (on && y < 10) nav.classList.remove('scrolled');
+  });
+})();
+
+// ---------- Language switcher
+(() => {
+  const wrap = document.getElementById('nav-lang');
+  if (!wrap) return;
+  const btn = wrap.querySelector('.nav__lang-btn');
+  const menu = wrap.querySelector('.nav__lang-menu');
+  const current = wrap.querySelector('.nav__lang-current');
+  const labels = { 'pt-BR': 'PT-BR', 'en-US': 'EN-US', 'es-ES': 'ES-ES', 'it-IT': 'IT-IT', 'fr-FR': 'FR-FR' };
+  function setOpen(open) {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menu.classList.toggle('open', open);
+  }
+  btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+  menu.querySelectorAll('button[data-lang]').forEach((opt) => {
+    opt.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const lang = opt.getAttribute('data-lang');
+      current.textContent = labels[lang];
+      menu.querySelectorAll('button[data-lang]').forEach((o) => o.setAttribute('aria-selected', o === opt ? 'true' : 'false'));
+      document.documentElement.setAttribute('lang', lang);
+      setOpen(false);
+    });
+  });
+  document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+})();
+
+// ---------- Reveal on view + safety fallback
+(() => {
+  const items = [...document.querySelectorAll('.reveal')];
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.01, rootMargin: '0px 0px 120px 0px' });
+  items.forEach(el => io.observe(el));
+  const sweep = () => {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    items.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh + 200 && r.bottom > -200) el.classList.add('in');
+    });
+  };
+  setTimeout(sweep, 600);
+  window.addEventListener('load', () => setTimeout(sweep, 100), { once: true });
+})();
+
+// ---------- Lead modal
+(function () {
+  const modal = document.getElementById('lead-modal');
+  if (!modal) return;
+  let lastFocus = null;
+  function open() {
+    lastFocus = document.activeElement;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    const first = modal.querySelector('input, select');
+    if (first) setTimeout(() => first.focus(), 60);
+  }
+  function close() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-open-lead]').forEach(el => {
+    el.addEventListener('click', (e) => { e.preventDefault(); open(); });
+  });
+  modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', close));
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+  const form = modal.querySelector('.lead-modal__form');
+  if (form) {
+    // Envio real via lead-config.js; só vai para obrigado.html depois de um 2xx.
+    const L = window.ChosingLead;
+    const tel = form.querySelector('[name=telefone]');
+    if (tel && L) tel.addEventListener('input', () => { tel.setCustomValidity(''); tel.value = L.phoneMask(tel.value); });
+    let status = form.querySelector('.lead-modal__status');
+    if (!status) {
+      status = document.createElement('p');
+      status.className = 'lead-modal__status'; status.setAttribute('role', 'alert'); status.hidden = true;
+      form.appendChild(status);
+    }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (form.dataset.busy) return;
+      if (tel && L) tel.setCustomValidity(L.phoneDigits(tel.value).length < 10 ? 'Informe um telefone com DDD.' : '');
+      if (form.reportValidity && !form.reportValidity()) return;
+      const btn = form.querySelector('[type=submit]');
+      const data = L ? L.read(form) : {};
+      data.origem = 'modal:' + (location.pathname.split('/').pop() || 'index.html');
+      form.dataset.busy = '1'; if (btn) btn.disabled = true; status.hidden = true;
+      (L ? L.send(data) : Promise.reject(new Error('lead-config.js ausente')))
+        .then(() => { window.location.href = 'obrigado.html'; })
+        .catch(() => {
+          delete form.dataset.busy; if (btn) btn.disabled = false;
+          status.innerHTML = L ? L.errorHTML(data) : 'Não foi possível enviar agora. Tente novamente.';
+          status.hidden = false;
+        });
+    });
+  }
+  // reflect filled state on selects so placeholder greys out correctly
+  modal.querySelectorAll('.lead-modal__select').forEach((sel) => {
+    sel.addEventListener('change', () => sel.classList.toggle('filled', !!sel.value));
+  });
+})();
+
+// ---------- Seamless loop for the giant footer logo via two crossfading videos
+(() => {
+  const stack = document.querySelector('.footer__giant-stack');
+  if (!stack) return;
+  const a = stack.querySelector('.footer__giant-img--a');
+  const b = stack.querySelector('.footer__giant-img--b');
+  if (!a || !b) return;
+  [a, b].forEach((v) => { v.muted = true; v.loop = false; v.playsInline = true; });
+
+  const FADE = 0.9;
+  const MIN_SWAP_MS = 600;
+  let activeIsA = true, lastSwitch = 0, started = false;
+
+  function startActive() { if (started) return; started = true; a.play().catch(() => {}); }
+  const startIO = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { startActive(); startIO.disconnect(); }
+  }, { rootMargin: '1400px' });
+  startIO.observe(stack);
+
+  let prefetched = false;
+  function prefetchLogo() {
+    if (prefetched) return; prefetched = true;
+    a.preload = 'auto';
+    try { a.load(); } catch (e) {}
+  }
+  function schedulePrefetch() {
+    const ric = window.requestIdleCallback || function (cb) { return setTimeout(cb, 1400); };
+    ric(prefetchLogo, { timeout: 3000 });
+  }
+  if (document.readyState === 'complete') schedulePrefetch();
+  else window.addEventListener('load', schedulePrefetch, { once: true });
+
+  function loop() {
+    const cur = activeIsA ? a : b;
+    const other = activeIsA ? b : a;
+    const d = cur.duration;
+    if (isFinite(d) && d > 0 && !cur.paused) {
+      if (cur.currentTime >= d - FADE && performance.now() - lastSwitch > MIN_SWAP_MS) {
+        lastSwitch = performance.now();
+        try { other.currentTime = 0; } catch (e) {}
+        other.play().catch(() => {});
+        activeIsA = !activeIsA;
+        stack.classList.toggle('is-b', !activeIsA);
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+
+<script>
+// ---------- Custom cursor "Abrir projeto" sobre os cards do carrossel
+(function () {
+  const cur = document.getElementById('case-cursor');
+  if (!cur) return;
+  let active = false, rx = 0, ry = 0, cx = 0, cy = 0, raf = null;
+  function tick() {
+    cx += (rx - cx) * 0.2;
+    cy += (ry - cy) * 0.2;
+    cur.style.left = cx + 'px';
+    cur.style.top = cy + 'px';
+    if (active || Math.abs(rx - cx) > 0.5 || Math.abs(ry - cy) > 0.5) {
+      raf = requestAnimationFrame(tick);
+    } else { raf = null; }
+  }
+  const zone = document.querySelector('.case-carousel');
+  if (zone) {
+    zone.addEventListener('mouseenter', (e) => {
+      rx = e.clientX; ry = e.clientY; cx = rx; cy = ry;
+      active = true; cur.classList.add('active');
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+    zone.addEventListener('mouseleave', () => {
+      active = false; cur.classList.remove('active');
+    });
+  }
+  document.addEventListener('mousemove', (e) => {
+    rx = e.clientX; ry = e.clientY;
+    if (active && !raf) raf = requestAnimationFrame(tick);
+  });
+})();
+</script>
+<script src="assets/footer-logo-dots.js"></script>
+<script src="nav-transition.js"></script>
+<script src="nav-mobile.js" defer></script>
+<script src="case-cta.js"></script>
+</body>
+</html>

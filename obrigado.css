@@ -1,0 +1,118 @@
+/* ============================================================
+   OBRIGADO (Thank you) — página de confirmação pós-agendamento
+   Tema escuro (herda os tokens padrão de styles.css). Hero com
+   placeholder de vídeo + texto sobreposto; footer na parte preta.
+   Carregado DEPOIS de styles.css para vencer as regras base.
+   ============================================================ */
+
+/* ---------- REVEAL (igual about/careers/contato) ---------- */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s cubic-bezier(.16,.84,.28,1), transform .9s cubic-bezier(.16,.84,.28,1); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal--delay-1 { transition-delay: .08s; }
+.reveal--delay-2 { transition-delay: .16s; }
+
+/* Remover o dropshadow preto do dropdown de idiomas */
+.nav__lang-menu { box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* ============================================================
+   HERO — retângulo cinza (placeholder de vídeo) com texto por cima
+   ============================================================ */
+.ty { background: #000; }
+
+.ty__hero {
+  position: relative;
+  min-height: 100svh;
+  background: #2a2a2a;            /* cor do placeholder enquanto não há vídeo */
+  overflow: hidden;
+}
+
+/* Vídeo de fundo (mesmo padrão dos cards de cases). Fica atrás do texto. */
+.ty__video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  z-index: 0;
+}
+
+/* Degradê sutil preto→transparente (de baixo para cima) sobre o vídeo,
+   aumentando o contraste do texto em relação ao background animado. */
+.ty__hero::after {
+  content: "";
+  position: absolute; inset: 0;
+  z-index: 1; pointer-events: none;
+  background: linear-gradient(to top,
+    rgba(0,0,0,0.84) 0%,
+    rgba(0,0,0,0.58) 32%,
+    rgba(0,0,0,0.22) 60%,
+    rgba(0,0,0,0) 84%);
+}
+
+.ty__inner {
+  position: relative; z-index: 2;
+  min-height: 100svh;
+  max-width: 1680px; margin: 0 auto;
+  padding: clamp(104px, 13vh, 168px) var(--pad-x) clamp(40px, 5vh, 72px);
+  display: flex; flex-direction: column;
+}
+
+.ty__eyebrow {
+  margin-top: auto;
+  font-family: var(--f-sans); font-weight: 400;
+  font-size: clamp(20px, 1.6vw, 28px);
+  letter-spacing: -0.01em; color: #ffffff;
+}
+
+.ty__title {
+  margin-top: clamp(8px, 1vw, 16px);
+  font-family: var(--f-sans); font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(22px, calc(7.5vw - 28px), 104px);
+  line-height: 0.97; letter-spacing: -0.03em;
+  color: #ffffff;
+}
+.ty__title-line { display: block; white-space: nowrap; }
+
+/* ---------- Linha inferior: texto à esquerda, botão à direita ---------- */
+.ty__bottom {
+  margin-top: 0;
+  padding-top: clamp(30px, 4.2vh, 64px);
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: clamp(28px, 4vw, 72px);
+}
+
+.ty__lead {
+  max-width: 48ch;
+  font-family: var(--f-sans); font-weight: 400;
+  font-size: 23px;
+  line-height: 1.45; letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.ty__back {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: space-between;
+  gap: clamp(20px, 2.4vw, 44px);
+  min-width: clamp(240px, 22vw, 330px);
+  padding: clamp(18px, 1.5vw, 24px) clamp(26px, 2.2vw, 38px);
+  border: 1px solid #ffffff; border-radius: 999px;
+  background: transparent; color: #ffffff;
+  font-family: var(--f-sans); font-weight: 400;
+  font-size: calc(clamp(18px, 1.25vw, 21px) + 1px); letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.ty__back svg { width: 22px; height: 22px; flex: none; }
+.ty__back:hover { background: #ffffff; color: #000000; border-color: #ffffff; }
+
+/* Header (nav) em branco sólido sobre o vídeo — sem mix-blend, máximo contraste */
+.nav.nav--blend { mix-blend-mode: normal; }
+.nav__links a, .nav__links a:hover { color: #ffffff; }
+.nav__lang-btn, .nav__lang-current { color: #ffffff; }
+
+@media (max-width: 720px) {
+  .ty__bottom { flex-direction: column; align-items: stretch; }
+  .ty__back { width: 100%; }
+}

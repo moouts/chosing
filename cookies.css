@@ -1,0 +1,40 @@
+/* ============================================================
+   COOKIES — reuses compliance.css layout, only resizes the
+   longer display words so they fit the left column.
+   ============================================================ */
+.cmpl-hero__word { font-size: clamp(40px, 7vw, 116px); }
+.cmpl-revisao__word { font-size: clamp(32px, 5.4vw, 96px); }
+
+/* Subheadline + "Dúvidas..." text → black, 22px, Helvetica Neue regular */
+#cookies .cmpl-hero__lead,
+#cookies .cmpl-revisao__text {
+  color: #000000;
+  font-size: 22px;
+  line-height: 1.45;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+}
+#cookies .cmpl-hero__lead { max-width: 30ch; }
+#cookies .cmpl-revisao__text { width: clamp(260px, 30vw, 420px); }
+
+/* Section body texts + lists → 20px, Helvetica Neue regular */
+#cookies .cmpl-sec__text,
+#cookies .cmpl-list {
+  font-size: 21px;
+  line-height: 1.55;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  color: #6b6b6b;
+}
+#cookies .cmpl-list li::before { background: #6b6b6b; }
+/* Section titles +4px (display words POLÍTICA DE COOKIES / ATUALIZAÇÕES unchanged) */
+#cookies .cmpl-sec__title {
+  font-size: clamp(34px, 9vw, 64px);
+}
+/* Lead-in labels (browser names): black, Helvetica Neue medium */
+#cookies .cmpl-sec__text strong,
+#cookies .cmpl-list strong {
+  color: #000000;
+  font-weight: 500;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}

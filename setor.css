@@ -1,0 +1,122 @@
+/* CHOSING© — páginas "Para companhias" e "Para órgãos públicos".
+   Reaproveita o sistema da página Sobre (sobre.css: .ab-sec, .ab-lbl, .ab-h2, .ab-btn, .ab-rows, .ab-def, .ab-cta)
+   e acrescenta só o que é próprio destas páginas. Tokens (--fg, --dim, --rule, --sbg, --f, --gut) vêm de brand.css. */
+
+/* ---------- hero: foto + console do agente ---------- */
+.st-media{row-gap:var(--gut);margin-top:clamp(48px,6vw,104px);align-items:stretch}
+.st-media__fig{grid-column:1/span 5;position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;background:#111}
+.st-media__fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+.st-console{grid-column:6/span 7;display:flex;flex-direction:column;margin:0;padding:clamp(20px,2.2vw,32px);background:#000;border:1px solid #262626;color:#F5F5F3}
+.st-console__hd{display:flex;align-items:center;gap:10px;padding-bottom:16px;border-bottom:1px solid #262626;font:500 12px/1.2 var(--f);letter-spacing:.06em;text-transform:uppercase}
+.st-console__hd .ab-agent__px{flex:none}
+.st-console__time{margin-left:auto;font:400 12px/1 var(--f);letter-spacing:.06em;font-variant-numeric:tabular-nums;color:#8C8C8C}
+.st-console__steps{list-style:none;margin:0;padding:0;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+.st-step{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:baseline;column-gap:16px;padding:clamp(16px,1.6vw,24px) 0;border-bottom:1px solid #262626;transition:color .25s ease}
+.st-step__n{font:500 12px/1 var(--f);letter-spacing:.06em;font-variant-numeric:tabular-nums;color:#8C8C8C}
+.st-step__t{font:400 clamp(16px,1.25vw,20px)/1.35 var(--f);letter-spacing:-.01em;text-wrap:pretty}
+.st-step__s{display:inline-flex;align-items:center;gap:8px;font:500 11px/1 var(--f);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.st-step__s::before{content:"";width:8px;height:8px;flex:none;box-sizing:border-box;border:1px solid currentColor}
+/* estados: texto + marcador (nunca só cor) */
+.st-step[data-state="queue"]{color:#8C8C8C}
+.st-step[data-state="queue"] .st-step__s::before{border-style:dashed}
+.st-step[data-state="run"]{color:#F5F5F3}
+.st-step[data-state="run"] .st-step__s::before{background:currentColor;animation:st-blink 1s steps(1) infinite}
+.st-step[data-state="done"]{color:#D4D4D2}
+.st-step[data-state="done"] .st-step__s::before{background:currentColor}
+@keyframes st-blink{50%{opacity:0}}
+.st-console__ft{margin:16px 0 0;font:400 12px/1.4 var(--f);letter-spacing:.02em;color:#8C8C8C}
+
+/* ---------- 01 o que construímos: ficha técnica em linhas ---------- */
+.st-caps{list-style:none;margin:clamp(56px,6vw,104px) 0 0;padding:0;border-bottom:1px solid var(--rule)}
+.st-cap{--ln:1;position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:16px;padding:clamp(28px,3vw,48px) 0 clamp(40px,4.4vw,72px)}
+.st-cap::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--fg);transform:scaleX(var(--ln));transform-origin:0 50%}
+.st-cap__n{grid-column:1/span 1;padding-top:.9em;font:500 12px/1 var(--f);letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--dim)}
+.st-cap__h{grid-column:2/span 4;margin:0;font:400 clamp(32px,3.4vw,56px)/1 var(--f);letter-spacing:-.03em;color:var(--fg);text-wrap:balance}
+.st-cap__p{grid-column:7/span 4;margin:0;max-width:46ch;font:400 clamp(17px,1.2vw,19px)/1.5 var(--f);color:var(--dim);text-wrap:pretty}
+.st-cap__tags{grid-column:11/span 2;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.st-cap__tags li{display:inline-flex;align-items:center;height:28px;padding:0 10px;border:1px solid var(--rule);font:500 11px/1 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--fg);white-space:nowrap}
+
+/* ---------- 02 onde aplicamos: grade 3 × 2 com fios ---------- */
+.st-uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gut);list-style:none;margin:clamp(56px,6vw,104px) 0 0;padding:0}
+.st-use{--ln:1;position:relative;display:flex;flex-direction:column;gap:12px;padding:clamp(24px,2.4vw,36px) 0 clamp(48px,5vw,88px)}
+.st-use::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--fg);transform:scaleX(var(--ln));transform-origin:0 50%}
+.st-use__n{font:500 12px/1 var(--f);letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--dim)}
+.st-use__h{margin:clamp(24px,3vw,48px) 0 0;max-width:16ch;font:400 clamp(24px,2.1vw,34px)/1.12 var(--f);letter-spacing:-.02em;color:var(--fg);text-wrap:balance}
+.st-use__p{margin:0;max-width:40ch;font:400 17px/1.5 var(--f);color:var(--dim);text-wrap:pretty}
+
+/* ---------- 04 como trabalhamos: linhas com título + descrição ---------- */
+.st-rows .ab-rows__t strong{display:block;font-weight:400}
+.st-rows .st-rows__d{display:block;margin-top:12px;max-width:44ch;font:400 17px/1.5 var(--f);letter-spacing:0;color:var(--dim);text-wrap:pretty}
+
+/* ---------- 05 projetos ---------- */
+.st-cases{display:grid;gap:clamp(64px,7vw,128px);margin-top:clamp(56px,6vw,104px)}
+.st-case{row-gap:32px;align-items:start}
+.st-case__fig{grid-column:1/span 7;position:relative;display:block;margin:0;aspect-ratio:4/3;overflow:hidden;background:#111}
+.st-case__fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover){.st-case__fig:hover img{transform:scale(1.03)}}
+.st-case__b{grid-column:9/span 4;display:flex;flex-direction:column;align-items:flex-start;padding-top:20px;border-top:1px solid var(--rule)}
+.st-case__k{margin:0;font:500 12px/1.2 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.st-case__h{margin:16px 0 0;font:400 clamp(36px,3.6vw,64px)/1 var(--f);letter-spacing:-.03em;color:var(--fg)}
+.st-case__p{margin:24px 0 0;max-width:46ch;font:400 17px/1.5 var(--f);color:var(--dim);text-wrap:pretty}
+.st-case__p + .st-case__p{margin-top:16px}
+.st-case__p strong{font-weight:500;color:var(--fg)}
+.st-case__dl{width:100%;margin:32px 0;border-top:1px solid var(--rule)}
+.st-case__dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.st-case__dl dt{font:500 11px/1.4 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.st-case__dl dd{margin:0;font:400 14px/1.45 var(--f);color:var(--fg)}
+.st-case__fig:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
+
+/* ---------- tablet ---------- */
+@media (max-width:1100px){
+.st-media__fig{grid-column:1/span 5}
+.st-console{grid-column:6/-1}
+.st-cap__h{grid-column:2/span 5}
+.st-cap__p{grid-column:7/-1}
+.st-cap__tags{grid-column:7/-1;flex-direction:row;flex-wrap:wrap}
+.st-uses{grid-template-columns:repeat(2,minmax(0,1fr))}
+.st-case__fig{grid-column:1/span 6}
+.st-case__b{grid-column:7/-1}
+}
+
+/* ---------- celular (g12 vira 1 coluna em brand.css) ---------- */
+@media (max-width:767px){
+.st-media{margin-top:48px}
+.st-media__fig{aspect-ratio:4/3}
+.st-console{padding:20px 16px}
+.st-step{grid-template-columns:28px minmax(0,1fr);row-gap:8px}
+.st-step__s{grid-column:2}
+.st-cap{grid-template-columns:40px minmax(0,1fr);row-gap:16px;padding:24px 0 40px}
+.st-cap__n{grid-column:1;padding-top:.7em}
+.st-cap__h,.st-cap__p,.st-cap__tags{grid-column:2}
+.st-cap__h{font-size:32px}
+.st-uses{grid-template-columns:minmax(0,1fr)}
+.st-use{padding:24px 0 40px}
+.st-use__h{margin-top:16px}
+.st-case__b{padding-top:16px}
+}
+
+@media (prefers-reduced-motion:reduce){
+.st-step[data-state="run"] .st-step__s::before{animation:none}
+.st-case__fig img{transition:none}
+}
+
+/* link em linha ("Entenda o que é") */
+.st-inline{color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;transition:opacity .2s ease}
+@media (hover:hover){.st-inline:hover{opacity:.6}}
+.st-inline:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
+
+/* hero com print de produto (página Sistemas e plataformas): imagem larga + console menor */
+.st-media--wide .st-media__fig{grid-column:1/span 7;aspect-ratio:auto;min-height:100%}
+.st-media--wide .st-console{grid-column:8/span 5}
+@media (max-width:1100px){.st-media--wide .st-media__fig{grid-column:1/-1;aspect-ratio:16/9;min-height:0}.st-media--wide .st-console{grid-column:1/-1}}
+@media (max-width:767px){.st-media--wide .st-media__fig{aspect-ratio:4/3}}
+
+/* ---------- hero no formato da home (para-companhias / para-orgaos-publicos): pixel art no lugar da foto ---------- */
+.b-hero__img--px .hi{position:absolute;inset:0}
+.b-hero__img--px .hi__po{position:absolute;inset:0;width:100%;height:100%;object-fit:none;object-position:center;transform:scale(var(--po-f,2));transform-origin:center}
+/* o console do agente vai para o lado do primeiro título */
+.st-head{align-items:end;row-gap:clamp(32px,4vw,56px)}
+.st-head .ab-h2{grid-column:1/span 6}
+.st-head .st-console{grid-column:8/span 5}
+@media (max-width:1100px){.st-head .ab-h2,.st-head .st-console{grid-column:1/-1}}
