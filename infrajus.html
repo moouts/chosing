@@ -19,6 +19,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden!important;height:100%}
 </style>
 <link rel="stylesheet" href="styles.css" />
 <link rel="stylesheet" href="case.css" />
+<link rel="stylesheet" href="case-lysch.css?v=2" />
 <link rel="stylesheet" href="case-cta.css" />
 <script src="image-slot.js" defer></script>
 <link rel="icon" type="image/png" href="assets/favicon-light.png" media="(prefers-color-scheme: light)" />
@@ -65,68 +66,26 @@ html.intro-lock,html.intro-lock body{overflow:hidden!important;height:100%}
 </div>
 
 <!-- ================ CASE ================ -->
-<main class="case" id="case">
+<main class="case case--cz" id="case">
 
   <!-- HERO — o retângulo cinza é um PLACEHOLDER de imagem. Para preencher,
        insira uma imagem como primeiro filho da .case-hero:
        <img class="case-hero__img" src="assets/SUA-IMAGEM.jpg" alt=""> -->
-  <section class="case-hero">
-    <img class="case-hero__img" src="assets/infrajus-hero.png" alt="Aplicativo Infrajus aberto em um smartphone" />
-    <div class="case-hero__inner">
-      <span class="case-hero__eyebrow reveal">SaaS Jurídico</span>
-      <h1 class="case-hero__title reveal reveal--delay-1">Infrajus</h1>
+  <section class="cz-intro">
+    <div class="cz-intro__l reveal">
+      <h1 class="cz-intro__lead"><span class="cz-intro__name">Infrajus.</span> Software as a service (SaaS) jurídico para nicho de direito de trânsito.</h1>
+      <p class="cz-intro__tag">SaaS Jurídico</p>
     </div>
+    <figure class="cz-intro__media reveal reveal--delay-1"><img src="assets/infrajus-hero-2400.jpg" alt="Aplicativo Infrajus aberto em um smartphone" width="2400" height="1350" fetchpriority="high" decoding="async"></figure>
   </section>
-
-  <!-- METADADOS + SOBRE -->
-  <section class="case-body">
-    <aside class="case-meta reveal">
-      <div class="case-meta__item">
-        <span class="case-meta__label">Projeto selecionado</span>
-        <span class="case-meta__value">Infrajus</span>
-      </div>
-      <div class="case-meta__item">
-        <span class="case-meta__label">Abordagem</span>
-        <span class="case-meta__value">Software as a service (SaaS) jurídico para nicho de direito de trânsito</span>
-      </div>
-      <div class="case-meta__item">
-        <span class="case-meta__label">Tipo</span>
-        <span class="case-meta__value">Plataforma SaaS multi-tenant</span>
-      </div>
-      <div class="case-meta__item">
-        <span class="case-meta__label">Fundação técnica</span>
-        <span class="case-meta__value">AIT, JARI, CETRAN, DETRAN</span>
-      </div>
-      <div class="case-meta__item">
-        <span class="case-meta__label">Frente</span>
-        <span class="case-meta__value">B2B</span>
-      </div>
-      <div class="case-meta__item">
-        <span class="case-meta__label">Escopo</span>
-        <span class="case-meta__value">End-to-end, do desenvolvimento ao onboarding</span>
-      </div>
-    </aside>
-
-    <div class="case-main">
-      <div class="case-about reveal reveal--delay-1">
-        <span class="case-about__label">Sobre</span>
-        <p class="case-about__text">A Infrajus é uma plataforma SaaS de gestão para escritórios de advocacia especializados em direito de trânsito. Construímos o sistema ao lado do time fundador, da arquitetura de dados à operação, com uma diretriz clara: nada de ERP genérico adaptado. Cada tela, cada campo e cada fluxo foi desenhado para o dia a dia de quem trabalha com multas, recursos administrativos, suspensão e cassação de CNH.</p>
-        <p class="case-about__text">A base do produto é a verticalização. O sistema entende AIT, JARI, CETRAN, prazo de defesa prévia e pontuação da CNH como entidades de primeira classe, não como campos genéricos de texto. Sobre essa fundação, integramos captação automática de multas diretamente do DETRAN por raspagem autorizada, com snapshot histórico que preserva o estado de cada infração em qualquer data. Escritórios deixam de consultar o portal cliente por cliente e passam a receber atualizações por padrão.</p>
-        <p class="case-about__text">A arquitetura multi-tenant garante que cada escritório opere em ambiente isolado, com seus próprios clientes, processos, financeiro e usuários. A mesma plataforma serve carteiras de cinquenta a cinco mil clientes ativos sem perda de performance. Camadas adicionais cobrem geração de documentos em massa a partir de modelos do escritório, integração financeira para boletos e Pix, controle de acesso por papel e relatórios profissionais prontos para envio ao cliente final.</p>
-      </div>
-
-      <!-- GALERIA — cada retângulo é um PLACEHOLDER de imagem. Para preencher,
-           troque a <div class="case-shot"> por:
-           <img class="case-shot" src="assets/SUA-IMAGEM.jpg" alt=""> -->
-      <div class="case-gallery">
-        <div class="case-shot reveal"><span class="case-shot__note">Imagem do projeto</span></div>
-        <img class="case-shot reveal" src="assets/infrajus-headline.png" alt="Defesa prévia, Jari e CETRAN na palma da mão." />
-        <img class="case-shot reveal" src="assets/infrajus-mockup2.jpg" alt="Tela do produto Infrajus" />
-        <img class="case-shot reveal" src="assets/infrajus-mockup3.png" alt="Tela de clientes do produto Infrajus" />
-        <img class="case-shot reveal" src="assets/infrajus-mockup4.png" alt="App Infrajus de autos de infração em uso" />
-        <video class="case-shot reveal" src="assets/infrajus-gallery-loop.mp4" autoplay loop muted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="Animação do produto Infrajus"></video>
-      </div>
-    </div>
+  <section class="cz-about">
+    <h2 class="cz-about__k reveal">Sobre</h2>
+    <div class="cz-about__b reveal reveal--delay-1"><p class="cz-about__p">A Infrajus é uma plataforma SaaS de gestão para escritórios de advocacia especializados em direito de trânsito. Construímos o sistema ao lado do time fundador, da arquitetura de dados à operação, com uma diretriz clara: nada de ERP genérico adaptado. Cada tela, cada campo e cada fluxo foi desenhado para o dia a dia de quem trabalha com multas, recursos administrativos, suspensão e cassação de CNH.</p><p class="cz-about__p">A base do produto é a verticalização. O sistema entende AIT, JARI, CETRAN, prazo de defesa prévia e pontuação da CNH como entidades de primeira classe, não como campos genéricos de texto. Sobre essa fundação, integramos captação automática de multas diretamente do DETRAN por raspagem autorizada, com snapshot histórico que preserva o estado de cada infração em qualquer data. Escritórios deixam de consultar o portal cliente por cliente e passam a receber atualizações por padrão.</p><p class="cz-about__p">A arquitetura multi-tenant garante que cada escritório opere em ambiente isolado, com seus próprios clientes, processos, financeiro e usuários. A mesma plataforma serve carteiras de cinquenta a cinco mil clientes ativos sem perda de performance. Camadas adicionais cobrem geração de documentos em massa a partir de modelos do escritório, integração financeira para boletos e Pix, controle de acesso por papel e relatórios profissionais prontos para envio ao cliente final.</p></div>
+  </section>
+  <section class="cz-grid" aria-label="Imagens do projeto"><figure class="cz-tile cz-tile--full"><img src="assets/infrajus-headline.png" alt="Defesa prévia, Jari e CETRAN na palma da mão." width="1920" height="1080" loading="lazy" decoding="async"></figure><figure class="cz-tile cz-tile--half"><img src="assets/infrajus-mockup2-2400.jpg" alt="Tela do produto Infrajus" width="2400" height="1350" loading="lazy" decoding="async"></figure><figure class="cz-tile cz-tile--half"><img src="assets/infrajus-mockup3-2400.jpg" alt="Tela de clientes do produto Infrajus" width="2400" height="1350" loading="lazy" decoding="async"></figure><figure class="cz-tile cz-tile--half"><img src="assets/infrajus-mockup4-2400.jpg" alt="App Infrajus de autos de infração em uso" width="2400" height="1350" loading="lazy" decoding="async"></figure><figure class="cz-tile cz-tile--half"><video src="assets/infrajus-gallery-loop.mp4" autoplay loop muted playsinline webkit-playsinline preload="metadata" disablepictureinpicture aria-label="Animação do produto Infrajus"></video></figure></section>
+  <section class="cz-credits">
+    <h2 class="cz-about__k">Ficha do projeto</h2>
+    <dl class="cz-credits__l"><div class="cz-credits__r"><dt>Projeto</dt><dd>Infrajus</dd></div><div class="cz-credits__r"><dt>Categoria</dt><dd>SaaS Jurídico</dd></div><div class="cz-credits__r"><dt>Abordagem</dt><dd>Software as a service (SaaS) jurídico para nicho de direito de trânsito</dd></div><div class="cz-credits__r"><dt>Tipo</dt><dd>Plataforma SaaS multi-tenant</dd></div><div class="cz-credits__r"><dt>Fundação técnica</dt><dd>AIT, JARI, CETRAN, DETRAN</dd></div><div class="cz-credits__r"><dt>Frente</dt><dd>B2B</dd></div><div class="cz-credits__r"><dt>Escopo</dt><dd>End-to-end, do desenvolvimento ao onboarding</dd></div></dl>
   </section>
 
   <section class="case-cta" data-screen-label="CTA Demonstração">

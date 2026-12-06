@@ -19,6 +19,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden!important;height:100%}
 </style>
 <link rel="stylesheet" href="styles.css" />
 <link rel="stylesheet" href="case.css" />
+<link rel="stylesheet" href="case-lysch.css?v=2" />
 <link rel="stylesheet" href="case-cta.css" />
 <script src="image-slot.js" defer></script>
 <link rel="icon" type="image/png" href="assets/favicon-light.png" media="(prefers-color-scheme: light)" />
@@ -65,67 +66,26 @@ html.intro-lock,html.intro-lock body{overflow:hidden!important;height:100%}
 </div>
 
 <!-- ================ CASE ================ -->
-<main class="case" id="case">
+<main class="case case--cz" id="case">
 
   <!-- HERO — o retângulo cinza é um PLACEHOLDER de imagem. Para preencher,
        insira uma imagem como primeiro filho da .case-hero:
        <img class="case-hero__img" src="assets/SUA-IMAGEM.jpg" alt=""> -->
-  <section class="case-hero">
-    <img class="case-hero__img" src="assets/licinexus-hero.png" alt="Mão segurando um smartphone de vidro transparente" />
-    <div class="case-hero__inner">
-      <span class="case-hero__eyebrow reveal">LLM Vertical</span>
-      <h1 class="case-hero__title reveal reveal--delay-1">LiciNexus</h1>
+  <section class="cz-intro">
+    <div class="cz-intro__l reveal">
+      <h1 class="cz-intro__lead"><span class="cz-intro__name">LiciNexus.</span> Infraestrutura de IA, família de modelos verticais proprietários.</h1>
+      <p class="cz-intro__tag">LLM Vertical</p>
     </div>
+    <figure class="cz-intro__media reveal reveal--delay-1"><img src="assets/licinexus-hero-2400.jpg" alt="Mão segurando um smartphone de vidro transparente" width="2400" height="1350" fetchpriority="high" decoding="async"></figure>
   </section>
-
-  <!-- METADADOS + SOBRE -->
-  <section class="case-body">
-    <aside class="case-meta reveal">
-      <div class="case-meta__item">
-        <span class="case-meta__label">Projeto selecionado</span>
-        <span class="case-meta__value">LiciNexus</span>
-      </div>
-      <div class="case-meta__item">
-        <span class="case-meta__label">Abordagem</span>
-        <span class="case-meta__value">Infraestrutura de IA, família de modelos verticais proprietários</span>
-      </div>
-      <div class="case-meta__item">
-        <span class="case-meta__label">Tipo</span>
-        <span class="case-meta__value">Modelos generativos e bi-encoders especializados</span>
-      </div>
-      <div class="case-meta__item">
-        <span class="case-meta__label">Fundação técnica</span>
-        <span class="case-meta__value">Corpus de domínio fechado, não disponível na internet aberta</span>
-      </div>
-      <div class="case-meta__item">
-        <span class="case-meta__label">Frentes</span>
-        <span class="case-meta__value">B2B, B2Gov</span>
-      </div>
-      <div class="case-meta__item">
-        <span class="case-meta__label">Escopo</span>
-        <span class="case-meta__value">End-to-end, da arquitetura de dados à operação</span>
-      </div>
-    </aside>
-
-    <div class="case-main">
-      <div class="case-about reveal reveal--delay-1">
-        <span class="case-about__label">Sobre</span>
-        <p class="case-about__text">A LiciNexus é uma infraestrutura de inteligência artificial dedicada ao mercado de compras públicas, construída do zero ao lado do time fundador, da arquitetura de dados a uma família de modelos proprietários, produto e operação. Organizamos o Portal Nacional de Contratações Públicas em uma base navegável e diária e, sobre ela, treinamos modelos verticais especializados em licitação brasileira: fine-tunes proprietários sobre um corpus que modelos generalistas não alcançam.</p>
-        <p class="case-about__text">A frente B2B já está em produção, com modelos que estimam o preço-vencedor, classificam itens nos códigos oficiais, medem aderência entre edital e empresa e estruturam o conteúdo do edital, além de outros dois em treinamento para apontar riscos e processar PDFs completos. Em paralelo, construímos a frente B2G com o Govern AI, voltado a órgãos de controle e focado em fiscalização sistêmica, cruzamento de sócios e detecção de fraude estrutural.</p>
-      </div>
-
-      <!-- GALERIA — cada retângulo é um PLACEHOLDER de imagem. Para preencher,
-           troque a <div class="case-shot"> por:
-           <img class="case-shot" src="assets/SUA-IMAGEM.jpg" alt=""> -->
-      <div class="case-gallery">
-        <video class="case-shot case-shot--video reveal" src="assets/licinexus-shot1.mp4" loop muted playsinline webkit-playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
-        <img class="case-shot reveal" src="assets/licinexus-mockup3.png" alt="Dashboard da LiciNexus em um notebook" />
-        <img class="case-shot reveal" src="assets/licinexus-modelos.png" alt="Cinco modelos proprietários: Leitor, Previsor, Catálogo, CNAE Matcher e Govern AI" />
-        <img class="case-shot reveal" src="assets/licinexus-mockup4.png" alt="Inteligência de órgão da LiciNexus em um tablet" />
-        <img class="case-shot reveal" src="assets/licinexus-pncp.png" alt="O único modelo treinado exclusivamente em contratos brasileiros sobre milhões do PNCP" />
-        <img class="case-shot reveal" src="assets/licinexus-mockup5.png" alt="App LiciNexus de oportunidades em um smartphone" />
-      </div>
-    </div>
+  <section class="cz-about">
+    <h2 class="cz-about__k reveal">Sobre</h2>
+    <div class="cz-about__b reveal reveal--delay-1"><p class="cz-about__p">A LiciNexus é uma infraestrutura de inteligência artificial dedicada ao mercado de compras públicas, construída do zero ao lado do time fundador, da arquitetura de dados a uma família de modelos proprietários, produto e operação. Organizamos o Portal Nacional de Contratações Públicas em uma base navegável e diária e, sobre ela, treinamos modelos verticais especializados em licitação brasileira: fine-tunes proprietários sobre um corpus que modelos generalistas não alcançam.</p><p class="cz-about__p">A frente B2B já está em produção, com modelos que estimam o preço-vencedor, classificam itens nos códigos oficiais, medem aderência entre edital e empresa e estruturam o conteúdo do edital, além de outros dois em treinamento para apontar riscos e processar PDFs completos. Em paralelo, construímos a frente B2G com o Govern AI, voltado a órgãos de controle e focado em fiscalização sistêmica, cruzamento de sócios e detecção de fraude estrutural.</p></div>
+  </section>
+  <section class="cz-grid" aria-label="Imagens do projeto"><figure class="cz-tile cz-tile--full"><video class="case-shot--video" src="assets/licinexus-shot1.mp4" loop muted playsinline webkit-playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video></figure><figure class="cz-tile cz-tile--half"><img src="assets/licinexus-mockup3-2400.jpg" alt="Dashboard da LiciNexus em um notebook" width="2400" height="1350" loading="lazy" decoding="async"></figure><figure class="cz-tile cz-tile--half"><img src="assets/licinexus-mockup4-2400.jpg" alt="Inteligência de órgão da LiciNexus em um tablet" width="2400" height="1350" loading="lazy" decoding="async"></figure><figure class="cz-tile cz-tile--full"><img src="assets/licinexus-modelos.png" alt="Cinco modelos proprietários: Leitor, Previsor, Catálogo, CNAE Matcher e Govern AI" width="1920" height="1080" loading="lazy" decoding="async"></figure><figure class="cz-tile cz-tile--half"><img src="assets/licinexus-mockup5-2400.jpg" alt="App LiciNexus de oportunidades em um smartphone" width="2400" height="1350" loading="lazy" decoding="async"></figure><figure class="cz-tile cz-tile--half"><img src="assets/licinexus-pncp.png" alt="O único modelo treinado exclusivamente em contratos brasileiros sobre milhões do PNCP" width="1920" height="1080" loading="lazy" decoding="async"></figure></section>
+  <section class="cz-credits">
+    <h2 class="cz-about__k">Ficha do projeto</h2>
+    <dl class="cz-credits__l"><div class="cz-credits__r"><dt>Projeto</dt><dd>LiciNexus</dd></div><div class="cz-credits__r"><dt>Categoria</dt><dd>LLM Vertical</dd></div><div class="cz-credits__r"><dt>Abordagem</dt><dd>Infraestrutura de IA, família de modelos verticais proprietários</dd></div><div class="cz-credits__r"><dt>Tipo</dt><dd>Modelos generativos e bi-encoders especializados</dd></div><div class="cz-credits__r"><dt>Fundação técnica</dt><dd>Corpus de domínio fechado, não disponível na internet aberta</dd></div><div class="cz-credits__r"><dt>Frentes</dt><dd>B2B, B2Gov</dd></div><div class="cz-credits__r"><dt>Escopo</dt><dd>End-to-end, da arquitetura de dados à operação</dd></div></dl>
   </section>
 
   <section class="case-cta" data-screen-label="CTA Demonstração">
