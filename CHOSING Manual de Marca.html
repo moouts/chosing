@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHOSING© — Manual de Identidade Visual</title>
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<main id="deck"></main>
+<button class="xbtn noprint" type="button" onclick="M.print(this)">Exportar PDF</button>
+<script src="assets/icons/ci.js"></script>
+<script src="image-slot.js"></script>
+<script src="manual-core.js"></script>
+<script src="manual-tex.js"></script>
+<script src="assets/icons/pixel-set.js"></script>
+<script src="manual-px.js"></script>
+<script src="manual-tex2.js"></script>
+<script src="assets/px-iso.js"></script>
+<script src="assets/px-scenes.js"></script>
+<script src="manual-vox.js?v=6"></script>
+<script src="manual-v11.js"></script>
+<script src="manual-v11b.js"></script>
+<script src="manual-tsl.js"></script>
+<script src="manual-v12a.js"></script>
+<script src="manual-v12b.js"></script>
+<script src="manual-selo.js"></script>
+<script src="manual-a.js"></script>
+<script src="manual-b.js?v=3"></script>
+<script src="manual-c.js"></script>
+<script>M.build(document.getElementById('deck'));
+document.querySelectorAll('canvas[data-mine]').forEach(M.mine);
+(function(){const fit=()=>document.querySelectorAll('[data-fit]').forEach(e=>{const s=document.createElement('span');s.textContent=e.textContent;s.style.whiteSpace='nowrap';e.textContent='';e.appendChild(s);const fs=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=(fs*e.clientWidth/s.offsetWidth)+'px';e.textContent=s.textContent});fit();document.fonts&&document.fonts.ready.then(fit)})();</script>
+</body>
+</html>

@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preload" href="assets/c-anim-v6.png" as="image" fetchpriority="high" />
+<title>MSE Naval — CHOSING© DEPT. ❘ Digital Engineering AI First</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Geist+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+<style id="intro-critical">
+html.intro-lock,html.intro-lock body{overflow:hidden!important;height:100%}
+#intro-loader{position:fixed;inset:0;z-index:100000;background:#000;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .6s cubic-bezier(.4,0,.2,1);will-change:opacity}
+#intro-loader canvas{display:block;width:min(38vmin,340px);aspect-ratio:1;opacity:0;transition:opacity .3s ease}
+#intro-loader.intro-ready canvas{opacity:1}
+#intro-loader.intro-hide{opacity:0;pointer-events:none}
+</style>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="case.css" />
+<link rel="stylesheet" href="case-cta.css" />
+<link rel="stylesheet" href="mse-case.css?v=16" />
+<link rel="preload" as="video" href="uploads/mse/mse-hero.mp4" fetchpriority="high" />
+<link rel="icon" type="image/png" href="assets/favicon-light.png" media="(prefers-color-scheme: light)" />
+<link rel="icon" type="image/png" href="assets/favicon-dark.png" media="(prefers-color-scheme: dark)" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<script src="lead-config.js"></script>
+</head>
+<body>
+
+<!-- ================ INTRO LOADING SCREEN ================ -->
+<div id="intro-loader" role="status" aria-label="Carregando"><canvas aria-hidden="true"></canvas></div>
+<script src="intro-c.js?v=6"></script>
+
+<!-- ================ NAV ================ -->
+<nav class="nav nav--blend" id="nav">
+  <a class="nav__logo" href="index.html">
+    <img src="assets/chosing-logo.png" alt="CHOSING" decoding="async" />
+  </a>
+  <div class="nav__links">
+    <a href="about.html">Sobre</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="careers.html">Trabalhe conosco</a>
+    <a href="contato.html">Suporte</a>
+  </div>
+</nav>
+<div class="nav-aux">
+  <div class="nav__lang" id="nav-lang">
+    <button class="nav__lang-btn" id="nav-lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+      <span class="nav__lang-current">PT-BR</span>
+      <span class="nav__lang-caret" aria-hidden="true"></span>
+    </button>
+    <ul class="nav__lang-menu" role="listbox" aria-label="Idioma">
+      <li class="nav__lang-head" aria-hidden="true">Idioma</li>
+      <li><button type="button" data-lang="pt-BR" role="option" aria-selected="true"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-br"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-br)"><rect width="26" height="17" fill="#1E8A4C"/><path d="M13 2.4 23 8.5 13 14.6 3 8.5Z" fill="#FFD22E"/><circle cx="13" cy="8.5" r="2.9" fill="#16327F"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">PT-BR</span></button></li>
+      <li><button type="button" data-lang="en-US" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-us"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-us)"><rect width="26" height="17" fill="#ffffff"/><g fill="#B22234"><rect width="26" height="2.43"/><rect y="4.86" width="26" height="2.43"/><rect y="9.71" width="26" height="2.43"/><rect y="14.57" width="26" height="2.43"/></g><rect width="11" height="9.71" fill="#3C3B6E"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">EN-US</span></button></li>
+      <li><button type="button" data-lang="es-ES" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-es"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-es)"><rect width="26" height="17" fill="#C60B1E"/><rect y="4.25" width="26" height="8.5" fill="#FFC400"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">ES-ES</span></button></li>
+      <li><button type="button" data-lang="it-IT" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-it"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-it)"><rect width="8.67" height="17" fill="#008C45"/><rect x="8.67" width="8.67" height="17" fill="#ffffff"/><rect x="17.34" width="8.66" height="17" fill="#CD212A"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">IT-IT</span></button></li>
+      <li><button type="button" data-lang="fr-FR" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-fr"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-fr)"><rect width="8.67" height="17" fill="#0055A4"/><rect x="8.67" width="8.67" height="17" fill="#ffffff"/><rect x="17.34" width="8.66" height="17" fill="#EF4135"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">FR-FR</span></button></li>
+    </ul>
+  </div>
+  <a href="#contato" class="nav__cta" data-open-lead>
+    Agendar reunião
+  </a>
+</div>
+
+<!-- ================ CASE ================ -->
+<main class="case" id="case">
+
+  <section class="case-hero mse-hero" data-screen-label="01 Hero">
+<div class="mse-hero__media mse-media mse-media--q"><video class="mse-hero__video" data-restart src="uploads/mse/mse-hero.mp4" muted loop playsinline autoplay preload="auto" aria-label="MSE Naval — motion do site"></video></div>
+<div class="case-hero__inner">
+<span class="case-hero__eyebrow reveal">Maritime Tech</span>
+<h1 class="case-hero__title reveal reveal--delay-1">MSE NAVAL</h1>
+</div>
+</section>
+
+<!-- METADADOS + SOBRE -->
+  <section class="case-body">
+    <aside class="case-meta reveal">
+      <div class="case-meta__item">
+        <span class="case-meta__label">Projeto selecionado</span>
+        <span class="case-meta__value">MSE Naval</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Abordagem</span>
+        <span class="case-meta__value">Sistema operacional interno e presença digital para um grupo de engenharia naval</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Tipo</span>
+        <span class="case-meta__value">Aplicativo mobile-first com painel web e sites institucionais</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Fundação técnica</span>
+        <span class="case-meta__value">Modo offline, geolocalização, assinatura digital, relatórios em PDF</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Frente</span>
+        <span class="case-meta__value">B2B</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Escopo</span>
+        <span class="case-meta__value">End-to-end, do desenvolvimento à publicação nas lojas</span>
+      </div>
+    </aside>
+
+    <div class="case-main">
+      <div class="case-about reveal reveal--delay-1">
+        <span class="case-about__label">Sobre</span>
+        <p class="case-about__text">O Grupo MSE atua com engenharia, inspeção e consultoria para os setores marítimo, fluvial e portuário. O trabalho acontece dentro de navios, em cais e em plataformas, quase sempre distante de um sinal de internet estável.</p>
+        <p class="case-about__text">A CHOSING© construiu o sistema que organiza essa operação de ponta a ponta. O vistoriador abre a demanda, faz o check-in no local, preenche as etapas da inspeção e registra tudo no celular, mesmo sem conexão. Quando o sinal volta, os dados são sincronizados automaticamente e o relatório sai padronizado, com a assinatura de quem fez a vistoria.</p>
+        <p class="case-about__text">Junto com o sistema, a CHOSING© desenvolveu a presença digital do grupo: os sites da MSE Naval e da MSE Log, bilíngues em português e inglês, com as áreas de atuação e os projetos em destaque de cada empresa.</p>
+      </div>
+
+      </div>
+</section>
+
+<svg class="i-sprite" aria-hidden="true"><symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.4"></circle></symbol><symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></symbol><symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol><symbol id="i-ship" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 14.5h18l-2.6 5h-12.8z"/><path d="M6 14.5V10h12v4.5M10 10V6h4v4"/></symbol><symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 5v14M5 12h14"/></symbol></svg>
+<div class="mse-wrap">
+
+<section class="mse-sec mse-sites" data-screen-label="03 Sites">
+<div class="mse-stage mb mb-photo mse-stage--clear">
+<div class="mse-stage__bg mse-media mse-media--q"><img src="assets/mse/mse-bg-containers.jpg" alt="" decoding="async" /></div>
+<div class="mse-browser mse-browser--min mse-grow mse-io">
+<div class="mse-browser__bar mse-browser__bar--min"><span class="mse-dots"><i></i><i></i><i></i></span></div>
+<div class="mse-browser__view mse-browser__view--shot mse-io">
+<img class="mse-browser__shot" src="assets/mse/mse-site-naval-home.jpg" alt="Home do site msenaval.com: Engenharia naval de precisão e consultoria especializada" decoding="async" />
+</div>
+</div>
+</div>
+<div class="mse-row2">
+<div class="mse-stage mse-stage--sm mse-appshot mb mb-navy mse-io"><img src="assets/mse/mse-app-icon-phone.png" alt="Ícone do app MSE Naval na tela inicial de um iPhone" loading="lazy" /></div>
+<div class="mse-lang mb mb-gray mse-io" data-lang-swap>
+<div class="mse-lang__top"><div class="mse-lt" aria-hidden="true"><span class="mse-lt__k"></span><b><svg class="mse-lt__f" viewBox="0 0 28 20"><rect width="28" height="20" fill="#009C3B"></rect><polygon points="14,2.2 25.6,10 14,17.8 2.4,10" fill="#FFDF00"></polygon><circle cx="14" cy="10" r="4.6" fill="#002776"></circle></svg>PT</b><b><svg class="mse-lt__f" viewBox="0 0 28 20"><rect width="28" height="20" fill="#fff"></rect><rect y="0.00" width="28" height="1.54" fill="#B22234"></rect><rect y="3.08" width="28" height="1.54" fill="#B22234"></rect><rect y="6.15" width="28" height="1.54" fill="#B22234"></rect><rect y="9.23" width="28" height="1.54" fill="#B22234"></rect><rect y="12.31" width="28" height="1.54" fill="#B22234"></rect><rect y="15.38" width="28" height="1.54" fill="#B22234"></rect><rect y="18.46" width="28" height="1.54" fill="#B22234"></rect><rect width="11.6" height="10.77" fill="#3C3B6E"></rect></svg>EN</b></div><div class="mse-lang__url mse-swap"><span>msenaval.com/pt</span><span>msenaval.com/en</span></div></div>
+<div class="mse-lang__title mse-swap"><p lang="pt-BR">Engenharia naval<br>de precisão e<br>consultoria<br>especializada.</p><p lang="en">Precision naval engineering and specialized consultancy.</p></div>
+</div>
+</div>
+</section>
+
+<section class="mse-sec mse-offline" data-screen-label="04 Offline">
+<div class="mse-stage mse-stage--login mb mb-photo">
+<div class="mse-stage__bg mse-media mse-media--q"><img src="uploads/mse/mse-pb-carga.jpg" alt="" decoding="async" /></div>
+<div class="mse-browser mse-browser--min mse-grow mse-io">
+<div class="mse-browser__bar mse-browser__bar--min"><span class="mse-dots"><i></i><i></i><i></i></span></div>
+<div class="mse-browser__view mse-io">
+<picture class="mse-login"><source media="(max-width:760px)" srcset="assets/mse/mse-site-naval-login-m.png" /><img src="assets/mse/mse-site-naval-login.png" alt="Página de login do site MSE Naval" /></picture>
+</div>
+</div>
+</div>
+<div class="mse-stage mse-stage--home mb mb-photo mse-stage--clear">
+<div class="mse-stage__bg mse-media mse-media--q"><img src="assets/mse/mse-bg-port.jpg" alt="" decoding="async" /></div>
+<div class="mse-browser mse-browser--min mse-grow mse-io">
+<div class="mse-browser__bar mse-browser__bar--min"><span class="mse-dots"><i></i><i></i><i></i></span></div>
+<div class="mse-browser__view mse-io">
+<div class="mse-view__ph" aria-hidden="true"><span>Site · mselog.com</span></div>
+<video class="mse-browser__video" muted loop playsinline preload="none" data-mp4="assets/mse/mse-site-log.mp4" aria-label="Gravação do site mselog.com rolando do topo ao rodapé" disablepictureinpicture></video>
+</div>
+</div>
+</div>
+<div class="mse-split">
+<div class="mse-phonestage mb">
+<div class="mse-phone mse-loop mse-io" style="--d:10s" role="img" aria-label="Animação do app: sem sinal, três registros ficam pendentes no aparelho; quando o sinal volta, sincronizam e o aviso some">
+<div class="ph-screen">
+<div class="ph-top">
+<div class="ph-status"><span>9:41</span><span class="ph-island"></span><span class="ph-icons"><span class="ph-sig"><i style="--at:.50"></i><i style="--at:.52"></i><i style="--at:.54"></i><i style="--at:.56"></i></span><span class="ph-bat"></span></span></div>
+<div class="ph-head"><span class="ph-back"></span><b>Inspection</b><span></span></div>
+</div>
+<div class="ph-off"><span class="st" style="--at:-1;--out:.88;--y:0px"><i></i>Sem conexão · salvando no aparelho</span><span class="st ph-on" style="--at:.88;--y:0px"><i></i>Conectado · tudo sincronizado</span></div>
+<div class="ph-stp"><div class="ph-stp__t"><b>MV NORTHERN STAR</b><small>Cargo inspection · Step 2 of 4</small></div><div class="ph-stp__r"><i class="d"><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg></i><i class="c">2</i><i>3</i><i>4</i></div></div>
+<div class="ph-body">
+<div class="ph-row"><b>Registros</b><span class="ph-count"><span class="ph-n"></span>&nbsp;pendente<span class="ph-s">s</span></span></div>
+<div class="ph-rec st" style="--at:.10"><span class="ph-th ph-th--n"><svg class="ic" aria-hidden="true"><use href="#i-cam"></use></svg></span><span class="ph-tx"><b>Foto da seção</b><small>Porão 2 · bombordo</small></span><span class="ph-chip" style="--f:.76"><i class="p">Pendente</i><i class="s">Sincronizado</i></span></div>
+<div class="ph-rec st" style="--at:.22"><span class="ph-th ph-th--o"><svg class="ic" aria-hidden="true"><use href="#i-box"></use></svg></span><span class="ph-tx"><b>Item de peação</b><small>Corrente 13 mm · OK</small></span><span class="ph-chip" style="--f:.80"><i class="p">Pendente</i><i class="s">Sincronizado</i></span></div>
+<div class="ph-rec st" style="--at:.34"><span class="ph-th ph-th--b"><svg class="ic" aria-hidden="true"><use href="#i-eye"></use></svg></span><span class="ph-tx"><b>Observação</b><small>Olhal com desgaste leve</small></span><span class="ph-chip" style="--f:.84"><i class="p">Pendente</i><i class="s">Sincronizado</i></span></div>
+<div class="ph-sync st" style="--at:.58;--out:.86"><div class="ph-sync__r"><span>Sincronizando 3 itens</span><span class="ph-pc"></span></div><div class="ph-track"><i></i></div></div>
+</div>
+<div class="ph-btns"><span class="ph-btn">CONTINUE</span><span class="ph-btn ph-btn--o">PAUSE</span></div>
+</div>
+</div>
+</div>
+<div class="mse-copy reveal">
+<p>A maioria dos sistemas de campo pressupõe a existência de rede e improvisa quando ela falha. Partimos do contrário: o normal é estar<br>sem sinal, e a sincronização ocorre assim que há conexão.</p>
+<p>Parece detalhe de implementação, mas muda a arquitetura inteira.<br>Um sistema adaptado para suportar queda de conexão e um sistema construído assumindo que não tem conexão parecem iguais em uma demonstração. No convés, comportam-se de maneira muito diferente.</p>
+</div>
+</div>
+</section>
+
+<section class="mse-sec mse-sync" data-screen-label="05 Integridade">
+<figure class="mse-photo mse-media mse-media--q"><video class="mse-photo__v" src="uploads/mse/mse-log-motion.mp4" muted loop playsinline autoplay preload="metadata" data-restart aria-label="MSE Log — motion"></video><h2 class="mse-photo__t" style="text-transform:none;font-weight:400">Guardar o dado é fácil.<br>O desafio vem logo depois.</h2></figure>
+<div class="mse-dg mb mb-navy mse-loop mse-io" style="--d:15s;margin-top:clamp(12px,1.2vw,20px)" role="img" aria-label="Diagrama: edição simultânea resolvida pelo carimbo de tempo, envio interrompido que retoma do mesmo ponto, e laudo que só é assinado quando todos os itens chegam">
+<div class="dg-p">
+<div class="dg-c">
+<div class="dg-devs"><div class="dg-app dg-app--off"><span class="dg-app__h">Vistoriador · offline</span><span class="dg-app__b"><b>Registro #0142</b><em class="st" style="--at:.03">edição · 14:02:11</em></span></div><div class="dg-app"><span class="dg-app__h">Escritório</span><span class="dg-app__b"><b>Registro #0142</b><em class="st" style="--at:.10">edição · 14:05:47</em></span></div></div>
+<div class="dg-wires"><i class="kx v" style="--a:.05;--b:.08;left:25%"></i><i class="kx v" style="--a:.12;--b:.15;left:75%"></i><i class="kx h" style="--a:.15;--b:.18"></i><i class="kx v2" style="--a:.17;--b:.19"></i></div>
+<div class="dg-app"><span class="dg-app__h">Registro #0142 · servidor</span><span class="dg-app__b"><em class="st" style="--at:.19"><span>v2 · 14:05:47</span><i class="dg-ok">Vale</i></em><em class="st dg-h" style="--at:.23">v1 · 14:02:11 · histórico</em></span></div>
+</div>
+<div class="dg-txt"><span class="dg-num">Edição simultânea</span><p class="dg-cap">A edição mais recente vence. O histórico fica.</p></div>
+</div>
+<div class="dg-p dg-dim" style="--at:.32">
+<div class="dg-c dg-c2">
+<div class="dg-seg"><i class="dg-fill"></i><span class="dg-mark st" style="--at:.45;--y:0px"></span></div>
+<div class="dg-ends"><span class="dg-dev"><i></i>Aparelho</span><span class="dg-pp"></span><span class="dg-dev dg-dev--s"><i></i>Servidor</span></div>
+<div class="dg-stat"><span class="st" style="--at:-1;--out:.35;--y:0px">aguardando sinal</span><span class="st dg-warn" style="--at:.35;--out:.45;--y:0px">enviando · 8 blocos</span><span class="st dg-bad" style="--at:.45;--out:.52;--y:0px">Conexão perdida · 62%</span><span class="st" style="--at:.52;--out:.62;--y:0px">retomando do bloco 6</span><span class="st dg-good" style="--at:.62;--y:0px">Sincronizado · nenhum bloco duplicado</span></div>
+</div>
+<div class="dg-txt"><span class="dg-num">Envio interrompido</span><p class="dg-cap">A sincronização retoma de onde parou.</p></div>
+</div>
+<div class="dg-p dg-dim" style="--at:.64">
+<div class="dg-c dg-c3">
+<ul class="dg-list"><li><span class="st" style="--at:.68">Seção de carga · 12 fotos</span></li><li><span class="st" style="--at:.71">Peação · 24 itens</span></li><li><span class="st" style="--at:.74">Içamento · 3 operações</span></li><li><span class="st" style="--at:.77">Estiva a bordo</span></li><li><span class="st" style="--at:.80">Observações · 2</span></li></ul>
+<div class="dg-foot3"><span>itens recebidos <span class="dg-li"></span>/5</span><span class="dg-sigw"><svg class="dg-sign" viewBox="0 0 120 34" aria-hidden="true"><path class="kx" style="--a:.80;--b:.90" pathLength="1" d="M4 26C12 8 20 6 22 18S30 30 36 16 48 4 52 20 64 28 72 14 90 10 116 18"></path></svg><span class="dg-sigwho st" style="--at:.905;--y:4px">R. Lima · 14:06</span></span></div>
+</div>
+<div class="dg-txt"><span class="dg-num">Laudo íntegro</span><p class="dg-cap">O laudo só fecha quando tudo chegou.</p></div>
+</div>
+</div>
+<div class="mse-split">
+<div></div>
+<div class="mse-copy reveal">
+<p>Quando o mesmo registro é editado em dois lugares diferentes, qual versão vale? Se a sincronização cair no meio, como garantir que nada se perdeu?<br>E como manter a integridade de um laudo que tem valor documental?</p>
+<p class="g">Respondemos a essas perguntas na arquitetura, antes de escrever a primeira tela. Cada registro carrega a informação necessária para saber o que veio primeiro, a sincronização retoma de onde parou sem duplicar nada, e o laudo só fecha quando tudo de que ele depende chegou íntegro.</p>
+</div>
+</div>
+</section>
+
+<section class="mse-sec mse-comp" data-screen-label="06 Componentes">
+<div class="mse-bento">
+
+<div class="bn bn--tall mb mb-photo mse-stage--clear mse-loop mse-io" style="--d:10s" role="img" aria-label="Laudo em PDF se montando: cabeçalho, fotos, tabela e assinatura">
+<div class="mse-stage__bg mse-media mse-media--q"><img src="assets/mse/mse-bg-porto-containers.jpg" alt="" decoding="async" /></div>
+<div class="bn-stage"><div class="pdf">
+<div class="pdf-h st" style="--at:.02"><img src="assets/mse/mse-logo-navy.png" alt="" /><span>Survey report<br>Nº 0142</span></div>
+<div class="pdf-meta st" style="--at:.07"><span><em>Vessel</em>MV NORTHERN STAR</span><span><em>IMO</em>9000000</span><span><em>Port</em>Rio de Janeiro</span><span><em>Surveyor</em>R. Lima</span></div>
+<div class="pdf-ph"><span class="st mse-media mse-media--q" style="--at:.12"><img src="uploads/mse/mse-pb-carga.jpg" alt="" loading="lazy" /></span><span class="st mse-media mse-media--q" style="--at:.15"><img src="uploads/mse/mse-pb-vistoriador.jpg" alt="" loading="lazy" /></span><span class="st mse-media mse-media--q" style="--at:.18"><img src="uploads/mse/mse-pb-carga.jpg" alt="" loading="lazy" style="object-position:20% 30%;transform:scale(1.6)" /></span><span class="st mse-media mse-media--q" style="--at:.21"><img src="uploads/mse/mse-pb-vistoriador.jpg" alt="" loading="lazy" style="object-position:70% 40%;transform:scale(1.5)" /></span></div>
+<div class="pdf-tb"><div class="pdf-tr pdf-th st" style="--at:.28"><span>Item</span><span>Qty</span><span>Status</span></div><div class="pdf-tr st" style="--at:.31"><span>Chain 13 mm</span><span>24</span><span class="pdf-ok">OK</span></div><div class="pdf-tr st" style="--at:.35"><span>Turnbuckle</span><span>24</span><span class="pdf-ok">OK</span></div><div class="pdf-tr st" style="--at:.39"><span>Web lashing</span><span>12</span><span class="pdf-ok">OK</span></div><div class="pdf-tr st" style="--at:.43"><span>D-ring</span><span>48</span><span class="pdf-ok">OK</span></div></div>
+<div class="pdf-sig"><div class="pdf-sig__who"><svg viewBox="0 0 120 34" aria-hidden="true"><path class="kx" style="--a:.54;--b:.70" pathLength="1" d="M4 26C12 8 20 6 22 18S30 30 36 16 48 4 52 20 64 28 72 14 90 10 116 18"></path></svg><span class="pdf-sig__name st" style="--at:.70;--y:0px">R. Lima · Surveyor</span></div><span class="pdf-sig__date st" style="--at:.74;--y:0px">08/11/2026</span></div>
+</div></div>
+</div>
+
+<div class="bn bn--wide mb mb-navy mse-loop mse-io" style="--d:7.5s" role="img" aria-label="Stepper da inspeção avançando pelas quatro etapas">
+<div class="bn-stage"><div class="app-card stp">
+<div class="stp-head"><span class="stp-back"></span><b>Inspection</b><span class="stp-n"></span></div>
+<div class="stp-v"><b>MV NORTHERN STAR</b>Cargo lashing survey · IMO 9000000</div>
+<div class="stp-row"><div class="stp-s" style="--i:0"><span class="stp-c"><i class="n">1</i><i class="a">1</i><i class="d"></i></span><span class="stp-l">Cargo inspection</span></div><div class="stp-s" style="--i:1"><span class="stp-c"><i class="n">2</i><i class="a">2</i><i class="d"></i></span><span class="stp-l">Lifting items</span></div><div class="stp-s" style="--i:2"><span class="stp-c"><i class="n">3</i><i class="a">3</i><i class="d"></i></span><span class="stp-l">Lifting operation</span></div><div class="stp-s" style="--i:3"><span class="stp-c"><i class="n">4</i><i class="a">4</i><i class="d"></i></span><span class="stp-l">Cargo storage on board</span></div></div>
+<div class="stp-btns"><span class="ab-btn ab-btn--o">PAUSE</span><span class="ab-btn">CONTINUE</span></div>
+</div></div>
+</div>
+
+<div class="bn mb mb-gray mse-loop mse-io" style="--d:8s" role="img" aria-label="Card de demanda com progresso de 0 a 100% e status mudando de Active para Finished">
+<div class="bn-stage"><div class="app-card dm">
+<div class="dm-top"><span class="dm-chips"><span class="chip chip--st"><i class="a">Active</i><i class="c">Finished</i></span><span class="chip chip--md"><i>Medium</i></span></span><span class="dm-id">#D-0142</span></div>
+<b class="dm-t">MV NORTHERN STAR</b>
+<span class="dm-s">Cargo lashing survey · IMO 9000000</span>
+<span class="dm-loc"><svg class="ic" aria-hidden="true"><use href="#i-pin"></use></svg>Porto do Rio · Cais comercial</span>
+<div class="dm-prog"><div class="dm-pr"><span>Progress</span><span class="dm-pc"></span></div><div class="dm-track"><i></i></div></div>
+<div class="dm-foot"><span class="dm-av">RL</span><span>R. Lima</span><span class="dm-date">08 Nov · 14:00</span></div>
+</div></div>
+</div>
+
+<div class="bn mb mb-navy mse-loop mse-io" style="--d:6s;--tf:.5;background:#d45256" role="img" aria-label="Notificação push do app MSE: nova demanda atribuída">
+<div class="bn-stage bn-stage--top"><div class="nt-ph">
+<div class="nt-wall mse-media mse-media--q"><img src="uploads/mse/mse-pb-vistoriador.jpg" alt="" loading="lazy" /></div>
+<span class="nt-island"></span><span class="nt-date">domingo, 8 de novembro</span><span class="nt-time">9:41</span>
+<div class="nt-push st" style="--at:.12;--out:.86;--y:-160%"><span class="nt-ic"><img src="assets/mse/mse-symbol-white.png" alt="" /></span><div><div class="nt-r"><b>Nova demanda atribuída</b><small>agora</small></div><span>MV NORTHERN STAR · Cargo lashing survey · hoje, 14:00</span></div></div>
+</div></div>
+</div>
+
+<div class="bn bn--full mb mb-gray cs mse-io" role="img" aria-label="Escala de cor da MSE: nove tons de azul-marinho e o vermelho MSE Naval"><i style="background:#EEF0FA;--i:0"></i><i style="background:#D3D8F1;--i:1"></i><i style="background:#A9B3E3;--i:2"></i><i style="background:#7484CF;--i:3"></i><i style="background:#4457B8;--i:4"></i><i style="background:#26389E;--i:5"></i><i style="background:#172981;--i:6"></i><i style="background:#111F66;--i:7"></i><i style="background:#0A123D;--i:8"></i><i style="background:#D42A37;--i:9"></i><i style="background:#E64551;--i:10"></i></div>
+
+<div class="bn bn--wide mb mb-gray ty mse-io" role="img" aria-label="Espécime tipográfico da Inter Display">
+<div class="ty-name">Inter Display<span>Regular · Medium · SemiBold</span></div>
+<div class="ty-l"><span class="ty-aa">Aa</span><span class="ty-set" aria-hidden="true"><i style="--i:0">A</i><i style="--i:1">a</i><i style="--i:2">B</i><i style="--i:3">b</i><i style="--i:4">C</i><i style="--i:5">c</i><i style="--i:6">D</i><i style="--i:7">d</i><i style="--i:8">E</i><i style="--i:9">e</i><i style="--i:10">F</i><i style="--i:11">f</i><i style="--i:12">G</i><i style="--i:13">g</i><i style="--i:14">H</i><i style="--i:15">h</i><i style="--i:16">I</i><i style="--i:17">i</i><i style="--i:18">J</i><i style="--i:19">j</i><i style="--i:20">K</i><i style="--i:21">k</i><i style="--i:22">L</i><i style="--i:23">l</i><i style="--i:24">M</i><i style="--i:25">m</i><i style="--i:26">N</i><i style="--i:27">n</i><i style="--i:28">O</i><i style="--i:29">o</i><i style="--i:30">P</i><i style="--i:31">p</i><i style="--i:32">Q</i><i style="--i:33">q</i><i style="--i:34">R</i><i style="--i:35">r</i><i style="--i:36">S</i><i style="--i:37">s</i><i style="--i:38">T</i><i style="--i:39">t</i><i style="--i:40">U</i><i style="--i:41">u</i><i style="--i:42">V</i><i style="--i:43">v</i><i style="--i:44">W</i><i style="--i:45">w</i><i style="--i:46">X</i><i style="--i:47">x</i><i style="--i:48">Y</i><i style="--i:49">y</i><i style="--i:50">Z</i><i style="--i:51">z</i></span></div>
+<div class="ty-r"><span class="ty-num">01234<br>56789</span></div>
+</div>
+
+<div class="bn mb mb-navy lg mse-io" role="img" aria-label="Símbolo da MSE"><div class="bn-stage"><img class="lg-sym" src="assets/mse/mse-symbol-white.png" alt="" /></div></div>
+
+<div class="bn mb mb-navy ck mse-loop mse-io" style="--d:6s" role="img" aria-label="Check-in por geolocalização no Porto do Rio, cais comercial">
+<div class="map">
+<div class="map-grid"></div>
+<i class="map-x kx" style="--a:.02;--b:.2"></i><i class="map-y kx" style="--a:.04;--b:.22"></i>
+<div class="map-pin"><i class="map-fence st" style="--at:.08;--y:0px"></i><i class="map-acc kx" style="--a:.1;--b:.32"></i><i class="map-ring kx" style="--a:.34;--b:.64"></i><i class="map-ring kx" style="--a:.46;--b:.76"></i><span class="map-dot st" style="--at:.3;--y:-14px"><i></i></span></div>
+<span class="map-ok st" style="--at:.4;--y:0px">Check-in confirmado</span>
+<div class="map-gps"><span class="st" style="--at:.06;--out:.32;--y:0px">GPS · precisão ± 48 m</span><span class="st" style="--at:.32;--y:0px">GPS · precisão ± 4 m</span></div>
+</div>
+<div class="map-cap"><b>Check-in · Porto do Rio · Cais comercial</b><small>22°53′42″S 43°11′05″W · 14:02</small></div>
+</div>
+
+<div class="bn bn--wide mb mb-gray mse-io" role="img" aria-label="Painel da Home: Active Demands 14, Total Demands 312, Active Surveys 6, In Review 3">
+<div class="bn-stage"><div class="hm">
+<div class="hm-top"><div><small>Sunday, 8 November</small><b>Good morning, R. Lima</b></div><img src="assets/mse/mse-logo-white.png" alt="MSE" /></div>
+<div class="hm-g"><div class="hm-c"><span class="hm-ic"><svg class="ic" aria-hidden="true"><use href="#i-folder"></use></svg></span><span class="hm-l">Active Demands</span><b class="ct" style="--to:14"></b></div><div class="hm-c"><span class="hm-ic"><svg class="ic" aria-hidden="true"><use href="#i-box"></use></svg></span><span class="hm-l">Total Demands</span><b class="ct" style="--to:312"></b></div><div class="hm-c"><span class="hm-ic"><svg class="ic" aria-hidden="true"><use href="#i-ship"></use></svg></span><span class="hm-l">Active Surveys</span><b class="ct" style="--to:6"></b></div><div class="hm-c"><span class="hm-ic"><svg class="ic" aria-hidden="true"><use href="#i-eye"></use></svg></span><span class="hm-l">In Review</span><b class="ct" style="--to:3"></b></div></div>
+<div class="hm-a"><span><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg>New Report</span><span><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg>New Survey</span></div>
+</div></div>
+</div>
+
+<div class="bn bn--wide mb mb-gray sc mse-io" data-hover-loop role="img" aria-label="Componentes do site da MSE Naval: botão Comece um projeto, seletor PT/EN e card de área de atuação">
+<div class="bn-stage">
+<div class="sc-l"><span class="sc-btn">Comece um projeto<i class="sc-arr">→</i></span><span class="sc-lang"><i class="k"></i><b><svg class="mse-lt__f" viewBox="0 0 28 20"><rect width="28" height="20" fill="#009C3B"></rect><polygon points="14,2.2 25.6,10 14,17.8 2.4,10" fill="#FFDF00"></polygon><circle cx="14" cy="10" r="4.6" fill="#002776"></circle></svg>PT</b><b><svg class="mse-lt__f" viewBox="0 0 28 20"><rect width="28" height="20" fill="#fff"></rect><rect y="0.00" width="28" height="1.54" fill="#B22234"></rect><rect y="3.08" width="28" height="1.54" fill="#B22234"></rect><rect y="6.15" width="28" height="1.54" fill="#B22234"></rect><rect y="9.23" width="28" height="1.54" fill="#B22234"></rect><rect y="12.31" width="28" height="1.54" fill="#B22234"></rect><rect y="15.38" width="28" height="1.54" fill="#B22234"></rect><rect y="18.46" width="28" height="1.54" fill="#B22234"></rect><rect width="11.6" height="10.77" fill="#3C3B6E"></rect></svg>EN</b></span></div>
+<div class="sc-card"><span class="sc-ic"><svg class="ic" aria-hidden="true"><use href="#i-ship"></use></svg></span><b>Vistorias de carga</b><span>Inspeção de carga, peação e estivagem a bordo.</span><span class="sc-more">Saiba mais<i>→</i></span></div>
+</div>
+</div>
+
+<div class="bn mb mb-red rd mse-io" role="img" aria-label="Ícone do app MSE"><div class="bn-stage"><span class="rd-ic"></span></div></div>
+
+</div>
+</section>
+
+</div>
+
+<section class="mse-close" data-screen-label="08 Fechamento">
+<div class="mse-close__in mse-io"><div class="mse-close__lk" role="img" aria-label="CHOSING© + MSE Naval"><img class="mse-close__ch" src="assets/chosing-logo-branca.png" alt="" /><span class="mse-close__plus">+</span><img class="mse-close__ms" src="assets/mse/mse-naval-wordmark-white.png" alt="" /></div></div>
+</section>
+
+<section class="case-cta" data-screen-label="CTA Demonstração">
+<div class="case-cta__col reveal">
+<span class="case-also__eyebrow">Demonstração</span>
+<h2 class="case-cta__title mse-cta-title">Sua operação<br>inteira em um<br>sistema só.</h2>
+<p class="case-cta__sub">Em 30 minutos, mostramos como um sistema feito para a sua operação, com a sua marca e IA desde o primeiro dia, funciona na prática.</p>
+<div class="case-cta__actions"><a class="cta-final__cta" href="#demo" data-open-form>Agendar demonstração <span class="arrow"></span></a></div>
+</div>
+<div class="case-cta__media reveal reveal--delay-1"><img src="assets/case-cta-team-2.png" alt="Time CHOSING trabalhando" loading="lazy" /></div>
+</section>
+
+  <!-- VEJA TAMBÉM — os retângulos cinza são PLACEHOLDERS de case. Para preencher,
+       troque o conteúdo do <a class="case-also__item"> por uma imagem:
+       <img src="assets/SUA-IMAGEM.jpg" alt=""> -->
+  <section class="case-also">
+    <div class="case-also__head reveal">
+      <span class="case-also__eyebrow">Outros projetos</span>
+      <h2 class="case-also__title">Veja também</h2>
+    </div>
+    <div class="case-carousel">
+      <!-- Carrossel animado de cases: os outros dois cases, repetidos 4x (duas metades iguais) para o loop contínuo sem faixa vazia em telas largas. -->
+      <div class="case-carousel__track">
+        <a class="case-ccard" href="licinexus.html">
+          <div class="project__media">
+            <video class="project__video" src="assets/licinexus-animation3.mp4" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="project__meta">
+              <span class="project__name">LiciNexus</span>
+              <span class="project__tags"><span class="project__tag">AI / LLM</span><span class="project__tag">Modelo próprio</span></span>
+            </div>
+          </div>
+        </a>
+        <a class="case-ccard" href="infrajus.html">
+          <div class="project__media">
+            <video class="project__video" src="assets/infrajus-animation.mp4" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="project__meta">
+              <span class="project__name">Infrajus</span>
+              <span class="project__tags"><span class="project__tag">SaaS</span><span class="project__tag">Jurídico</span></span>
+            </div>
+          </div>
+        </a>
+        <a class="case-ccard" href="licinexus.html" aria-hidden="true" tabindex="-1">
+          <div class="project__media">
+            <video class="project__video" src="assets/licinexus-animation3.mp4" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="project__meta">
+              <span class="project__name">LiciNexus</span>
+              <span class="project__tags"><span class="project__tag">AI / LLM</span><span class="project__tag">Modelo próprio</span></span>
+            </div>
+          </div>
+        </a>
+        <a class="case-ccard" href="infrajus.html" aria-hidden="true" tabindex="-1">
+          <div class="project__media">
+            <video class="project__video" src="assets/infrajus-animation.mp4" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="project__meta">
+              <span class="project__name">Infrajus</span>
+              <span class="project__tags"><span class="project__tag">SaaS</span><span class="project__tag">Jurídico</span></span>
+            </div>
+          </div>
+        </a>
+        <a class="case-ccard" href="licinexus.html" aria-hidden="true" tabindex="-1">
+          <div class="project__media">
+            <video class="project__video" src="assets/licinexus-animation3.mp4" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="project__meta">
+              <span class="project__name">LiciNexus</span>
+              <span class="project__tags"><span class="project__tag">AI / LLM</span><span class="project__tag">Modelo próprio</span></span>
+            </div>
+          </div>
+        </a>
+        <a class="case-ccard" href="infrajus.html" aria-hidden="true" tabindex="-1">
+          <div class="project__media">
+            <video class="project__video" src="assets/infrajus-animation.mp4" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="project__meta">
+              <span class="project__name">Infrajus</span>
+              <span class="project__tags"><span class="project__tag">SaaS</span><span class="project__tag">Jurídico</span></span>
+            </div>
+          </div>
+        </a>
+        <a class="case-ccard" href="licinexus.html" aria-hidden="true" tabindex="-1">
+          <div class="project__media">
+            <video class="project__video" src="assets/licinexus-animation3.mp4" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="project__meta">
+              <span class="project__name">LiciNexus</span>
+              <span class="project__tags"><span class="project__tag">AI / LLM</span><span class="project__tag">Modelo próprio</span></span>
+            </div>
+          </div>
+        </a>
+        <a class="case-ccard" href="infrajus.html" aria-hidden="true" tabindex="-1">
+          <div class="project__media">
+            <video class="project__video" src="assets/infrajus-animation.mp4" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="project__meta">
+              <span class="project__name">Infrajus</span>
+              <span class="project__tags"><span class="project__tag">SaaS</span><span class="project__tag">Jurídico</span></span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================ FOOTER ================ -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <div class="footer__brand-mark">
+        <video class="footer__brand-video" src="assets/footer-mark.mp4" autoplay loop muted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="CHOSING"></video>
+      </div>
+      <p>Companhia de engenharia digital<br>AI First. Plataformas, sistemas, modelos proprietários e infraestrutura crítica especializada.</p>
+    </div>
+
+    <div class="footer__col">
+      <h4>A CHOSING</h4>
+      <ul>
+        <li><a href="contato.html">Suporte</a></li>
+        <li><a href="projetos.html">Projetos</a></li>
+        <li><a href="#contato" data-open-lead>Agende uma reunião</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="about.html">Quem somos</a></li>
+        <li><a href="compliance.html">Compliance</a></li>
+        <li><a href="careers.html">Trabalhe conosco</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Social</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/poweredbychosing/" target="_blank" rel="noopener">Instagram<span class="arrow"></span></a></li>
+        <li><a href="https://www.linkedin.com/company/chosingdept/about/" target="_blank" rel="noopener">LinkedIn<span class="arrow"></span></a></li>
+        <li><a href="#">Behance<span class="arrow"></span></a></li>
+        <li><a href="#">Dribbble<span class="arrow"></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__giant">
+    <div class="footer__giant-stack" aria-label="CHOSING">
+      <canvas id="footer-logo-canvas" class="footer__giant-logo" aria-hidden="true"></canvas>
+    </div>
+    <span class="year">2026 / DEPT.</span>
+  </div>
+
+  <div class="footer__legal">
+    <span>Todos os direitos reservados.</span>
+    <div class="footer__legal-links">
+      <a href="privacy.html">Política de Privacidade</a>
+      <a href="cookies.html">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Cursor customizado sobre os cards -->
+<div class="case-cursor" id="case-cursor">Abrir projeto</div>
+
+<!-- ================ LEAD MODAL ================ -->
+<div class="lead-modal" id="lead-modal" aria-hidden="true">
+  <div class="lead-modal__card" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title">
+    <button class="lead-modal__close" type="button" aria-label="Fechar" data-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+        <line x1="7" y1="7" x2="17" y2="17"></line>
+        <line x1="17" y1="7" x2="7" y2="17"></line>
+      </svg>
+    </button>
+    <h2 class="lead-modal__title" id="lead-modal-title">Fale com um especialista <strong>CHOSING©</strong></h2>
+    <p class="lead-modal__sub">Insira seus dados abaixo:</p>
+    <form class="lead-modal__form" novalidate>
+      <div class="lead-modal__row">
+        <div class="lead-modal__field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"></path></svg>
+          <input type="text" name="nome" placeholder="Nome e sobrenome" autocomplete="name" required />
+        </div>
+        <div class="lead-modal__field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6.5 4h3l1.4 4-2 1.3a11 11 0 0 0 5.3 5.3l1.3-2 4 1.4v3a1.6 1.6 0 0 1-1.7 1.6A15.5 15.5 0 0 1 4.9 5.7 1.6 1.6 0 0 1 6.5 4Z"></path></svg>
+          <input type="tel" name="telefone" placeholder="Telefone com DDD" autocomplete="tel" inputmode="tel" required />
+        </div>
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="6" width="18" height="12"></rect><path d="m4 7.5 8 5L20 7.5"></path></svg>
+        <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 20V6a1.6 1.6 0 0 1 1.6-1.6h7A1.6 1.6 0 0 1 14.2 6v14"></path><path d="M14.2 9.5h4.2A1.6 1.6 0 0 1 20 11.1V20"></path><path d="M3 20h18"></path><path d="M7.2 8.2h3.6M7.2 11.6h3.6M7.2 15h3.6"></path></svg>
+        <input type="text" name="empresa" placeholder="Nome da sua empresa" autocomplete="organization" />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="8" width="18" height="12"></rect><path d="M9 8V6.2A1.6 1.6 0 0 1 10.6 4.6h2.8A1.6 1.6 0 0 1 15 6.2V8"></path></svg>
+        <input type="text" name="cargo" placeholder="Seu cargo" autocomplete="organization-title" />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="9" cy="8.5" r="2.8"></circle><path d="M3.5 19c0-3 2.4-4.8 5.5-4.8s5.5 1.8 5.5 4.8"></path><path d="M16.5 6.4a2.6 2.6 0 0 1 0 4.9"></path><path d="M17.5 14.4c2.3.5 3.6 2 3.6 4.2"></path></svg>
+        <select name="time" class="lead-modal__select" required>
+          <option value="" disabled selected hidden>Quantas pessoas há no time?</option>
+          <option value="1-10">1 a 10</option>
+          <option value="11-50">11 a 50</option>
+          <option value="51-200">51 a 200</option>
+          <option value="200+">Mais de 200</option>
+        </select>
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z"></path><path d="m4 12 8 4.5 8-4.5"></path><path d="m4 16.5 8 4.5 8-4.5"></path></svg>
+        <select name="necessidade" class="lead-modal__select" required>
+          <option value="" disabled selected hidden>Você precisa de um...</option>
+          <option value="plataforma">Plataforma com IA</option>
+          <option value="sistema">Sistema interno</option>
+          <option value="modelo">Modelo proprietário</option>
+          <option value="automacao">Automação inteligente</option>
+          <option value="consultoria">Consultoria / discovery</option>
+        </select>
+      </div>
+      <label class="lead-modal__check">
+        <input type="checkbox" name="termos" required />
+        <span>Eu li e concordo com a <a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+      </label>
+      <button type="submit" class="lead-modal__submit">Agendar reunião</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// ---------- NAV scroll state
+(function () {
+  const nav = document.getElementById('nav');
+  if (!nav) return;
+  window.addEventListener('scroll', () => {
+    var y = window.scrollY, on = nav.classList.contains('scrolled'); if (!on && y > 60) nav.classList.add('scrolled'); else if (on && y < 10) nav.classList.remove('scrolled');
+  });
+})();
+
+// ---------- Language switcher
+(() => {
+  const wrap = document.getElementById('nav-lang');
+  if (!wrap) return;
+  const btn = wrap.querySelector('.nav__lang-btn');
+  const menu = wrap.querySelector('.nav__lang-menu');
+  const current = wrap.querySelector('.nav__lang-current');
+  const labels = { 'pt-BR': 'PT-BR', 'en-US': 'EN-US', 'es-ES': 'ES-ES', 'it-IT': 'IT-IT', 'fr-FR': 'FR-FR' };
+  function setOpen(open) {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menu.classList.toggle('open', open);
+  }
+  btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+  menu.querySelectorAll('button[data-lang]').forEach((opt) => {
+    opt.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const lang = opt.getAttribute('data-lang');
+      current.textContent = labels[lang];
+      menu.querySelectorAll('button[data-lang]').forEach((o) => o.setAttribute('aria-selected', o === opt ? 'true' : 'false'));
+      document.documentElement.setAttribute('lang', lang);
+      setOpen(false);
+    });
+  });
+  document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+})();
+
+// ---------- Reveal on view + safety fallback
+(() => {
+  const items = [...document.querySelectorAll('.reveal')];
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.01, rootMargin: '0px 0px 120px 0px' });
+  items.forEach(el => io.observe(el));
+  const sweep = () => {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    items.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh + 200 && r.bottom > -200) el.classList.add('in');
+    });
+  };
+  setTimeout(sweep, 600);
+  window.addEventListener('load', () => setTimeout(sweep, 100), { once: true });
+})();
+
+// ---------- Lead modal
+(function () {
+  const modal = document.getElementById('lead-modal');
+  if (!modal) return;
+  let lastFocus = null;
+  function open() {
+    lastFocus = document.activeElement;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    const first = modal.querySelector('input, select');
+    if (first) setTimeout(() => first.focus(), 60);
+  }
+  function close() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-open-lead]').forEach(el => {
+    el.addEventListener('click', (e) => { e.preventDefault(); open(); });
+  });
+  modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', close));
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+  const form = modal.querySelector('.lead-modal__form');
+  if (form) {
+    // Envio real via lead-config.js; só vai para obrigado.html depois de um 2xx.
+    const L = window.ChosingLead;
+    const tel = form.querySelector('[name=telefone]');
+    if (tel && L) tel.addEventListener('input', () => { tel.setCustomValidity(''); tel.value = L.phoneMask(tel.value); });
+    let status = form.querySelector('.lead-modal__status');
+    if (!status) {
+      status = document.createElement('p');
+      status.className = 'lead-modal__status'; status.setAttribute('role', 'alert'); status.hidden = true;
+      form.appendChild(status);
+    }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (form.dataset.busy) return;
+      if (tel && L) tel.setCustomValidity(L.phoneDigits(tel.value).length < 10 ? 'Informe um telefone com DDD.' : '');
+      if (form.reportValidity && !form.reportValidity()) return;
+      const btn = form.querySelector('[type=submit]');
+      const data = L ? L.read(form) : {};
+      data.origem = 'modal:' + (location.pathname.split('/').pop() || 'index.html');
+      form.dataset.busy = '1'; if (btn) btn.disabled = true; status.hidden = true;
+      (L ? L.send(data) : Promise.reject(new Error('lead-config.js ausente')))
+        .then(() => { window.location.href = 'obrigado.html'; })
+        .catch(() => {
+          delete form.dataset.busy; if (btn) btn.disabled = false;
+          status.innerHTML = L ? L.errorHTML(data) : 'Não foi possível enviar agora. Tente novamente.';
+          status.hidden = false;
+        });
+    });
+  }
+  // reflect filled state on selects so placeholder greys out correctly
+  modal.querySelectorAll('.lead-modal__select').forEach((sel) => {
+    sel.addEventListener('change', () => sel.classList.toggle('filled', !!sel.value));
+  });
+})();
+
+// ---------- Seamless loop for the giant footer logo via two crossfading videos
+(() => {
+  const stack = document.querySelector('.footer__giant-stack');
+  if (!stack) return;
+  const a = stack.querySelector('.footer__giant-img--a');
+  const b = stack.querySelector('.footer__giant-img--b');
+  if (!a || !b) return;
+  [a, b].forEach((v) => { v.muted = true; v.loop = false; v.playsInline = true; });
+
+  const FADE = 0.9;
+  const MIN_SWAP_MS = 600;
+  let activeIsA = true, lastSwitch = 0, started = false;
+
+  function startActive() { if (started) return; started = true; a.play().catch(() => {}); }
+  const startIO = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { startActive(); startIO.disconnect(); }
+  }, { rootMargin: '1400px' });
+  startIO.observe(stack);
+
+  let prefetched = false;
+  function prefetchLogo() {
+    if (prefetched) return; prefetched = true;
+    a.preload = 'auto';
+    try { a.load(); } catch (e) {}
+  }
+  function schedulePrefetch() {
+    const ric = window.requestIdleCallback || function (cb) { return setTimeout(cb, 1400); };
+    ric(prefetchLogo, { timeout: 3000 });
+  }
+  if (document.readyState === 'complete') schedulePrefetch();
+  else window.addEventListener('load', schedulePrefetch, { once: true });
+
+  function loop() {
+    const cur = activeIsA ? a : b;
+    const other = activeIsA ? b : a;
+    const d = cur.duration;
+    if (isFinite(d) && d > 0 && !cur.paused) {
+      if (cur.currentTime >= d - FADE && performance.now() - lastSwitch > MIN_SWAP_MS) {
+        lastSwitch = performance.now();
+        try { other.currentTime = 0; } catch (e) {}
+        other.play().catch(() => {});
+        activeIsA = !activeIsA;
+        stack.classList.toggle('is-b', !activeIsA);
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+
+<script>
+// ---------- Custom cursor "Abrir projeto" sobre os cards do carrossel
+(function () {
+  const cur = document.getElementById('case-cursor');
+  if (!cur) return;
+  let active = false, rx = 0, ry = 0, cx = 0, cy = 0, raf = null;
+  function tick() {
+    cx += (rx - cx) * 0.2;
+    cy += (ry - cy) * 0.2;
+    cur.style.left = cx + 'px';
+    cur.style.top = cy + 'px';
+    if (active || Math.abs(rx - cx) > 0.5 || Math.abs(ry - cy) > 0.5) {
+      raf = requestAnimationFrame(tick);
+    } else { raf = null; }
+  }
+  const zone = document.querySelector('.case-carousel');
+  if (zone) {
+    zone.addEventListener('mouseenter', (e) => {
+      rx = e.clientX; ry = e.clientY; cx = rx; cy = ry;
+      active = true; cur.classList.add('active');
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+    zone.addEventListener('mouseleave', () => {
+      active = false; cur.classList.remove('active');
+    });
+  }
+  document.addEventListener('mousemove', (e) => {
+    rx = e.clientX; ry = e.clientY;
+    if (active && !raf) raf = requestAnimationFrame(tick);
+  });
+})();
+</script>
+<script src="assets/footer-logo-dots.js"></script>
+<script src="nav-transition.js"></script>
+<script src="nav-mobile.js" defer></script>
+<script src="case-cta.js"></script>
+<script src="mse-case.js?v=5"></script>
+</body>
+</html>

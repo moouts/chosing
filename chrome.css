@@ -1,0 +1,428 @@
+/* CHOSING© — shared chrome: header, lead modal, touch targets, photo treatment.
+   One rule per state. Loaded after styles.css + brand.css on the home, Sobre and Projetos. */
+
+/* ===================== HEADER ===================== */
+:root{--hdr-h:70px;--hdr-pl:28px;--hdr-pr:16px;--h-fg:#F5F5F3;--h-bg:#000;--h-line:#262626;--h-bd:#3a3a3a;--h-cta-bg:#F5F5F3;--h-cta-fg:#000;--h-logo:none;--ease-out:cubic-bezier(.16,1,.3,1);--ease-in:cubic-bezier(.55,.055,.675,.19)}
+html.hdr-on-light{--h-fg:#000;--h-bg:#F5F5F3;--h-line:#D4D4D2;--h-bd:#c4c4c2;--h-cta-bg:#000;--h-cta-fg:#F5F5F3;--h-logo:invert(1)}
+html.mo-lock{--h-fg:#F5F5F3;--h-bg:#000;--h-line:#262626;--h-bd:#3a3a3a;--h-cta-bg:#F5F5F3;--h-cta-fg:#000;--h-logo:none}
+@media (max-width:767px){:root{--hdr-h:64px;--hdr-pl:20px;--hdr-pr:12px}}
+@media (min-width:1921px){:root{--hdr-pl:calc((100vw - 1920px) / 2 + 28px);--hdr-pr:calc((100vw - 1920px) / 2 + 16px)}}
+
+.hdr-bg{display:none;position:fixed;left:0;right:0;top:0;height:var(--hdr-h);z-index:48;background:var(--h-bg);opacity:0;pointer-events:none;transition:opacity .3s ease,background-color .3s ease}
+.hdr-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--h-line);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease-out),background-color .3s ease}
+html.mo-lock .hdr-bg{opacity:0}
+
+.nav,.nav--blend{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--hdr-h);min-height:0;padding:0 var(--hdr-pr) 0 var(--hdr-pl);display:flex;align-items:center;background:transparent;border:0;mix-blend-mode:normal;pointer-events:none;transform:none}
+.nav__logo{position:relative;display:flex;align-items:center;pointer-events:auto;flex:none}
+/* logo ⇄ icon: one GSAP timeline (brand-core.js) that reverses from wherever it is — no stacked CSS delays.
+   Without GSAP the CSS fallback below (html:not(.logo-tl)) does a plain swap. */
+html{--logo-f:none}html.logo-on-light{--logo-f:invert(1)}html.mo-lock{--logo-f:none}
+.nav__logo .nav__logo-word{display:block;height:21px;width:auto;filter:var(--logo-f);clip-path:inset(-2px 0 -2px 0)}
+.nav__logo .nav__logo-ic{display:block;position:absolute;left:-12px;top:50%;width:44px;height:44px;margin-top:-22px;filter:var(--logo-f);clip-path:inset(0 100% 0 0);transform:translateX(-6px)}
+html:not(.logo-tl) .nav.scrolled .nav__logo .nav__logo-word{clip-path:inset(-2px 100% -2px 0)}
+html:not(.logo-tl) .nav.scrolled .nav__logo .nav__logo-ic{clip-path:inset(0 0 0 0);transform:none}
+html:not(.logo-tl).mo-lock .nav.scrolled .nav__logo .nav__logo-word{clip-path:inset(-2px 0 -2px 0)}
+html:not(.logo-tl).mo-lock .nav.scrolled .nav__logo .nav__logo-ic{clip-path:inset(0 100% 0 0)}
+@media (max-width:767px){.nav__logo .nav__logo-ic{display:none}.nav__logo .nav__logo-word{clip-path:none!important;transform:none!important;opacity:1!important}}
+.nav__links{margin:0 calc(var(--aux-w, 360px) + 28px) 0 auto;display:flex;gap:28px;pointer-events:auto}
+.nav__links a,.nav.scrolled .nav__links a{font:400 18px/1 var(--f);letter-spacing:-.01em;color:var(--h-fg);white-space:nowrap;opacity:1;transform:none;filter:none;pointer-events:auto;transition:color .3s ease,opacity .2s ease}
+/* header links: hover draws an underline from the left (no colour change) */
+.nav__links a,.nav__slot-l>span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:3px}
+.nav__links a{transition:background-size .35s cubic-bezier(.16,1,.3,1),color .3s ease,opacity .3s ease .3s,transform .45s cubic-bezier(.16,1,.3,1) .3s,filter .3s ease .3s}
+.nav__links a:hover,.nav__links a:focus-visible,.nav__slot-l:hover>span,.nav__slot-l:focus-visible>span{opacity:1;background-size:100% 1px}
+
+.nav.scrolled .nav__links a{opacity:0;filter:blur(4px);transform:translateY(-8px);pointer-events:none;transition:background-size .35s cubic-bezier(.16,1,.3,1),color .3s ease,opacity .25s ease,transform .3s cubic-bezier(.55,.055,.675,.19),filter .25s ease}
+html.mo-lock .nav.scrolled .nav__links a{opacity:0;pointer-events:none}
+@media (max-width:1260px){.nav__links{gap:22px}}
+@media (max-width:1180px){.nav__links{display:none}}
+
+.nav-aux{position:fixed;top:0;right:0;z-index:51;height:var(--hdr-h);min-height:0;padding:0 var(--hdr-pr) 0 0;display:flex;align-items:center;gap:12px;mix-blend-mode:normal;filter:none;transform:none}
+.nav-aux .nav__slot{order:1}
+.nav-aux .nav__lang{order:2;max-width:240px;opacity:1;overflow:visible;pointer-events:auto;transition:max-width 0s .3s,opacity .3s ease .3s}
+.nav.scrolled~.nav-aux .nav__lang{max-width:0;opacity:0;overflow:hidden;pointer-events:none;transition:opacity .2s ease,max-width 0s .25s}
+.nav-aux .nav__mb{order:3;display:block}
+/* first section (desktop): no menu button, no CTA — Contato + language end on the same 16px right margin as the hero photo */
+@media (min-width:1181px){
+.nav:not(.scrolled)~.nav-aux .nav__mb-btn{width:0;border-width:0;opacity:0;visibility:hidden;pointer-events:none;overflow:hidden}
+html.mo-lock .nav:not(.scrolled)~.nav-aux .nav__mb-btn{width:40px;border-width:1px;opacity:1;visibility:visible;pointer-events:auto}
+}
+@media (min-width:768px){.nav-aux{gap:0}.nav.scrolled~.nav-aux .nav__mb-btn{margin-left:-1px}.nav:not(.scrolled)~.nav-aux .nav__slot{margin-right:28px}}
+@media (max-width:1180px){.nav-aux .nav__lang{display:none}}
+@media (max-width:767px){.nav-aux .nav__slot{display:none}}
+
+/* CTA slot: always reserved (grid stacks both children, width = the CTA's) */
+.nav__slot{display:grid;align-items:center;height:40px}
+.nav__slot{position:relative}
+.nav__slot>*{grid-area:1/1}
+.nav-aux .nav__slot{transition:margin-right 0s .3s}.nav.scrolled~.nav-aux .nav__slot{transition:margin-right 0s .25s}
+.nav__slot-l{position:absolute;right:0;top:0}
+.nav__slot-l{justify-self:start;display:flex;align-items:center;height:40px;overflow:hidden;font:400 18px/1 var(--f);letter-spacing:-.01em;color:var(--h-fg);visibility:visible;transition:color .3s ease,visibility 0s}
+.nav__slot-l>span{display:block;transform:translateY(0);transition:transform .45s var(--ease-out) .3s,background-size .35s cubic-bezier(.16,1,.3,1)}
+
+.nav.scrolled~.nav-aux .nav__slot-l{visibility:hidden;transition:color .3s ease,visibility 0s .25s}
+.nav.scrolled~.nav-aux .nav__slot-l>span{transform:translateY(-110%);transition:transform .25s var(--ease-in),background-size .35s cubic-bezier(.16,1,.3,1)}
+
+.nav-aux .nav__cta{display:flex;align-items:center;justify-content:center;height:40px;min-height:0;max-width:none;margin:0;padding:0 22px;border:0;border-radius:0;background:var(--h-cta-bg);color:var(--h-cta-fg);box-shadow:inset 0 0 0 1px var(--h-cta-bg);font:400 14px/1 var(--f);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;opacity:1;transform:none;mix-blend-mode:normal;pointer-events:none;visibility:hidden;clip-path:inset(0 100% 0 0);transition:clip-path .3s var(--ease-in),visibility 0s .3s}
+.nav.scrolled~.nav-aux .nav__cta{pointer-events:auto;visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .45s var(--ease-out) .3s,visibility 0s .25s}
+/* hover = instant swap: crossfading bg (#000→transparent) and label (#F5F5F3→#000) together made the label vanish mid-way (the "blink") */
+.nav-aux .nav__cta:hover{background:transparent;color:var(--h-fg);box-shadow:inset 0 0 0 1px var(--h-fg)}
+
+/* language */
+.nav-aux .nav__lang-btn{display:inline-flex;align-items:center;gap:10px;height:40px;min-height:0;padding:0 12px;border:1px solid var(--h-bd);border-radius:0;background:transparent;color:var(--h-fg);font:400 16px/1 var(--f);letter-spacing:-.005em;mix-blend-mode:normal;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
+.nav-aux .nav__lang-current,.nav-aux .nav__lang-btn .nav__lang-flag,.nav-aux .nav__lang-caret{color:inherit;transition:none}
+.nav-aux .nav__lang-caret{width:6px;height:6px}
+
+.nav-aux .nav__lang-btn:hover{border-color:var(--h-fg)}
+.nav-aux .nav__lang-btn[aria-expanded="true"]{background:var(--h-fg);border-color:var(--h-fg);color:var(--h-bg)}
+.nav-aux .nav__lang-menu{top:calc(100% + 16px);right:0;min-width:0;width:max-content;padding:0;border:0;background:#fff;box-shadow:none}
+.nav-aux .nav__lang-menu li+li{border-top:1px solid #D4D4D2}
+.nav-aux .nav__lang-head{padding:12px 16px;font:400 13px/1.2 var(--f);letter-spacing:.04em;text-transform:uppercase;color:#6E6E6E}
+.nav-aux .nav__lang-menu button,.nav-aux .nav__lang-menu button[aria-selected="true"]{padding:12px 16px;font:400 16px/1 var(--f);color:#000;background:transparent;box-shadow:none}
+.nav-aux .nav__lang-menu .lang-flag{color:#000}
+.nav-aux .nav__lang-menu button:hover{background:#000;color:#F5F5F3}
+.nav-aux .nav__lang-menu button:hover .lang-flag{color:#F5F5F3}
+
+/* menu button */
+.nav-aux .nav__mb-btn{position:relative;display:flex;align-items:center;justify-content:center;width:40px;height:40px;max-width:none;margin:0;padding:0;border:1px solid var(--h-fg);border-radius:0;background:transparent;color:var(--h-fg);opacity:1;pointer-events:auto;overflow:visible;transition:background-color .18s ease,color .18s ease,border-color .3s ease}
+.nav-aux .nav__mb-btn:hover{background:var(--h-fg);color:var(--h-bg)}
+.nav__mb-i{display:flex;flex-direction:column;gap:5px;width:18px}
+.nav__mb-i span{display:block;height:1px;background:currentColor;transition:transform .3s var(--ease-out),opacity .2s ease}
+.nav__mb-btn[aria-expanded="true"] .nav__mb-i span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav__mb-btn[aria-expanded="true"] .nav__mb-i span:nth-child(2){opacity:0}
+.nav__mb-btn[aria-expanded="true"] .nav__mb-i span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.nav__burger,.nav-mobile{display:none}
+
+.nav-aux a:focus-visible,.nav-aux button:focus-visible,.nav__logo:focus-visible,.nav__links a:focus-visible{outline:1px solid var(--h-fg);outline-offset:3px}
+/* menu overlay: dynamic viewport height; phones get one column (projects column hidden, CTA lives in the info column) */
+.mo{bottom:auto;height:100vh;height:100dvh}
+@media (max-width:767px){.mo__grid{grid-template-columns:minmax(0,1fr);gap:0;padding:calc(var(--hdr-h) + 24px) 20px 40px}.mo__grid>.mo__col:nth-child(2){display:none}.mo__col--info{grid-column:auto;margin-top:40px}}
+@media (prefers-reduced-motion:reduce){.nav__slot-l>span,.nav.scrolled~.nav-aux .nav__slot-l>span,.nav-aux .nav__cta,.nav.scrolled~.nav-aux .nav__cta,.hdr-bg,.hdr-bg::after{transition:none}}
+
+/* ===================== HOME HERO CTAs (one rule per state) ===================== */
+/* hover = instant swap: a .2s crossfade of fill (papel→transparent) and label (preto→papel) passes through grey-on-grey at the midpoint and the label "blinks" out */
+.b-hero__ctas .btn-pill,.b-hero__ctas .tlink{position:relative;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:0;min-height:56px;min-width:176px;padding:0 26px;border:0;border-radius:0;font:400 14.5px/1 var(--f);letter-spacing:.04em;text-transform:uppercase;opacity:1;transition:none}
+.btn-pill,.btn-pill:hover{transition:none}
+.b-hero__ctas .btn-pill--fill{background:var(--papel);color:var(--preto);box-shadow:inset 0 0 0 1px var(--papel)}
+.b-hero__ctas .btn-pill--fill:hover{background:transparent;color:var(--papel)}
+.b-hero__ctas .tlink{background:transparent;color:var(--papel);box-shadow:inset 0 0 0 1px var(--papel)}
+.b-hero__ctas .tlink:hover{background:var(--papel);color:var(--preto);box-shadow:inset 1px 0 0 var(--preto),inset 0 1px 0 var(--papel),inset -1px 0 0 var(--papel),inset 0 -1px 0 var(--papel)}
+.b-hero__ctas .btn-pill:hover+.tlink{box-shadow:inset 0 1px 0 var(--papel),inset -1px 0 0 var(--papel),inset 0 -1px 0 var(--papel)}
+.b-hero__ctas .tlink .tlink__t{border:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit}
+.b-hero__ctas .tlink .tlink__t::before,.b-hero__ctas .tlink .tlink__t::after{content:none}
+
+/* ===================== B&W PHOTOS: shared target (filters injected by brand-core.js) ===================== */
+.grain{position:absolute;inset:0;z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/220px 220px;mix-blend-mode:overlay;opacity:var(--grain,.1)}
+[data-tone]{position:relative;isolation:isolate}
+[data-tone="hero"]{--grain:.11}[data-tone="hero"] img{filter:url(#g-hero)}
+[data-tone="pq-empresas"]{--grain:.10}[data-tone="pq-empresas"]::before{filter:url(#g-pq-empresas) contrast(.9)}
+.pq__card--e::after{background:linear-gradient(0deg,rgba(0,0,0,.96) 0%,rgba(0,0,0,.85) 28%,rgba(0,0,0,.52) 52%,rgba(0,0,0,.18) 78%,rgba(0,0,0,.06) 100%)}
+[data-tone="pq-governo-4"]{--grain:.11}[data-tone="pq-governo-4"]::before{filter:url(#g-pq-governo-4)}
+[data-tone="pq-governo-3"]{--grain:.08}[data-tone="pq-governo-3"] img{filter:url(#g-pq-governo-3)}
+[data-tone="poster-cta"]{--grain:.08}[data-tone="poster-cta"] video{filter:url(#g-poster-cta)}
+[data-tone="como-trabalhamos"]{--grain:.09}[data-tone="como-trabalhamos"] img{filter:url(#g-como-trabalhamos)}
+[data-tone="generico"]{--grain:.09}[data-tone="generico"] img,[data-tone="generico"] image-slot{filter:url(#g-generico)}
+[data-tone="cta-meeting"]{--grain:.03}[data-tone="cta-meeting"] img{filter:url(#g-cta-meeting)}
+.pq__card[data-tone]>.grain{z-index:1}
+
+/* ===================== TOUCH TARGETS ≥44px (visual unchanged) ===================== */
+.tlink,.nav__logo,.ft__col a,.ft__social a,.ft__row{position:relative}
+.tlink::after,.nav__logo::after,.ft__col a::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+
+/* ===================== HOME HERO · PHONES ===================== */
+@media (max-width:767px){
+.b-hero{min-height:0;padding-top:calc(var(--hdr-h) + 24px);padding-bottom:24px}
+.b-hero__foot{padding-top:0;row-gap:24px}
+.b-hero__t{font-size:28px;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.b-hero__side{gap:24px}
+.b-hero__side .t-body{font-size:16px;line-height:1.5}
+.b-hero__ctas .btn-pill,.b-hero__ctas .tlink{min-height:52px}
+}
+@media (min-width:360px) and (max-width:767px){.b-hero__ctas{flex-wrap:nowrap}.b-hero__ctas .btn-pill,.b-hero__ctas .tlink{flex:1 1 0;min-width:0;padding:0 12px}}
+
+/* ===================== LARGE SCREENS: content ≤1920 centred, grounds full-bleed ===================== */
+html,body{overflow-x:clip}
+@media (min-width:2081px){
+.b-hero,.b-sec,.b-eco,.b-gen,.ab-sec,.pj-sec{--pad-x:calc((100vw - 1920px) / 2 + 80px)}
+.b-hero__img{margin-right:-64px}
+.ft,.footer{padding-left:calc((100vw - 1920px) / 2 + 22px);padding-right:calc((100vw - 1920px) / 2 + 22px)}
+.mo__grid{padding-left:calc((100vw - 1920px) / 2 + 22px);padding-right:calc((100vw - 1920px) / 2 + 22px)}
+}
+
+/* ===================== LEAD MODAL ===================== */
+html.lm-lock,html.lm-lock body{overflow:hidden}
+.lead-modal{position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;z-index:1000;display:none;padding:0;background:transparent}
+.lead-modal.open{display:block}
+.lead-modal,.lead-modal.open{opacity:1;pointer-events:auto;-webkit-backdrop-filter:none;backdrop-filter:none;transition:none}
+.lead-modal__check input::after,.lead-modal__check input:checked::after{content:none}
+.lead-modal__scrim{position:absolute;inset:0;background:#000;opacity:.6}
+.lead-modal__card,.lead-modal.open .lead-modal__card{transition:none}
+.lead-modal__card{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);width:auto;height:auto;max-height:none;margin:0;padding:0;border-radius:0;background:#F5F5F3;color:#000;overflow:hidden;transform:none;clip-path:inset(0)}
+.lead-modal__media{position:relative;min-height:0;overflow:hidden;background:#111}
+.lead-modal__media image-slot,.lead-modal__video{position:absolute;inset:0;width:100%;height:100%}
+.lead-modal__video{display:block;object-fit:cover}
+.lead-modal__dither{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;image-rendering:pixelated;opacity:0}
+.lead-modal__body{position:relative;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;padding:clamp(28px,6svh,72px) clamp(24px,5vw,96px) clamp(24px,4svh,48px)}
+.lead-modal__in,.lead-done{width:100%;max-width:660px;margin:auto 0}
+.lead-modal__hd{margin-bottom:min(32px,4svh)}
+.lead-modal__title{margin:0 0 14px;font:400 min(clamp(36px,3.4vw,56px),6.4svh)/1.04 var(--f);letter-spacing:-.03em;color:#000}
+.lm-mask{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}.lm-mask__i{display:block}
+.lead-modal__sub{margin:0;font:400 18px/1.5 var(--f);color:#5c5c5c}
+.lead-modal__form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.lead-modal__row{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.lead-modal__check,.lead-modal__submit,.lead-modal__status{grid-column:1/-1}
+.lead-modal__field{position:relative;display:grid;align-content:start;gap:6px}
+.lead-modal__field>svg{position:absolute;left:16px;top:24px;width:21px;height:21px;transform:translateY(-50%);color:#8a8a8a;stroke-width:1.1;pointer-events:none;transition:color .15s ease}
+.lead-modal__field:focus-within>svg{color:#000}
+.lead-modal__form input:not([type="checkbox"]),.lead-modal__form select{width:100%;height:48px;margin:0;padding:0 16px 0 50px;border:0;border-radius:0;background:transparent;box-shadow:inset 0 0 0 1px #c4c4c2;font:400 16px/1 var(--f);color:#000;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;outline:0;transition:background-color .15s ease,box-shadow .15s ease}
+.lead-modal__form input:not([type="checkbox"])::placeholder{color:#7a7a7a;opacity:1}
+.lead-modal__form select{padding-right:40px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") right 14px center/12px no-repeat}
+.lead-modal__form select:not(.filled){color:#7a7a7a}
+.lead-modal__form input:not([type="checkbox"]):hover,.lead-modal__form select:hover{background-color:#EAEAE8}
+.lead-modal__form input:not([type="checkbox"]):focus,.lead-modal__form select:focus{background-color:#fff;box-shadow:inset 0 0 0 1px #000}
+.lead-modal__form input:-webkit-autofill{-webkit-text-fill-color:#000;-webkit-box-shadow:inset 0 0 0 1px #c4c4c2,inset 0 0 0 48px #fff}
+.lead-modal__field.is-err input,.lead-modal__field.is-err select{box-shadow:inset 0 0 0 1px #c4231b}
+.lead-modal__field.is-err>svg{color:#c4231b}
+.lead-modal__err{font:400 13px/1.25 var(--f);color:#c4231b}
+.lead-modal__check{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:4px;font:400 15px/20px var(--f);color:#3a3a3a;cursor:pointer}
+.lead-modal__check .lead-modal__err{flex-basis:100%;padding-left:30px}
+.lead-modal__check input{flex:0 0 20px;width:20px;height:20px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:inset 0 0 0 1px #8a8a8a;-webkit-appearance:none;appearance:none;cursor:pointer;transition:background-color .15s ease,box-shadow .15s ease}
+.lead-modal__check input:checked{background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23F5F5F3' stroke-width='1.4'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5'/%3E%3C/svg%3E") center/12px no-repeat;box-shadow:inset 0 0 0 1px #000}
+.lead-modal__check.is-err input{box-shadow:inset 0 0 0 1px #c4231b}
+.lead-modal__check input:focus-visible{outline:1px solid #000;outline-offset:2px}
+.lead-modal__pp{color:#000;text-decoration:underline;text-decoration-thickness:var(--ul-t);text-underline-offset:var(--ul-o);text-decoration-skip-ink:auto}
+.lead-modal__submit{display:flex;align-items:center;justify-content:center;gap:12px;min-height:52px;margin-top:8px;border:0;border-radius:0;background:#000;color:#F5F5F3;box-shadow:inset 0 0 0 1px #000;font:400 15px/1 var(--f);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.lead-modal__submit:hover:not(:disabled){background:transparent;color:#000}
+.lead-modal__submit:focus-visible{outline:1px solid #000;outline-offset:3px}
+.lead-modal__form.is-busy input,.lead-modal__form.is-busy select,.lead-modal__form.is-busy .lead-modal__check{opacity:.5}
+.lead-modal__form.is-busy .lead-modal__submit{cursor:progress}
+
+
+.lead-modal__status{margin:4px 0 0;font:400 15px/1.4 var(--f);color:#c4231b}
+.lm-dots{display:inline-flex;gap:4px}
+.lm-dots i{width:4px;height:4px;background:currentColor;animation:lm-dot 1s ease-in-out infinite}
+.lm-dots i:nth-child(2){animation-delay:.15s}
+.lm-dots i:nth-child(3){animation-delay:.3s}
+@keyframes lm-dot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.lead-modal__close{position:absolute;top:16px;right:16px;z-index:3;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:0;background:transparent;color:#000;box-shadow:inset 0 0 0 1px #000;cursor:pointer;transition:background-color .18s ease,color .18s ease}
+.lead-modal__close:hover{background:#000;color:#F5F5F3}
+.lead-modal__close:focus-visible{outline:1px solid #000;outline-offset:3px}
+.lead-modal__x{position:relative;width:18px;height:18px}
+.lead-modal__x span{position:absolute;left:0;top:50%;width:18px;height:1px;background:currentColor}
+.lead-modal__x span:first-child{transform:rotate(45deg)}
+.lead-modal__x span:last-child{transform:rotate(-45deg)}
+.lead-modal__foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%;max-width:660px;margin-top:min(40px,5svh);padding-top:20px;border-top:1px solid #D4D4D2}
+.lead-modal__logo{display:block;height:21px;width:auto;margin:0;transform:none}
+.lead-modal__tag{font:400 13px/1 var(--f);letter-spacing:.04em;text-transform:uppercase;color:#000}
+/* success */
+.lead-done{display:flex;flex-direction:column;align-items:flex-start;outline:0}
+.lead-done[hidden]{display:none}
+.lead-done__c{display:block;width:140px;height:140px;margin:0 0 32px}
+.lead-done__lbl{margin:0 0 16px;font:400 13px/1.2 var(--f);letter-spacing:.04em;text-transform:uppercase;color:#5c5c5c}
+.lead-done__t{margin:0 0 16px;font:400 min(clamp(36px,3.4vw,56px),6.4svh)/1.04 var(--f);letter-spacing:-.03em}
+.lead-done__p{margin:0 0 32px;max-width:52ch;font:400 18px/1.5 var(--f);color:#3a3a3a;text-wrap:pretty}
+.lead-done__p b{font-weight:500;color:#000}
+.lead-done__steps{list-style:none;margin:0 0 32px;padding:0;width:100%}
+.lead-done__steps li{--ln:1;position:relative;padding:14px 0;font:400 17px/1.3 var(--f)}
+.lead-done__steps li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:#000;transform:scaleX(var(--ln));transform-origin:0 50%}
+.lead-done__act{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.lead-done__btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;min-width:176px;padding:0 26px;border:0;border-radius:0;background:transparent;color:#000;box-shadow:inset 0 0 0 1px #000;font:400 15px/1 var(--f);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.lead-done__btn:hover,.lead-done__btn--fill{background:#000;color:#F5F5F3}
+.lead-done__btn--fill:hover{background:transparent;color:#000}
+.lead-done__ig{position:relative;font:400 15px/1.4 var(--f);color:#000;border-bottom:1px solid currentColor;padding-bottom:2px}
+.lead-done__ig:hover{opacity:.6}
+@media (max-width:900px){.lead-modal__card{grid-template-columns:minmax(0,1fr)}.lead-modal__media{display:none}.lead-modal__body{padding:76px 20px 32px}}
+@media (max-width:560px){.lead-modal__form,.lead-modal__row{grid-template-columns:minmax(0,1fr)}.lead-modal__sub,.lead-done__p{font-size:16px}.lead-done__act{width:100%}.lead-done__btn{flex:1 1 0;min-width:0}}
+@media (max-height:500px){.lead-modal__in,.lead-done{margin:0}}
+@media (min-width:901px) and (min-height:501px){.lead-modal__in{position:relative;top:-5svh}}
+
+/* menu "Para companhias" card = footer "Agendar uma reunião" card: white face, 1px black stroke, black fill rises on hover, label turns white */
+.mo .mo__box--light{position:relative;isolation:isolate;background:#000;color:var(--preto)}
+.mo .mo__box--light::before{background:#fff}
+.mo .mo__box--light.hv{--hv-fill:#000;--hv-ink:#fff}
+
+/* menu: main items (Sobre, O que criamos…) underline on hover, colour stays */
+.mo .mo__nav>li>a,.mo .mo__tg{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:var(--ul-t);text-underline-offset:var(--ul-o);text-decoration-skip-ink:auto}
+.mo .mo__nav>li>a:hover,.mo .mo__tg:hover,.mo .mo__nav>li>a:focus-visible,.mo .mo__tg:focus-visible,.mo .mo__grp.is-open .mo__tg{text-decoration-color:currentColor}
+
+/* menu "Agende uma reunião": underline retracts right and redraws from the left, arrow steps forward */
+.mo .mo__lk--lg{position:relative}
+.mo .mo__lk--lg span{position:relative;border-bottom:0;padding-bottom:3px}
+.mo .mo__lk--lg span::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:100% 50%;transform:scaleX(1)}
+.mo .mo__lk--lg .mo__ar{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover) and (pointer:fine){
+.mo .mo__lk--lg:hover span::after{animation:mo-ul .7s cubic-bezier(.76,0,.24,1) both}
+.mo .mo__lk--lg:hover .mo__ar{transform:translate(3px,2px)}
+}
+.mo .mo__lk--lg:focus-visible{outline:1px solid var(--papel);outline-offset:4px}
+@keyframes mo-ul{0%{transform:scaleX(1);transform-origin:100% 50%}45%{transform:scaleX(0);transform-origin:100% 50%}46%{transform:scaleX(0);transform-origin:0 50%}100%{transform:scaleX(1);transform-origin:0 50%}}
+@media (prefers-reduced-motion:reduce){.mo .mo__lk--lg:hover span::after{animation:none}.mo .mo__lk--lg .mo__ar{transition:none}}
+
+/* instant hover swaps everywhere a fill and its label trade colours (a crossfade passes through grey-on-grey = "blink") */
+.mo .mo__card .mo__btn,.mo .mo__card:hover .mo__btn,.b-gen__btn,.b-gen__btn:hover,.lead-modal__submit,.lead-done__btn,.ab-btn,.pj-btn,.pj-pill,.pj-tg button,.nav-aux .nav__lang-btn,.nav-aux .nav__mb-btn,.lead-modal__close{transition-property:none}
+.nav-aux .nav__mb-btn{transition:opacity .2s ease,width 0s .3s,border-width 0s .3s,visibility 0s .3s}
+.nav.scrolled~.nav-aux .nav__mb-btn,html.mo-lock .nav-aux .nav__mb-btn{transition:width 0s .25s,border-width 0s .25s,opacity .3s ease .3s,visibility 0s .25s}
+@media (max-width:767px){.nav-aux .nav__mb-btn,.nav.scrolled~.nav-aux .nav__mb-btn{transition:none}}
+
+/* menu footer links (Compliance, Trabalhe conosco, socials): underline on hover, colour and arrow stay put */
+.mo .mo__foot a,.mo .mo__foot a:hover,.mo .mo__foot a:focus-visible{color:var(--papel);opacity:1;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:var(--ul-t);text-underline-offset:var(--ul-o);text-decoration-skip-ink:auto;transition:text-decoration-color .2s ease}
+.mo .mo__foot a:hover,.mo .mo__foot a:focus-visible{text-decoration-color:currentColor}
+.mo .mo__foot a .mo__ne,.mo .mo__foot a:hover .mo__ne{transform:none;translate:none;transition:none;animation:none}
+
+/* menu "O que criamos": one eased height tween (rows + top padding together), subs rise in with a stagger and drop out in reverse */
+.mo__subs-w{transition:grid-template-rows .65s cubic-bezier(.65,0,.35,1)}
+.mo__subs,.mo__grp.is-open .mo__subs{padding-top:0}
+.mo__subs::before{content:"";display:block;flex:none;height:0;margin-bottom:calc(min(14px,1.6svh) * -1);transition:height .65s cubic-bezier(.65,0,.35,1)}
+.mo__grp.is-open .mo__subs::before{height:min(14px,1.6svh)}
+.mo__subs .mo__sub{opacity:0;transform:translateY(-12px);transition:opacity .3s ease,transform .4s cubic-bezier(.65,0,.35,1)}
+.mo__grp.is-open .mo__subs .mo__sub{opacity:1;transform:none;transition:opacity .45s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+.mo__grp .mo__subs .mo__sub:nth-last-child(1){transition-delay:0s}.mo__grp .mo__subs .mo__sub:nth-last-child(2){transition-delay:.02s}.mo__grp .mo__subs .mo__sub:nth-last-child(3){transition-delay:.04s}.mo__grp .mo__subs .mo__sub:nth-last-child(4){transition-delay:.06s}.mo__grp .mo__subs .mo__sub:nth-last-child(5){transition-delay:.08s}.mo__grp .mo__subs .mo__sub:nth-last-child(6){transition-delay:.1s}.mo__grp .mo__subs .mo__sub:nth-last-child(7){transition-delay:.12s}
+.mo__grp.is-open .mo__subs .mo__sub:nth-child(1){transition-delay:.12s}.mo__grp.is-open .mo__subs .mo__sub:nth-child(2){transition-delay:.16s}.mo__grp.is-open .mo__subs .mo__sub:nth-child(3){transition-delay:.2s}.mo__grp.is-open .mo__subs .mo__sub:nth-child(4){transition-delay:.24s}.mo__grp.is-open .mo__subs .mo__sub:nth-child(5){transition-delay:.28s}.mo__grp.is-open .mo__subs .mo__sub:nth-child(6){transition-delay:.32s}.mo__grp.is-open .mo__subs .mo__sub:nth-child(7){transition-delay:.36s}
+.mo__tg svg{transition:transform .65s cubic-bezier(.65,0,.35,1)}
+@media (prefers-reduced-motion:reduce){.mo__subs-w,.mo__subs::before,.mo__subs .mo__sub,.mo__grp.is-open .mo__subs .mo__sub,.mo__tg svg{transition:none}}
+
+/* header = difference blend (bw.js thresholds it to pure black/white), like the "Ver case" cursor.
+   Everything is drawn white; the blend turns it black over light grounds. Open language menu / open overlay → normal. */
+.nav,.nav-aux{mix-blend-mode:difference}
+.nav,.nav-aux:not(.is-open){--h-fg:#fff;--h-bg:#000;--h-bd:#3a3a3a;--h-cta-bg:#fff;--h-cta-fg:#000;--logo-f:none}
+.nav-aux.is-open,html.mo-lock .nav,html.mo-lock .nav-aux{mix-blend-mode:normal}
+
+/* cut-corner cards (footer + menu): the chamfer is a STATIC clip on the fill layer; the fill itself rises as a background
+   that grows from the bottom (horizontal edge, no transform). Before, a scaleY'd layer squashed its clip (angle changed), and
+   animating the polygon's points left the edge sloped because the corner point travels a different distance. */
+.ft .ft__box.hv>.hv__f,.mo .mo__box.hv>.hv__f,.ft .ft__box.hv:hover>.hv__f,.mo .mo__box.hv:hover>.hv__f,.ft .ft__box.hv.hv--out>.hv__f,.mo .mo__box.hv.hv--out>.hv__f{inset:1px;transform:none;background:linear-gradient(var(--hv-fill),var(--hv-fill)) no-repeat;clip-path:polygon(0 0,calc(100% - var(--cut) + .41px) 0,100% calc(var(--cut) - .41px),100% 100%,0 100%);transition:background-size var(--hv-dur) var(--hv-ease)}
+.ft .ft__box.hv>.hv__f,.mo .mo__box.hv>.hv__f{background-position:50% 100%;background-size:100% 0%}
+.ft .ft__box.hv:hover>.hv__f,.mo .mo__box.hv:hover>.hv__f,.ft .ft__box.hv:focus-visible>.hv__f,.mo .mo__box.hv:focus-visible>.hv__f{background-position:50% 100%;background-size:100% 100%}
+.ft .ft__box.hv.hv--out>.hv__f,.mo .mo__box.hv.hv--out>.hv__f{background-position:50% 0;background-size:100% 0%}
+.ft .ft__box.hv.hv--snap>.hv__f,.mo .mo__box.hv.hv--snap>.hv__f{transition:none}
+
+/* menu "Ver case": slightly darker at rest (light grey stroke + label); hover fill unchanged */
+.mo .mo__cards .mo__card .mo__btn{border-color:#A3A3A1;color:#A3A3A1;border-width:.5px}
+.mo .mo__cards .mo__card:hover .mo__btn{border-color:var(--papel);color:var(--preto)}
+
+/* menu "Ver todos" / "Quem somos": same underline as "Agende uma reunião" (retracts right, redraws from left); arrow stays still */
+.mo .mo__ul{position:relative;border-bottom:0;padding-bottom:3px}
+.mo .mo__ul::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:100% 50%;transform:scaleX(1)}
+.mo .mo__ul .mo__ne,.mo .mo__ul:hover .mo__ne{transform:none;transition:none}
+@media (hover:hover) and (pointer:fine){.mo .mo__ul:hover::after{animation:mo-ul .7s cubic-bezier(.76,0,.24,1) both}}
+.mo .mo__ul:focus-visible{outline:1px solid var(--papel);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.mo .mo__ul:hover::after{animation:none}}
+/* menu "O que criamos" sub-items: a little more air between them */
+.mo .mo__nav .mo__subs{gap:min(20px,2.3svh)}
+
+/* the reserved CTA slot is wider than "Contato" and overlaps "Projetos" at the top — the aux bar and the slot let pointer events through; only their real controls catch them */
+.nav-aux,.nav-aux .nav__slot{pointer-events:none}
+.nav-aux .nav__lang,.nav-aux .nav__mb,.nav-aux .nav__slot-l{pointer-events:auto}
+.nav.scrolled~.nav-aux .nav__slot-l{pointer-events:none}
+.nav-aux .nav__cta{pointer-events:none}
+.nav.scrolled~.nav-aux .nav__cta{pointer-events:auto}
+.nav-aux .nav__mb-btn{pointer-events:none}
+.nav.scrolled~.nav-aux .nav__mb-btn,html.mo-lock .nav-aux .nav__mb-btn{pointer-events:auto}
+@media (max-width:767px){.nav-aux .nav__mb-btn{pointer-events:auto}}
+
+/* CHOSING underline everywhere: static underlines become real text underlines (tight, skip descenders); animated ones keep their motion, take the same weight */
+html body :is(.tlink__t,.mo__lk:not(.mo__lk--lg):not(.mo__btn) span,.ab-link,.lead-done__ig,.pj-feat__cta){border-bottom:0;padding-bottom:0;text-decoration:underline;text-decoration-thickness:var(--ul-t);text-underline-offset:var(--ul-o);text-decoration-skip-ink:auto}
+html body .b-hero .b-hero__ctas .tlink .tlink__t{text-decoration:none;border-bottom:0}
+html body .mo .mo__ul{text-decoration-color:transparent!important}
+html body .mo .mo__ul:hover,html body .mo .mo__ul:focus-visible{text-decoration-color:currentColor!important}
+html body .mo .mo__lk--lg span::after,html body .mo .mo__ul::after{content:none;animation:none}
+html body .mo .mo__lk--lg span,html body .mo .mo__ul{padding-bottom:0;text-decoration:underline;text-decoration-thickness:var(--ul-t);text-underline-offset:var(--ul-o);text-decoration-skip-ink:auto}
+html body .nav__links a,html body .nav__slot-l>span{background:none;padding-bottom:0;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:var(--ul-t);text-underline-offset:var(--ul-o);text-decoration-skip-ink:auto}
+html body .nav__links a:hover,html body .nav__links a:focus-visible,html body .nav__slot-l:hover>span,html body .nav__slot-l:focus-visible>span{text-decoration-color:currentColor}
+html body .b-gen__btn .b-gen__ar,html body .b-gen__btn:hover .b-gen__ar{transform:none;transition:none}
+footer.ft .ft__col a{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:var(--ul-t);text-underline-offset:var(--ul-o);text-decoration-skip-ink:auto}
+footer.ft .ft__col a:hover,footer.ft .ft__col a:focus-visible{text-decoration-color:currentColor;color:var(--preto);opacity:1}
+/* text arrows (Nubank-like proportion): visible glyph ≈ cap height (~.7em), ≈.3em clear of the text. Box sizes compensate each viewBox's inner padding */
+html body svg.mo__ne:not(#_):not(#__):not(#___),html body svg.ft__ne:not(#_):not(#__):not(#___){width:.85em;height:.85em}
+html body :has(>svg.mo__ne,>svg.ft__ne):not(#_):not(#__):not(#___){gap:.13em}
+/* diagonal arrows: hover nudge via layout offset instead of transform — a transformed SVG is rasterised on its own layer at a sub-pixel offset, which made the 1.2px line look bolder on hover */
+html body :is(svg.mo__ne,svg.ft__ne):not(#_):not(#__):not(#___){position:relative;left:0;transform:none;will-change:auto;shape-rendering:geometricPrecision;transition:left var(--hv-dur,.42s) var(--hv-ease,ease)}
+@media (hover:hover) and (pointer:fine){html body .ft__row:hover svg.ft__ne:not(#_):not(#__):not(#___){left:4px;transform:none}}
+html body svg.mo__ar:not(#_):not(#__):not(#___){width:.92em;height:.92em}
+html body :has(>svg.mo__ar):not(#_):not(#__):not(#___){gap:.15em}
+html body :is(svg.tlink__i,svg.pq__ar,svg.b-gen__ar):not(#_):not(#__):not(#___){width:1em;height:1em}
+html body :has(>svg.tlink__i,>svg.pq__ar,>svg.b-gen__ar):not(#_):not(#__):not(#___){gap:.18em}
+/* keep the arrows' original line weight after the resize (stroke would otherwise scale with the box) */
+html body :is(svg.mo__ne,svg.ft__ne,svg.mo__ar,svg.tlink__i,svg.pq__ar,svg.b-gen__ar) :is(path,line,polyline){vector-effect:non-scaling-stroke}
+html body svg.mo__ne:not(#_):not(#__):not(#___),html body svg.ft__ne:not(#_):not(#__):not(#___),html body svg.mo__ar:not(#_):not(#__):not(#___){stroke-width:1.2px}
+/* footer "Nossa sede": bottom-right block under the link columns */
+footer.ft .ft__addr{margin:0;font:400 20px/1.25 var(--f);letter-spacing:-.01em;color:#5a5a5a}
+@media (min-width:1101px){footer.ft .ft__main{grid-template-rows:auto 1fr}footer.ft .ft__side{grid-row:1/span 2}footer.ft .ft__col--hq{grid-column:2/-1;grid-row:2;align-self:end;margin-top:clamp(40px,4vw,72px)}}
+@media (max-width:1100px){footer.ft .ft__col--hq{grid-column:1/-1}}
+footer.ft .ft__copy{color:#5a5a5a}
+/* footer column links with a diagonal arrow: same centring + gap as "Estamos contratando" */
+html body footer.ft .ft__col a:has(>svg.mo__ne):not(#_):not(#__):not(#___){display:inline-flex;align-items:center;gap:.13em}
+html body footer.ft .ft__col a>svg.mo__ne:not(#_):not(#__):not(#___){display:block;flex:none}
+@media (min-width:1101px){footer.ft .ft__col--hq{justify-self:end;text-align:left}}
+/* footer logo: already black → no filter (it re-rasterised every frame of the footer rise) */
+html body footer.ft .ft__logo:not(#_){filter:none}
+/* cut-corner cards: the hover label (.hv__o) is revealed by a mask that mirrors the fill's background exactly (same selectors,
+   same position/size, same timing). Before, the label used its own clip-path rules, so when the fill sat in its exit state
+   while hover/focus still opened the label, the white label showed on the white card = "blank white" bug. */
+.ft .ft__box.hv>.hv__o,.mo .mo__box.hv>.hv__o{clip-path:none!important;-webkit-mask-image:linear-gradient(#000,#000);mask-image:linear-gradient(#000,#000);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:50% 100%;mask-position:50% 100%;-webkit-mask-size:100% 0%;mask-size:100% 0%;transition:-webkit-mask-size var(--hv-dur) var(--hv-ease),mask-size var(--hv-dur) var(--hv-ease)}
+.ft .ft__box.hv:hover>.hv__o,.mo .mo__box.hv:hover>.hv__o,.ft .ft__box.hv:focus-visible>.hv__o,.mo .mo__box.hv:focus-visible>.hv__o{-webkit-mask-position:50% 100%;mask-position:50% 100%;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.ft .ft__box.hv.hv--out>.hv__o,.mo .mo__box.hv.hv--out>.hv__o{-webkit-mask-position:50% 0;mask-position:50% 0;-webkit-mask-size:100% 0%;mask-size:100% 0%}
+.ft .ft__box.hv.hv--snap>.hv__o,.mo .mo__box.hv.hv--snap>.hv__o{transition:none}
+/* "O que criamos" → "Saber mais": underline only on hover, arrow stays still */
+html body .b-acc__f .tlink .tlink__t:not(#_):not(#__){text-decoration-color:transparent}
+html body .b-acc__f .tlink:hover .tlink__t:not(#_):not(#__),html body .b-acc__f .tlink:focus-visible .tlink__t:not(#_):not(#__){text-decoration-color:currentColor}
+html body .b-acc__f .tlink .tlink__i:not(#_):not(#__),html body .b-acc__f .tlink:hover .tlink__i:not(#_):not(#__){transform:none;transition:none}
+/* footer: logo slightly smaller, legal + address 18px */
+html body footer.ft .ft__logo:not(#_){width:clamp(160px,14vw,230px)}
+html body footer.ft .ft__copy:not(#_){font-size:16px}
+html body footer.ft .ft__addr:not(#_){font-size:18px}
+/* ===== LEAD MODAL = "Vamos construir juntos" (#contato) layout: black page, content left, CTA video right (16px inset, 40.5vw) ===== */
+.lead-modal .lead-modal__card{background:#000;color:#fff}
+@media (min-width:901px){
+.lead-modal .lead-modal__card{grid-template-columns:minmax(0,1fr) 40.5vw;padding:16px 16px 16px 0}
+.lead-modal .lead-modal__media{order:2;background:#000}
+.lead-modal .lead-modal__body{order:1;padding-left:80px;padding-right:clamp(32px,4vw,72px)}
+.lead-modal .lead-modal__close{top:32px;right:32px}
+}
+.lead-modal .lead-modal__title{font:400 min(clamp(36px,4.6vw,80px),7.4svh)/1.02 var(--f);letter-spacing:-.03em;color:#fff}
+.lead-modal .lead-modal__sub{font-size:min(21px,3.2svh);color:#c4c4c4}
+.lead-modal .lead-modal__field>svg{color:#8c8c8c}.lead-modal .lead-modal__field:focus-within>svg{color:#fff}
+.lead-modal .lead-modal__form input:not([type="checkbox"]),.lead-modal .lead-modal__form select{color:#fff;background-color:transparent;box-shadow:inset 0 0 0 1px #3a3a3a}
+.lead-modal .lead-modal__form input:not([type="checkbox"])::placeholder{color:#8c8c8c}
+.lead-modal .lead-modal__form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E")}
+.lead-modal .lead-modal__form select:not(.filled){color:#8c8c8c}
+.lead-modal .lead-modal__form select option{color:#000;background:#fff}
+.lead-modal .lead-modal__form input:not([type="checkbox"]):hover,.lead-modal .lead-modal__form select:hover{background-color:#111}
+.lead-modal .lead-modal__form input:not([type="checkbox"]):focus,.lead-modal .lead-modal__form select:focus{background-color:#000;box-shadow:inset 0 0 0 1px #fff}
+.lead-modal .lead-modal__form input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:inset 0 0 0 1px #3a3a3a,inset 0 0 0 48px #111}
+.lead-modal .lead-modal__field.is-err input,.lead-modal .lead-modal__field.is-err select{box-shadow:inset 0 0 0 1px #ff5a4f}
+.lead-modal .lead-modal__field.is-err>svg,.lead-modal .lead-modal__err,.lead-modal .lead-modal__status{color:#ff5a4f}
+.lead-modal .lead-modal__check{color:#c4c4c4}
+.lead-modal .lead-modal__check input{box-shadow:inset 0 0 0 1px #8c8c8c}
+.lead-modal .lead-modal__check input:checked{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5'/%3E%3C/svg%3E") center/12px no-repeat;box-shadow:inset 0 0 0 1px #fff}
+.lead-modal .lead-modal__check.is-err input{box-shadow:inset 0 0 0 1px #ff5a4f}
+.lead-modal .lead-modal__check input:focus-visible{outline-color:#fff}
+.lead-modal .lead-modal__pp{color:#fff}
+.lead-modal .lead-modal__submit{background:#fff;color:#000;box-shadow:inset 0 0 0 1px #fff}
+.lead-modal .lead-modal__submit:hover:not(:disabled){background:transparent;color:#fff}
+.lead-modal .lead-modal__submit:focus-visible{outline-color:#fff}
+.lead-modal .lead-modal__close{color:#000;box-shadow:inset 0 0 0 1px #000}
+.lead-modal .lead-modal__close:hover{background:#000;color:#fff}
+.lead-modal .lead-modal__close:focus-visible{outline-color:#000}
+.lead-modal .lead-modal__foot{border-top-color:#262626}
+.lead-modal .lead-modal__logo{filter:invert(1) brightness(.72);height:18px}
+.lead-modal .lead-modal__tag{color:#8c8c8c}
+.lead-modal .lead-done__lbl{color:#8c8c8c}.lead-modal .lead-done__t{color:#fff}.lead-modal .lead-done__p{color:#c4c4c4}.lead-modal .lead-done__p b{color:#fff}
+.lead-modal .lead-done__steps li{color:#fff}.lead-modal .lead-done__steps li::before{background:#3a3a3a}
+.lead-modal .lead-done__btn{color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.lead-modal .lead-done__btn:hover,.lead-modal .lead-done__btn--fill{background:#fff;color:#000}
+.lead-modal .lead-done__btn--fill:hover{background:transparent;color:#fff}
+.lead-modal .lead-done__ig{color:#fff}
+/* lead modal title on one line: content column wider than the old 660px cap, title never wraps */
+@media (min-width:901px){.lead-modal .lead-modal__in,.lead-modal .lead-done,.lead-modal .lead-modal__foot{max-width:none}.lead-modal .lead-modal__title{white-space:nowrap;font-size:min(clamp(36px,4.6vw,80px),7.4svh,3.9vw)}}
+/* lead modal footer bar: same side margin as the header (28px), spanning the form column */
+@media (min-width:901px){.lead-modal .lead-modal__foot{max-width:none;width:auto;align-self:stretch;margin-left:calc(var(--hdr-pl,28px) - 80px);margin-right:calc(var(--hdr-pl,28px) - clamp(32px,4vw,72px))}}
+/* lead modal close = menu (3-line) button size: 40×40, 18px X */
+html body .lead-modal .lead-modal__close:not(#_){width:40px;height:40px;opacity:1}
+html body .lead-modal .lead-modal__check:not(#_){margin-top:12px;margin-bottom:8px}
+/* lead modal close: same spot as the 3-line menu button (header right padding, vertically centred in the header bar) */
+html body .lead-modal .lead-modal__close:not(#_):not(#__){top:calc((var(--hdr-h,70px) - 40px) / 2);right:var(--hdr-pr,16px)}
+/* lead modal close: states swapped — filled black at rest, outline on hover */
+html body .lead-modal .lead-modal__close:not(#_):not(#__){background:#000;color:#fff;box-shadow:none}
+html body .lead-modal .lead-modal__close:not(#_):not(#__):hover{background:#fff;color:#000;box-shadow:none}
+/* checkbox tick: slightly larger, square caps / mitred corner (box unchanged) */
+html body .lead-modal .lead-modal__check input:checked:not(#_){background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5'/%3E%3C/svg%3E") center/17px no-repeat}

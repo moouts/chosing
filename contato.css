@@ -1,0 +1,179 @@
+/* ============================================================
+   CONTATO (Contact) — page-light theme
+   Reuses the shared nav + footer (re-contrasted to white by the
+   .page-light rules in about-style tokens, re-declared here so the
+   page is self-contained without about.css).
+   Loaded AFTER styles.css so these rules win.
+   ============================================================ */
+
+.page-light {
+  --bg: #ffffff;
+  --text: #0a0a0a;
+  --text-dim: #6b6b6b;
+  --text-faint: #b4b4b4;
+  --line: #d9d9d9;
+  background: #ffffff;
+  color: #0a0a0a;
+}
+.page-light body { background: #ffffff; }
+
+/* ---------- NAV re-contrast (light page) ---------- */
+.page-light .nav.nav--blend { mix-blend-mode: normal; }
+.page-light .nav__logo img { filter: brightness(0); }
+.page-light .nav__links a,
+.page-light .nav__links a:hover { color: #0a0a0a; }
+.page-light .nav__links a:hover { opacity: .55; }
+.page-light .nav__lang-btn { color: #6b6b6b; }
+.page-light .nav__lang-current { color: #6b6b6b; }
+.page-light .nav__lang-btn:hover { border-color: #0a0a0a; color: #0a0a0a; }
+.page-light .nav__lang-btn:hover .nav__lang-current { color: #0a0a0a; }
+.page-light .nav__lang-btn[aria-expanded="true"] { background: #0a0a0a; border-color: #0a0a0a; color: #ffffff; }
+.page-light .nav__lang-btn[aria-expanded="true"] .nav__lang-current { color: #ffffff; }
+.page-light .nav-aux .nav__cta { mix-blend-mode: normal; }
+.page-light .nav__cta { background: #0a0a0a; color: #ffffff; }
+.page-light .nav__cta:hover { background: #2a2a2a; color: #ffffff; }
+.page-light .nav__lang-menu { background: #000000; box-shadow: none; border: 1px solid rgba(255,255,255,0.1); }
+.page-light .nav__lang-head { color: #ffffff; }
+.page-light .nav__lang-menu button { color: #ffffff; }
+.page-light .nav__lang-menu button:hover,
+.page-light .nav__lang-menu button[aria-selected="true"]:hover { background: rgba(255,255,255,0.1); color: #ffffff; }
+
+/* ---------- FOOTER re-contrasted to flat white ---------- */
+.page-light .footer {
+  background: #ffffff; color: var(--text);
+  margin-top: clamp(6px, 1.2vw, 22px);
+  padding-left: var(--pad-x); padding-right: var(--pad-x); padding-bottom: 30px;
+}
+.page-light .footer__top { border-top: 1px solid var(--line); }
+.page-light .footer__col h4 { color: #0a0a0a; }
+.page-light .footer__brand p,
+.page-light .footer__col a { color: #6b6b6b; }
+.page-light .footer__col a:hover { color: #0a0a0a; }
+.page-light .footer__col a .arrow::after {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='2.2' stroke-linecap='square' stroke-linejoin='miter'><path d='M7 17 17 7'/><path d='M8 7h9v9'/></svg>");
+}
+.page-light .footer__col a:hover .arrow::after {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='2.2' stroke-linecap='square' stroke-linejoin='miter'><path d='M7 17 17 7'/><path d='M8 7h9v9'/></svg>");
+}
+.page-light .footer__brand .nav__logo img { filter: brightness(0); }
+.page-light .footer__giant-img { filter: invert(1); }
+.page-light .footer__giant-stack > .footer__giant-img { transition: opacity .85s ease-in-out; }
+.page-light .footer__giant .year { color: #0a0a0a; }
+.page-light .footer__legal { color: #0a0a0a; }
+.page-light .footer__legal a { color: #6b6b6b; }
+.page-light .footer__legal a:hover { color: #0a0a0a; }
+
+
+/* ---------- REVEAL (matches about/careers) ---------- */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s cubic-bezier(.16,.84,.28,1), transform .9s cubic-bezier(.16,.84,.28,1); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal--delay-1 { transition-delay: .08s; }
+.reveal--delay-2 { transition-delay: .16s; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* ============================================================
+   CONTACT CONTENT — stacked, full-width editorial layout
+   (matches the wireframe: giant headlines, gray lead, contact
+   channels with icon chips, divider, then CTA section)
+   ============================================================ */
+.contact {
+  padding-top: clamp(128px, 17vh, 248px);
+  padding-bottom: clamp(16px, 2.4vw, 40px);
+}
+
+.csec {
+  max-width: 1680px; margin: 0 auto;
+  padding: clamp(36px, 5vw, 86px) var(--pad-x);
+}
+.contact > .csec:first-of-type { padding-top: 0; }
+
+.csec__title {
+  font-family: var(--f-sans); font-weight: 400;
+  font-size: clamp(46px, 8.2vw, 132px);
+  line-height: 1.0; letter-spacing: -0.03em;
+  color: #0a0a0a; margin: 0;
+  text-wrap: balance;
+}
+.csec__lead {
+  font-family: var(--f-sans); font-weight: 400;
+  font-size: 22px; line-height: 1.4; letter-spacing: -0.01em;
+  color: #6b6b6b; text-wrap: pretty;
+  margin: clamp(26px, 3vw, 46px) 0 0;
+}
+.csec__lead strong { font-weight: 700; color: inherit; }
+
+/* ----- Contact channels (phone + e-mail) ----- */
+.csec__channels {
+  display: flex; flex-wrap: wrap;
+  gap: clamp(40px, 6vw, 120px);
+  margin-top: clamp(44px, 5vw, 78px);
+}
+.cchan { display: flex; flex-direction: column; gap: clamp(20px, 2vw, 32px); }
+.cchan__label {
+  font-family: var(--f-sans); font-weight: 700;
+  font-size: clamp(14px, 1.05vw, 17px); letter-spacing: 0.04em;
+  text-transform: uppercase; color: #0a0a0a;
+}
+.cchan__row { display: flex; align-items: center; gap: clamp(13px, 1.1vw, 18px); }
+.cchan__icon {
+  flex: none;
+  width: clamp(46px, 3.5vw, 58px); height: clamp(46px, 3.5vw, 58px);
+  border-radius: 13px; background: #ECECEC;
+  display: flex; align-items: center; justify-content: center; color: #0a0a0a;
+  transition: background .2s, color .2s;
+}
+.cchan:hover .cchan__icon { background: #000000; color: #ffffff; }
+.cchan__icon svg { width: 44%; height: 44%; }
+.cchan__value {
+  font-family: var(--f-sans); font-weight: 400;
+  font-size: clamp(21px, 1.9vw, 30px); letter-spacing: -0.012em; color: #0a0a0a;
+  text-decoration: underline transparent;
+  text-underline-offset: var(--ul-o);
+  text-decoration-thickness: var(--ul-t);
+  text-decoration-skip-ink: auto;
+  transition: text-decoration-color .2s;
+}
+.cchan:hover .cchan__value { text-decoration-color: currentColor; }
+
+/* ----- Divider between the two sections ----- */
+.cdivider { max-width: 1680px; margin: 0 auto; padding: 0 var(--pad-x); }
+.cdivider::before { content: ""; display: block; height: 1px; background: var(--line); }
+
+/* ----- CTA pill button ----- */
+.cbtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-top: clamp(34px, 4vw, 58px);
+  font-family: var(--f-sans); font-weight: 400;
+  font-size: calc(clamp(18px, 1.25vw, 21px) + 2px); letter-spacing: -0.005em;
+  color: #ffffff; background: #0a0a0a;
+  padding: clamp(16px, 1.25vw, 21px) clamp(30px, 2.4vw, 44px);
+  border-radius: 999px; border: 1px solid #0a0a0a;
+  transition: background .2s, color .2s;
+}
+.cbtn:hover { background: #ffffff; color: #0a0a0a; }
+
+/* ----- Dual CTA buttons (identical to the "Quem somos" page CTA) ----- */
+.about-cta__actions {
+  display: flex; flex-wrap: nowrap;
+  gap: clamp(14px, 1.2vw, 20px);
+  margin-top: clamp(34px, 4vw, 58px);
+}
+.about-cta__btn span, .about-cta__btn { white-space: nowrap; }
+.about-cta__btn {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 20px 30px;
+  border-radius: 999px; box-sizing: border-box;
+  font-family: var(--f-sans); font-weight: 400; font-size: 20px;
+  letter-spacing: -0.005em; transition: background .2s, color .2s, border-color .2s;
+}
+.about-cta__btn--dark { background: #0a0a0a; color: #ffffff; border: 1px solid #0a0a0a; }
+.about-cta__btn--dark:hover { background: #ffffff; color: #000000; border-color: #000000; }
+.about-cta__btn--outline { background: transparent; color: #0a0a0a; border: 1px solid #000000; }
+.about-cta__btn--outline:hover { background: #000000; color: #ffffff; border-color: #000000; }
+@media (max-width: 560px) {
+  .about-cta__actions { flex-wrap: wrap; }
+  .about-cta__actions .about-cta__btn { flex: 1 1 auto; }
+}

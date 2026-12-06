@@ -1,0 +1,12 @@
+/* CHOSING© — Manual: cap. 07 especificação do set PIXEL (pack licenciado) */
+(function(){
+const {V,hd,add,X}=M;const P=window.PX,F=P.F;
+const ico=(n,u)=>`<svg viewBox="0 0 ${F} ${F}" width="${F/2*u}" height="${F/2*u}" shape-rendering="crispEdges" aria-hidden="true" style="display:block">${P.inner(n)}</svg>`;
+const zoom=(n,S)=>{let gl='';for(let i=0;i<=F;i++)gl+=`<path d="M${i} 0V${F}M0 ${i}H${F}" stroke="${i%2?'#E6E6E3':'#C4C4C1'}" stroke-width="${i%2?.04:.07}"/>`;return `<svg viewBox="0 0 ${F} ${F}" width="${S}" height="${S}" aria-hidden="true" style="display:block;background:#FFFFFF"><path d="${P.path(n)}" fill="#000" shape-rendering="crispEdges"/>${gl}<rect x="2" y="2" width="24" height="24" fill="none" stroke="#8C8C8C" stroke-width=".1" stroke-dasharray=".4 .3"/></svg>`};
+X.pxSpec=()=>add('Especificação PIXEL','',`<div class="pd">${hd('07 // Especificação PIXEL','O set PIXEL segue o pack.')}
+<div class="g" style="grid-template-columns:auto 1fr;grid-template-rows:minmax(0,1fr) auto">
+<div class="b" style="justify-content:space-between"><p class="lbl">Ícones do pack a 800% · grade de ½ unidade</p><div class="fx" style="gap:20px">${['nuvem','cadeado','sol'].map(n=>zoom(n,252)).join('')}</div><p class="sm dim">Tracejado: área útil de 12 × 12 unidades num frame de 14.</p></div>
+<div class="b" style="gap:0"><p class="lbl" style="margin-bottom:12px">Medido no pack</p><ul class="rows">${[['Traço','1 unidade, só contorno.'],['Diagonais','Degraus 1 × 1; aberturas em 2 × 1 ou 3 × 1 regulares.'],['Curvas e cantos','Degraus simétricos; quina cortada em 1 pixel nas formas arredondadas.'],['Preenchimento','Só em detalhes de foco, no máximo 1 área por ícone.'],['Soltos e respiro','Pixels soltos a 1 unidade do corpo; 1 unidade entre paralelas.'],['Escala','Só múltiplos inteiros: 28, 42 ou 56 px (1 unidade = 2, 3 ou 4 px).'],['Cor','#000 sobre papel, #F5F5F3 sobre preto.']].map(([a,b])=>`<li style="display:grid;grid-template-columns:190px 1fr;gap:16px;padding:12px 0"><span class="mt">${a}</span><span class="sm">${b}</span></li>`).join('')}</ul></div>
+<div class="b k" style="grid-column:1/-1;gap:14px;padding:28px 36px"><div class="fx" style="justify-content:space-between;align-items:center"><p class="lbl">Set completo · ${P.ORDER.length} ícones · 1 u = 2 px</p><p class="sm cg">Ícones PIXEL baseados em [nome do pack], licença comercial ${V()}</p></div><div style="display:grid;grid-template-columns:repeat(30,1fr);gap:14px 0;color:#F5F5F3">${P.ORDER.map(n=>ico(n,2)).join('')}</div></div>
+</div></div>`);
+})();

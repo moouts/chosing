@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{{const n=new URLSearchParams(location.search).get("theme");if(n==="light"||n==="dark"){document.documentElement.dataset.theme=n}}{if(new URLSearchParams(location.search).get("_omthumb")==="1"){const n=(f)=>{const g=f.focus;if(!g)return;f.focus=function(h){g.call(this,{...h,preventScroll:true})}};n(HTMLElement.prototype);n(SVGElement.prototype);if(typeof MathMLElement!=="undefined"){n(MathMLElement.prototype)}const d=(f)=>{f.removeAttribute("autofocus");f.inert=true;if(!(f instanceof HTMLElement))f.removeAttribute("tabindex")};const p=(f)=>{if(f.hasAttribute("autofocus"))d(f);for(const g of f.querySelectorAll("[autofocus]")){d(g)}};p(document.documentElement);new MutationObserver((f)=>{for(const g of f){for(const h of g.addedNodes){if(h.nodeType===1)p(h)}}}).observe(document,{childList:true,subtree:true})}}{const n=()=>{try{if(document.querySelector('meta[name="color-scheme"]'))return;const d=getComputedStyle(document.documentElement).getPropertyValue("color-scheme").trim();if(d&&d!=="normal")return;const p=(y)=>{if(!y)return null;const m=getComputedStyle(y).backgroundColor.match(/^rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)(?:[,\s/]+([\d.]+%?))?\s*\)$/);if(!m)return null;const w=m[4]==null?1:parseFloat(m[4])/(m[4].endsWith("%")?100:1);if(w<0.99)return null;return[+m[1],+m[2],+m[3]]};const f=p(document.body)||p(document.documentElement);if(!f)return;const g=(y)=>{const m=y/255;return m<=0.04045?m/12.92:((m+0.055)/1.055)**2.4};const h=0.2126*g(f[0])+0.7152*g(f[1])+0.0722*g(f[2]);document.documentElement.style.setProperty("color-scheme",h<0.4?"dark":"light")}catch{}};if(document.readyState==="complete")n();else window.addEventListener("load",n)}var I=[];var B=false;var K=false;var C=()=>{};if(K===true){try{const n=setTimeout.bind(window);const d=1e4;const p=15;const f=1e4;const g=120000;const h=200;const y=(o)=>{try{let r;if(typeof o==="string")r=o;else if(o instanceof URL)r=o.href;else if(typeof Request!=="undefined"&&o instanceof Request)r=o.url;else return null;if(!r)return null;const l=document.baseURI;const i=new URL(r,l);if(i.protocol!=="http:"&&i.protocol!=="https:")return null;if(i.origin!==new URL(l).origin)return null;return i.origin+i.pathname}catch{return null}};const m=new Map;const w=(o)=>{let r=m.get(o);if(!r){if(m.size>=h){const l=m.keys().next().value;if(l!==undefined)m.delete(l)}r={fails:[],until:0,cooldown:f,hard:false};m.set(o,r)}return r};const R=(o)=>{const r=m.get(o);return r!==undefined&&r.until>Date.now()};const O=(o,r)=>{const l=Date.now();const i=w(o);if(r)i.hard=true;if(i.until>l)return;i.fails.push(l);while(i.fails.length>0&&i.fails[0]<=l-d)i.fails.shift();if(i.fails.length>=p){i.until=l+i.cooldown;if(i.hard)i.cooldown=Math.min(i.cooldown*2,g);i.fails.length=0;try{n(()=>{try{S(true)}catch{}},i.until-l+100)}catch{}console.warn("[omelette] asset circuit breaker: pausing requests to "+o+" for "+Math.round((i.until-l)/1000)+"s after "+p+" failures in "+d/1000+"s")}};const e=(o)=>{m.delete(o)};const t=100;const a=new WeakMap;const u=new Set;let s=null;const S=(o)=>{for(const r of Array.from(u)){try{const l=a.get(r);if(l===undefined){u.delete(r);continue}if(o){const i=y(l);if(i!==null&&R(i))continue}a.delete(r);u.delete(r);if(s!==null)s.call(r,l)}catch{}}};C=()=>{try{m.clear();S(false)}catch{}};document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")C()});const _=window.fetch;if(typeof _==="function"){const o=function(...r){let l=null;try{l=y(r[0])}catch{}if(l!==null&&R(l)){let c;try{if(r[1]&&r[1].signal!==undefined){c=r[1].signal||undefined}else if(typeof Request!=="undefined"&&r[0]instanceof Request){c=r[0].signal||undefined}}catch{c=undefined}return new Promise((k,b)=>{const E=()=>{try{return c.reason!==undefined?c.reason:new DOMException("The operation was aborted.","AbortError")}catch{return new DOMException("The operation was aborted.","AbortError")}};try{if(c&&c.aborted){b(E());return}}catch{}let T=false;const j=()=>{if(T)return;T=true;b(E())};try{if(c)c.addEventListener("abort",j,{once:true})}catch{}n(()=>{if(T)return;T=true;try{if(c)c.removeEventListener("abort",j)}catch{}let L;try{L=new Response(null,{status:429,statusText:"Too Many Requests",headers:{"Retry-After":"10"}})}catch{L={ok:false,status:429}}k(L)},250)})}const i=_.apply(window,r);if(l!==null){const c=l;i.then((k)=>{try{if(k.ok)e(c);else if(k.status===401||k.status===403||k.status===404||k.status===429){O(c,k.status!==404)}}catch{}},()=>{})}return i};window.fetch=o}const v=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,"src");if(v!==undefined&&v.set!==undefined&&v.get!==undefined){const o=v.set;s=o;Object.defineProperty(HTMLImageElement.prototype,"src",{configurable:true,enumerable:v.enumerable,get:v.get,set(r){const l=`${r}`;try{const i=y(l);if(i!==null&&R(i)){a.set(this,l);if(u.size<t)u.add(this);return}}catch{}try{a.delete(this);u.delete(this)}catch{}o.call(this,l)}})}try{const o=HTMLImageElement.prototype.setAttribute;HTMLImageElement.prototype.setAttribute=function(r,l){if(arguments.length<2){o.apply(this,arguments);return}if(typeof r==="string"&&r.toLowerCase()==="src"){const i=`${l}`;try{const c=y(i);if(c!==null&&R(c)){a.set(this,i);if(u.size<t)u.add(this);return}a.delete(this);u.delete(this)}catch{}o.call(this,r,i);return}o.call(this,r,l)}}catch{}window.addEventListener("error",(o)=>{try{const r=o.target;if(r instanceof HTMLImageElement){const l=y(r.currentSrc||r.src||"");if(l!==null)O(l,true)}}catch{}},true);window.addEventListener("load",(o)=>{try{const r=o.target;if(r instanceof HTMLImageElement){const l=y(r.currentSrc||r.src||"");if(l!==null)e(l);const i=a.get(r);if(i!==undefined){let c=false;try{c=new URL(i,document.baseURI).href===new URL(r.currentSrc||r.src||"",document.baseURI).href}catch{c=false}if(c){a.delete(r);u.delete(r)}}}}catch{}},true)}catch{}}var J=30000;var G=3000;document.addEventListener("DOMContentLoaded",()=>{const n=window.Babel;const d="om-src-id";if(n&&n.registerPlugin&&!(n.availablePlugins&&n.availablePlugins[d])){n.registerPlugin(d,({types:h})=>({visitor:{JSXOpeningElement(y,m){const w=y.node;if(w.name&&w.name.type==="JSXMemberExpression")return;for(let t=0;t<w.attributes.length;t++){const a=w.attributes[t];if(a.type==="JSXAttribute"&&a.name&&a.name.name==="data-om-id")return}const R=m.file&&m.file.opts&&m.file.opts.filename||"?";const O=w.loc&&w.loc.start;const e=`jsx:${R}:${w.start??0}:${O?O.line:0}:${O?O.column+1:0}`;w.attributes.push(h.jsxAttribute(h.jsxIdentifier("data-om-id"),h.stringLiteral(e)))}}}))}const p="om-text-extract";let f=false;if(B&&n&&n.registerPlugin&&!(n.availablePlugins&&n.availablePlugins[p])){const h=window.React;if(h&&h.useSyncExternalStore&&h.createElement){f=true;const y={};const m=new Set;let w=0;window.__omTextO=y;window.__omTextSet=(e)=>{for(const t in e){const a=e[t];if(a==null)delete y[t];else y[t]=a}w++;m.forEach((t)=>t())};const R=(e)=>{m.add(e);return()=>m.delete(e)};const O=()=>w;window.__OmT=function e(t){h.useSyncExternalStore(R,O,O);return h.createElement("span",{"data-om-text":t.i,className:"__om-t"},t.i in y?y[t.i]:t.children)};n.registerPlugin(p,({types:e})=>{const t={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const a={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const u=(o,r)=>e.logicalExpression("??",e.memberExpression(e.logicalExpression("||",e.memberExpression(e.identifier("window"),e.identifier("__omTextO")),e.objectExpression([])),e.stringLiteral(o),true),r);const s=(o)=>o.file&&o.file.opts&&o.file.opts.filename||"?";const S=(o)=>o.file&&o.file.code||"";const _=(o,r)=>{const l=(c)=>c&&c.start!=null&&c.end!=null&&(c.type==="StringLiteral"||c.type==="TemplateLiteral"&&c.expressions.length===0)?[c.start,c.end]:null;const i=l(r);if(i)return i;if(r&&r.type==="Identifier"){const c=o.scope.getBinding(r.name);if(c&&c.constant&&c.path.node.type==="VariableDeclarator"){return l(c.path.node.init)}}return null};const v=(o,r,l)=>{const i=o.node;let c=false;const k=(E,T)=>{c=true;return e.jsxElement(e.jsxOpeningElement(e.jsxIdentifier("__OmT"),[e.jsxAttribute(e.jsxIdentifier("i"),e.stringLiteral(E))],false),e.jsxClosingElement(e.jsxIdentifier("__OmT")),[T],false)};const b=i.children.map((E)=>{if(E.type==="JSXText"){if(E.start==null||E.end==null)return E;const T=l.slice(E.start,E.end);const j=T.length-T.trimStart().length;const L=T.length-T.trimEnd().length;if(j+L>=T.length)return E;return k(`txt:${r}:${E.start+j}:${E.end-L}`,E)}if(E.type==="JSXExpressionContainer"){const T=_(o,E.expression);if(T)return k(`str:${r}:${T[0]}:${T[1]}`,E)}return E});if(c)i.children=b};return{visitor:{JSXOpeningElement(o,r){const l=o.node;const i=s(r);const c={};for(let k=0;k<l.attributes.length;k++){const b=l.attributes[k];if(b.type!=="JSXAttribute"||!b.name)continue;const E=b.name.name;if(!a[E])continue;if(!b.value||b.value.type!=="StringLiteral")continue;if(b.value.start==null||b.value.end==null)continue;const T=`txt:${i}:${b.value.start}:${b.value.end}`;c[E]=T;b.value=e.jsxExpressionContainer(u(T,e.stringLiteral(b.value.value)))}if(Object.keys(c).length){l.attributes.push(e.jsxAttribute(e.jsxIdentifier("data-om-text-attrs"),e.stringLiteral(JSON.stringify(c))))}},JSXElement(o,r){const l=o.node.openingElement;const i=l&&l.name&&l.name.name;if(i==="__OmT")return;if(typeof i==="string"&&t[i])return;v(o,s(r),S(r))},JSXFragment(o,r){v(o,s(r),S(r))}}}})}}const g=f?["transform-react-jsx-source",d,p]:["transform-react-jsx-source",d];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((h,y)=>{const m=h.getAttribute("data-plugins")||"";const w=g.filter((R)=>m.indexOf(R)<0);if(w.length){h.setAttribute("data-plugins",m?`${m},${w.join(",")}`:w.join(","))}if(!h.hasAttribute("data-filename")){h.setAttribute("data-filename",h.getAttribute("src")||`inline-${y}`)}})});var A=window.parent;var U="not editable here — open the project in the Claude Design editor to save";var W=()=>Promise.resolve({persisted:false,noHost:true,reason:U});var H=W;var M="data/storage.json";var z=()=>{try{const n=new URL(document.baseURI);const d=n.pathname.match(/\/projects\/([^/]+)\/serve\//);if(d)return d[1];return n.hostname.split(".")[0]||""}catch{return location.hostname.split(".")[0]||""}};var Z=()=>{try{const n=new URL(document.baseURI);const d=n.pathname.indexOf("/serve/");if(d>=0)return n.origin+n.pathname.slice(0,d+"/serve/".length)+M}catch{}return"./"+M};var x=null;var N=()=>{if(!x){x=fetch(Z(),{cache:"no-store"}).then((n)=>{if(n.ok)return n.text();return n.status===404?"":null}).catch(()=>null).then((n)=>{if(n===null){x=null;return null}const d=new Map;if(!n)return d;let p;try{p=JSON.parse(n)}catch{console.warn("[omelette.storage] "+M+" is not valid JSON; treating the store as unreadable so a save cannot overwrite the "+"hand-edited bytes. Fix the JSON (or delete the file) to re-enable persistence.");x=null;return null}if(p===null||typeof p!=="object"||Array.isArray(p)){console.warn("[omelette.storage] "+M+" doesn't hold a JSON object; treating the store as unreadable so a save cannot "+"overwrite the hand-edited bytes. Make the top level a JSON object to re-enable persistence.");x=null;return null}const f=p;if("data"in f){const g=f.data;if(g===null||typeof g!=="object"||Array.isArray(g)){console.warn("[omelette.storage] "+M+' has a "data" field that is not a JSON object; treating the store as unreadable so a '+'save cannot overwrite the hand-edited bytes. Make "data" a JSON object to re-enable persistence.');x=null;return null}const h=f._meta;const y=h!==null&&typeof h==="object"?h.project:undefined;if(typeof y==="string"&&y!==""&&y!==z())return d;for(const m of Object.keys(g))d.set(m,g[m]);return d}for(const g of Object.keys(f)){if(g!=="_meta")d.set(g,f[g])}return d})}return x};var F=(n)=>H(M,JSON.stringify({_meta:{project:z(),version:1},data:Object.fromEntries(n)},null,2));var D=Promise.resolve();var $=(n)=>{const d=D.then(n);D=d.then(()=>{return},()=>{return});return d};var V=/sk-(?:ant-)?[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|xox[a-z]-[A-Za-z0-9][A-Za-z0-9-]{9,}|AIza[0-9A-Za-z_-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----/;var Y=/password|passwd|secret|api[_-]?key|access[_-]?token|auth[_-]?token|credential/i;var Q=(n,d,p)=>{if(V.test(d)||Y.test(n)&&typeof p==="string"&&p.length>=8){console.warn('[omelette.storage] the value for "'+n+'" looks like a credential. The storage file is a plaintext project file — visible to '+"everyone with project access and copied when the project is duplicated. Do not store secrets here.")}};var q={persisted:false,reason:"could not load the existing store — not overwriting it"};var X={persisted:false,reason:"stored value changed since a failed read — re-read this key before saving"};var P=new Set;var ee={get:(n)=>{if(typeof n!=="string"){return Promise.reject(new TypeError("storage.get: key must be a string"))}return $(N).then((d)=>{if(d===null){P.add(n);return null}P.delete(n);if(!d.has(n))return null;const p=d.get(n);return p==null?null:JSON.parse(JSON.stringify(p))})},set:(n,d)=>{if(typeof n!=="string"){return Promise.reject(new TypeError("storage.set: key must be a string"))}let p;try{p=JSON.stringify(d)}catch(g){return Promise.reject(new TypeError("storage.set: value must be JSON-serializable ("+String(g)+")"))}if(p===undefined){return Promise.reject(new TypeError("storage.set: value must be JSON-serializable"))}Q(n,p,d);const f=JSON.parse(p);return $(()=>N().then((g)=>{if(g===null)return q;if(P.has(n)){if(g.has(n))return X;P.delete(n)}g.set(n,f);return F(g)}))},delete:(n)=>{if(typeof n!=="string"){return Promise.reject(new TypeError("storage.delete: key must be a string"))}return $(()=>N().then((d)=>{if(d===null)return q;if(P.has(n)){if(d.has(n))return X;P.delete(n)}d.delete(n);return F(d)}))},keys:()=>$(N).then((n)=>n===null?[]:Array.from(n.keys()))};window.omelette={writeFile:(n,d)=>H(n,d).then((p)=>{if(!p.persisted&&!p.noHost){throw new Error(p.reason||"write failed")}}),storage:ee};if(A&&A!==window){const n=(e,t)=>{try{A.postMessage({__omelette_log:true,type:e,data:t},"*")}catch{}};["log","warn","error"].forEach((e)=>{const t=console[e];console[e]=(...a)=>{const u=a.map((s)=>{try{return typeof s==="object"?JSON.stringify(s):String(s)}catch{try{return String(s)}catch{return"[unstringifiable]"}}}).join(" ");n(e,u);t.apply(console,a)}});window.addEventListener("error",(e)=>{const t=e.target;if(t&&t!==window&&t.tagName){const a=t.src||t.href||"";n("resource_error",`${t.tagName} failed to load: ${a}`)}else{n("error",`${e.message||"Unknown error"} at ${e.filename||"?"}:${e.lineno||0}:${e.colno||0}`)}},true);window.addEventListener("unhandledrejection",(e)=>{const t=e.reason;const a=t instanceof Error?`${t.message} ${t.stack}`:String(t);n("error",`Unhandled rejection: ${a}`)});window.addEventListener("click",(e)=>{if(e.defaultPrevented||e.button!==0)return;if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const t=e.composedPath?e.composedPath():[];const a=["button","input","select","textarea","summary","label"];let u=null;for(const v of t){if(!(v instanceof Element))continue;if(v.localName==="a"){if(!(v instanceof HTMLAnchorElement))return;u=v;break}if(a.indexOf(v.localName)!==-1)return}if(!u)return;if(u.isContentEditable)return;const s=u.closest("[contenteditable]");if(s&&s.getAttribute("contenteditable")!=="false")return;const S=(u.getAttribute("target")||"_self").toLowerCase();if(S!=="_self"&&S!=="_top"&&S!=="_parent")return;let _;try{_=new URL(u.href)}catch{return}if(_.protocol!=="http:"&&_.protocol!=="https:")return;if(location.origin==="null")return;if(_.origin===location.origin)return;e.preventDefault();window.open(_.href,"_blank","noopener,noreferrer")});const d=()=>{try{A.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(window.ResizeObserver)new ResizeObserver(d).observe(document.documentElement);const p=()=>{d();if(!document.querySelector('script[type="text/babel"],script[type="text/jsx"]'))return;const e=()=>document.getElementById("root")||document.querySelector("body > div[id]");const t=e()?.firstElementChild??null;let a=0;const u=()=>{const s=e();if(s&&s.firstElementChild!==t||++a>30){d();return}setTimeout(u,100)};setTimeout(u,100)};if(document.readyState==="complete")p();else window.addEventListener("load",p);const f={};let g=0;const h=(e)=>new Promise((t,a)=>{if(!I.length){a(new Error("claude.complete: no parent origin"));return}const u=`c${++g}`;const s=()=>setTimeout(()=>{delete f[u];a(new Error(`claude.complete: no data for ${J/1000}s`))},J);const S=s();f[u]={resolve:t,reject:a,text:"",t:S,arm:s};try{for(const _ of I){A.postMessage({__om_api:true,id:u,body:e},_)}}catch(_){clearTimeout(S);delete f[u];a(_)}});const y=8;const m=async(e,t)=>{if(!Array.isArray(e.messages)){throw new Error("claude.complete: tools require a messages array")}const a=e.messages.slice();const u={...e,tools:e.tools.map((_)=>{if(_===null||typeof _!=="object")return _;const v={};for(const o of Object.keys(_)){if(typeof _[o]!=="function")v[o]=_[o]}return v})};const s=u.tool_choice;const S=s!=null&&(s.type==="any"||s.type==="tool")?{...u,tool_choice:s.disable_parallel_tool_use!==undefined?{type:"auto",disable_parallel_tool_use:s.disable_parallel_tool_use}:{type:"auto"}}:u;for(let _=0;_<y;_++){const v=await h({..._===0?u:S,messages:a});const o=v.message;const r=o&&Array.isArray(o.content)?o.content:null;const l=r?r.filter((c)=>c?.type==="tool_use"):[];if(o?.stop_reason!=="tool_use"||l.length===0){return v.text}const i=[];for(const c of l){const k=t.get(c.name);if(!k){i.push({type:"tool_result",tool_use_id:c.id,content:`no handler for tool "${c.name}"`,is_error:true});continue}try{const b=await k(c.input);const E=typeof b==="string"?b:O(b)??"";i.push({type:"tool_result",tool_use_id:c.id,content:E})}catch(b){i.push({type:"tool_result",tool_use_id:c.id,content:String(b?.message??b??"tool handler failed"),is_error:true})}}a.push({role:"assistant",content:r},{role:"user",content:i})}throw new Error(`claude.complete: exceeded ${y} tool turns`)};window.claude={complete(e){const t=e;if(t!==null&&typeof t==="object"&&Array.isArray(t.tools)&&t.tools.some((a)=>a!==null&&typeof a==="object"&&typeof a.run==="function")){const a=new Map;for(const u of t.tools){if(u!==null&&typeof u==="object"&&typeof u.run==="function"){a.set(String(u.name),u.run)}}return m(t,a)}return h(e).then((a)=>a.text)}};const w={};let R=0;H=(e,t)=>new Promise((a)=>{if(!I.length){a({persisted:false,noHost:true,reason:U});return}const u=`f${++R}`;const s=setTimeout(()=>{delete w[u];a({persisted:false,noHost:true,reason:U})},G);w[u]={settle:a,t:s};try{for(const S of I){A.postMessage({__om_file:true,id:u,op:"write",path:e,content:t},S)}}catch{clearTimeout(s);delete w[u];a({persisted:false,noHost:true,reason:U})}});const O=(e)=>{try{return JSON.stringify(e)}catch{return JSON.stringify(String(e))}};window.addEventListener("message",(e)=>{if(I.indexOf(e.origin)<0)return;if(e.source!==A)return;const t=e.data;if(!t)return;if(t.type==="omelette-preview-refresh"){if(typeof t.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(t.token))return;const s=Math.max(1,Math.floor((t.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+t.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+s;C();return}if(t.__om_file_r){const s=w[t.id];if(!s)return;clearTimeout(s.t);delete w[t.id];s.settle(t.ok?{persisted:true}:{persisted:false,reason:t.error||"write failed"});return}if(t.__om_api_r){const s=f[t.id];if(!s)return;if(t.error!=null){clearTimeout(s.t);delete f[t.id];s.reject(new Error(t.error));return}if(t.chunk!=null){clearTimeout(s.t);s.t=s.arm();s.text+=t.chunk;return}if(t.done){clearTimeout(s.t);delete f[t.id];s.resolve({text:t.text!=null?t.text:s.text,message:t.message});return}return}if(!t.__om_eval)return;const a=t;const u=(s)=>{e.source.postMessage({...s,__om_eval_r:1,id:a.id},e.origin)};try{const s=(0,eval)(a.code);if(s&&typeof s.then==="function"){s.then((S)=>u({ok:1,v:O(S)}),(S)=>u({ok:0,e:String(S)}))}else{u({ok:1,v:O(s)})}}catch(s){u({ok:0,e:String(s)})}})}})();
+</script>
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preload" href="assets/chosing-intro-5.mp4" as="video" type="video/mp4" fetchpriority="high" />
+<link rel="preload" href="assets/intro-poster.jpg" as="image" fetchpriority="high" />
+<title>LiciNexus — CHOSING© DEPT. ❘ Digital Engineering AI First</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"></noscript>
+<style id="intro-critical">
+  /* Intro loading screen — inlined so it paints black instantly, before styles.css */
+  html.intro-lock, html.intro-lock body { overflow: hidden !important; height: 100%; }
+  #intro-loader {
+    position: fixed; inset: 0; z-index: 100000;
+    background: #000 url("assets/intro-poster.jpg") center center / cover no-repeat; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 1; transition: opacity .6s cubic-bezier(.4,0,.2,1);
+    will-change: opacity;
+  }
+  #intro-loader.intro-hide { opacity: 0; pointer-events: none; }
+  #intro-loader video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    background: #000;
+    transform: translateZ(0) scale(1.012); backface-visibility: hidden;
+    opacity: 0; transition: opacity .5s ease, transform .9s cubic-bezier(.4,0,.2,1);
+  }
+  #intro-loader.intro-ready video { opacity: 1; }
+  #intro-loader.intro-hide video { transform: translateZ(0) scale(1.06); }
+  /* Subtle film grain over the intro video */
+  #intro-loader::after {
+    content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    opacity: .26; mix-blend-mode: overlay;
+    animation: intro-grain .6s steps(3) infinite;
+  }
+  @keyframes intro-grain {
+    0% { background-position: 0 0; }
+    33% { background-position: -80px 50px; }
+    66% { background-position: 70px -60px; }
+    100% { background-position: 0 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #intro-loader, #intro-loader video { transition: none; }
+    #intro-loader video { opacity: 1; transform: none; }
+    #intro-loader::after { animation: none; }
+  }
+</style>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="case.css" />
+<link rel="stylesheet" href="case-cta.css" />
+<script src="image-slot.js" defer></script>
+</head>
+<body>
+
+<!-- ================ INTRO LOADING SCREEN ================ -->
+<div id="intro-loader" role="status" aria-label="Carregando">
+  <video id="intro-video" poster="assets/intro-poster.jpg" muted playsinline webkit-playsinline preload="auto" autoplay fetchpriority="high"
+         disablepictureinpicture disableremoteplayback
+         src="assets/chosing-intro-5.mp4"></video>
+</div>
+<script>
+(function () {
+  var html = document.documentElement;
+  var loader = document.getElementById('intro-loader');
+  var video = document.getElementById('intro-video');
+  if (!loader) return;
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { teardown(); return; }
+
+  html.classList.add('intro-lock');
+
+  var RATE = 2.8;
+  function setRate() { try { video.playbackRate = RATE; } catch (e) {} }
+
+  var done = false, started = false, startCap, backstop;
+  function dismiss() {
+    if (done) return; done = true;
+    clearTimeout(startCap); clearTimeout(backstop);
+    loader.classList.add('intro-hide');
+    html.classList.remove('intro-lock');
+    var remove = function () { teardown(); };
+    loader.addEventListener('transitionend', remove, { once: true });
+    setTimeout(remove, 1200);
+  }
+  function teardown() {
+    html.classList.remove('intro-lock');
+    if (loader && loader.parentNode) loader.parentNode.removeChild(loader);
+  }
+  function revealFrame() { loader.classList.add('intro-ready'); }
+
+  // Consolidated "playback has begun" handler — schedules the dismissal off the
+  // (sped-up) clip duration. Idempotent, so it's safe to call from several signals.
+  function start() {
+    if (started) return; started = true;
+    revealFrame();
+    setRate();
+    clearTimeout(startCap);
+    var dur = (isFinite(video.duration) && video.duration) ? video.duration : 4;
+    backstop = setTimeout(dismiss, (dur / RATE) * 1000 + 2500);
+  }
+
+  video.addEventListener('ended', dismiss);
+  video.addEventListener('error', dismiss);
+  video.addEventListener('loadeddata', revealFrame);
+  video.addEventListener('canplay', revealFrame);
+  video.addEventListener('playing', start);
+  video.addEventListener('timeupdate', function () {
+    if (video.currentTime > 0) { revealFrame(); start(); }
+  });
+  video.addEventListener('loadedmetadata', setRate);
+
+  // A cached clip can reach loadeddata/playing/ended BEFORE this script runs, so its
+  // events would be missed and the frame would never be revealed. Reconcile current
+  // state up-front so the intro always shows and always dismisses on its own.
+  if (video.readyState >= 2) revealFrame();
+  if (video.ended) { dismiss(); return; }
+  if (video.currentTime > 0 && !video.paused) start();
+
+  setRate();
+  video.muted = true;
+  var p = video.play();
+  // play() resolving is the most reliable signal that playback actually began —
+  // it fires even when the 'playing'/'canplay' events were missed on a cached clip.
+  if (p && p.then) { p.then(start).catch(function () {}); }
+
+  // Ultimate fallback: if playback truly never begins, reveal the page anyway.
+  startCap = setTimeout(function () { if (!started) dismiss(); }, 3500);
+})();
+</script>
+
+<!-- ================ NAV ================ -->
+<nav class="nav nav--blend" id="nav">
+  <a class="nav__logo" href="index.html">
+    <img src="assets/chosing-logo.png" alt="CHOSING" decoding="async" />
+  </a>
+  <div class="nav__links">
+    <a href="about.html">Sobre</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="careers.html">Trabalhe conosco</a>
+    <a href="contato.html">Suporte</a>
+  </div>
+</nav>
+<div class="nav-aux">
+  <div class="nav__lang" id="nav-lang">
+    <button class="nav__lang-btn" id="nav-lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+      <span class="nav__lang-current">PT-BR</span>
+      <span class="nav__lang-caret" aria-hidden="true"></span>
+    </button>
+    <ul class="nav__lang-menu" role="listbox" aria-label="Idioma">
+      <li class="nav__lang-head" aria-hidden="true">Idioma</li>
+      <li><button type="button" data-lang="pt-BR" role="option" aria-selected="true"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-br"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-br)"><rect width="26" height="17" fill="#1E8A4C"/><path d="M13 2.4 23 8.5 13 14.6 3 8.5Z" fill="#FFD22E"/><circle cx="13" cy="8.5" r="2.9" fill="#16327F"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">PT-BR</span></button></li>
+      <li><button type="button" data-lang="en-US" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-us"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-us)"><rect width="26" height="17" fill="#ffffff"/><g fill="#B22234"><rect width="26" height="2.43"/><rect y="4.86" width="26" height="2.43"/><rect y="9.71" width="26" height="2.43"/><rect y="14.57" width="26" height="2.43"/></g><rect width="11" height="9.71" fill="#3C3B6E"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">EN-US</span></button></li>
+      <li><button type="button" data-lang="es-ES" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-es"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-es)"><rect width="26" height="17" fill="#C60B1E"/><rect y="4.25" width="26" height="8.5" fill="#FFC400"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">ES-ES</span></button></li>
+      <li><button type="button" data-lang="it-IT" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-it"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-it)"><rect width="8.67" height="17" fill="#008C45"/><rect x="8.67" width="8.67" height="17" fill="#ffffff"/><rect x="17.34" width="8.66" height="17" fill="#CD212A"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">IT-IT</span></button></li>
+      <li><button type="button" data-lang="fr-FR" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-fr"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-fr)"><rect width="8.67" height="17" fill="#0055A4"/><rect x="8.67" width="8.67" height="17" fill="#ffffff"/><rect x="17.34" width="8.66" height="17" fill="#EF4135"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">FR-FR</span></button></li>
+    </ul>
+  </div>
+  <a href="#contato" class="nav__cta" data-open-lead>
+    Agendar reunião
+  </a>
+</div>
+
+<!-- ================ CASE ================ -->
+<main class="case" id="case">
+
+  <!-- HERO — o retângulo cinza é um PLACEHOLDER de imagem. Para preencher,
+       insira uma imagem como primeiro filho da .case-hero:
+       <img class="case-hero__img" src="assets/SUA-IMAGEM.jpg" alt=""> -->
+  <section class="case-hero">
+    <img class="case-hero__img" src="assets/licinexus-hero.png" alt="Mão segurando um smartphone de vidro transparente" />
+    <div class="case-hero__inner">
+      <span class="case-hero__eyebrow reveal">LLM Vertical</span>
+      <h1 class="case-hero__title reveal reveal--delay-1">LiciNexus</h1>
+    </div>
+  </section>
+
+  <!-- METADADOS + SOBRE -->
+  <section class="case-body">
+    <aside class="case-meta reveal">
+      <div class="case-meta__item">
+        <span class="case-meta__label">Projeto selecionado</span>
+        <span class="case-meta__value">LiciNexus</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Abordagem</span>
+        <span class="case-meta__value">Infraestrutura de IA, família de modelos verticais proprietários</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Tipo</span>
+        <span class="case-meta__value">Modelos generativos e bi-encoders especializados</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Fundação técnica</span>
+        <span class="case-meta__value">Corpus de domínio fechado, não disponível na internet aberta</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Frentes</span>
+        <span class="case-meta__value">B2B, B2Gov</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Escopo</span>
+        <span class="case-meta__value">End-to-end, da arquitetura de dados à operação</span>
+      </div>
+    </aside>
+
+    <div class="case-main">
+      <div class="case-about reveal reveal--delay-1">
+        <span class="case-about__label">Sobre</span>
+        <p class="case-about__text">A LiciNexus é uma infraestrutura de inteligência artificial dedicada ao mercado de compras públicas, construída do zero ao lado do time fundador, da arquitetura de dados a uma família de modelos proprietários, produto e operação. Organizamos o Portal Nacional de Contratações Públicas em uma base navegável e diária e, sobre ela, treinamos modelos verticais especializados em licitação brasileira: fine-tunes proprietários sobre um corpus que modelos generalistas não alcançam.</p>
+        <p class="case-about__text">A frente B2B já está em produção, com modelos que estimam o preço-vencedor, classificam itens nos códigos oficiais, medem aderência entre edital e empresa e estruturam o conteúdo do edital, além de outros dois em treinamento para apontar riscos e processar PDFs completos. Em paralelo, construímos a frente B2G com o Govern AI, voltado a órgãos de controle e focado em fiscalização sistêmica, cruzamento de sócios e detecção de fraude estrutural.</p>
+      </div>
+
+      <!-- GALERIA — cada retângulo é um PLACEHOLDER de imagem. Para preencher,
+           troque a <div class="case-shot"> por:
+           <img class="case-shot" src="assets/SUA-IMAGEM.jpg" alt=""> -->
+      <div class="case-gallery">
+        <video class="case-shot case-shot--video reveal" src="assets/licinexus-shot1.mp4" loop muted playsinline webkit-playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+        <img class="case-shot reveal" src="assets/licinexus-mockup3.png" alt="Dashboard da LiciNexus em um notebook" />
+        <img class="case-shot reveal" src="assets/licinexus-modelos.png" alt="Cinco modelos proprietários: Leitor, Previsor, Catálogo, CNAE Matcher e Govern AI" />
+        <img class="case-shot reveal" src="assets/licinexus-mockup4.png" alt="Inteligência de órgão da LiciNexus em um tablet" />
+        <img class="case-shot reveal" src="assets/licinexus-pncp.png" alt="O único modelo treinado exclusivamente em contratos brasileiros sobre milhões do PNCP" />
+        <img class="case-shot reveal" src="assets/licinexus-mockup5.png" alt="App LiciNexus de oportunidades em um smartphone" />
+      </div>
+    </div>
+  </section>
+
+  <section class="case-cta" data-screen-label="CTA Demonstração">
+<div class="case-cta__col reveal">
+<span class="case-also__eyebrow">Demonstração</span>
+<h2 class="case-cta__title">Sua operação em<br>um sistema só.</h2>
+<p class="case-cta__sub">Em 30 minutos, mostramos como um sistema feito para a sua operação, com a sua marca e IA desde o primeiro dia, funciona na prática.</p>
+<div class="case-cta__actions"><a class="cta-final__cta" href="#demo" data-open-form>Agendar demonstração <span class="arrow"></span></a><p class="case-cta__note"><span>30 minutos, online, com quem vai<br>construir o seu sistema.</span></p></div>
+</div>
+<div class="case-cta__media reveal reveal--delay-1"><img src="assets/case-cta-team-2.png" alt="Time CHOSING trabalhando" loading="lazy" /></div>
+</section>
+
+  <!-- VEJA TAMBÉM — os retângulos cinza são PLACEHOLDERS de case. Para preencher,
+       troque o conteúdo do <a class="case-also__item"> por uma imagem:
+       <img src="assets/SUA-IMAGEM.jpg" alt=""> -->
+  <section class="case-also">
+    <div class="case-also__head reveal">
+      <span class="case-also__eyebrow">Outros projetos</span>
+      <h2 class="case-also__title">Veja também</h2>
+    </div>
+    <div class="case-carousel">
+      <!-- Carrossel animado de cases. O conjunto é duplicado para o loop contínuo. -->
+      <div class="case-carousel__track">
+        <a class="case-ccard" href="licinexus.html">
+          <div class="project__media">
+            <video class="project__video" src="assets/licinexus-animation3.mp4" autoplay loop muted playsinline preload="auto"></video>
+            <div class="project__meta">
+              <span class="project__name">LiciNexus</span>
+              <span class="project__tags"><span class="project__tag">AI / LLM</span><span class="project__tag">Modelo próprio</span></span>
+            </div>
+          </div>
+        </a>
+        <a class="case-ccard" href="infrajus.html">
+          <div class="project__media">
+            <video class="project__video" src="assets/infrajus-animation.mp4" autoplay loop muted playsinline preload="auto"></video>
+            <div class="project__meta">
+              <span class="project__name">Infrajus</span>
+              <span class="project__tags"><span class="project__tag">SaaS</span><span class="project__tag">Jurídico</span></span>
+            </div>
+          </div>
+        </a>
+        <a class="case-ccard" href="licinexus.html">
+          <div class="project__media">
+            <video class="project__video" src="assets/licinexus-animation3.mp4" autoplay loop muted playsinline preload="auto"></video>
+            <div class="project__meta">
+              <span class="project__name">LiciNexus</span>
+              <span class="project__tags"><span class="project__tag">AI / LLM</span><span class="project__tag">Modelo próprio</span></span>
+            </div>
+          </div>
+        </a>
+        <a class="case-ccard" href="infrajus.html">
+          <div class="project__media">
+            <video class="project__video" src="assets/infrajus-animation.mp4" autoplay loop muted playsinline preload="auto"></video>
+            <div class="project__meta">
+              <span class="project__name">Infrajus</span>
+              <span class="project__tags"><span class="project__tag">SaaS</span><span class="project__tag">Jurídico</span></span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================ FOOTER ================ -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <div class="footer__brand-mark">
+        <video class="footer__brand-video" src="assets/footer-mark.mp4" autoplay loop muted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="CHOSING"></video>
+      </div>
+      <p>Companhia de engenharia digital<br>AI First. Plataformas, sistemas, modelos proprietários e infraestrutura crítica especializada.</p>
+    </div>
+
+    <div class="footer__col">
+      <h4>A CHOSING</h4>
+      <ul>
+        <li><a href="contato.html">Suporte</a></li>
+        <li><a href="projetos.html">Projetos</a></li>
+        <li><a href="#contato" data-open-lead>Agende uma reunião</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="about.html">Quem somos</a></li>
+        <li><a href="compliance.html">Compliance</a></li>
+        <li><a href="careers.html">Trabalhe conosco</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Social</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/poweredbychosing/" target="_blank" rel="noopener">Instagram<span class="arrow"></span></a></li>
+        <li><a href="https://www.linkedin.com/company/chosingdept/about/" target="_blank" rel="noopener">LinkedIn<span class="arrow"></span></a></li>
+        <li><a href="#">Behance<span class="arrow"></span></a></li>
+        <li><a href="#">Dribbble<span class="arrow"></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__giant">
+    <div class="footer__giant-stack" aria-label="CHOSING">
+      <canvas id="footer-logo-canvas" class="footer__giant-logo" aria-hidden="true"></canvas>
+    </div>
+    <span class="year">2026 / DEPT.</span>
+  </div>
+
+  <div class="footer__legal">
+    <span>Todos os direitos reservados.</span>
+    <div class="footer__legal-links">
+      <a href="privacy.html">Política de Privacidade</a>
+      <a href="cookies.html">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Cursor customizado sobre os cards -->
+<div class="case-cursor" id="case-cursor">Abrir projeto</div>
+
+<!-- ================ LEAD MODAL ================ -->
+<div class="lead-modal" id="lead-modal" aria-hidden="true">
+  <div class="lead-modal__card" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title">
+    <button class="lead-modal__close" type="button" aria-label="Fechar" data-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+        <line x1="7" y1="7" x2="17" y2="17"></line>
+        <line x1="17" y1="7" x2="7" y2="17"></line>
+      </svg>
+    </button>
+    <h2 class="lead-modal__title" id="lead-modal-title">Fale com um especialista <strong>CHOSING©</strong></h2>
+    <p class="lead-modal__sub">Insira seus dados abaixo:</p>
+    <form class="lead-modal__form" novalidate>
+      <div class="lead-modal__row">
+        <div class="lead-modal__field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"></path></svg>
+          <input type="text" name="nome" placeholder="Nome e sobrenome" autocomplete="name" />
+        </div>
+        <div class="lead-modal__field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6.5 4h3l1.4 4-2 1.3a11 11 0 0 0 5.3 5.3l1.3-2 4 1.4v3a1.6 1.6 0 0 1-1.7 1.6A15.5 15.5 0 0 1 4.9 5.7 1.6 1.6 0 0 1 6.5 4Z"></path></svg>
+          <input type="tel" name="telefone" placeholder="Telefone" autocomplete="tel" />
+        </div>
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="6" width="18" height="12"></rect><path d="m4 7.5 8 5L20 7.5"></path></svg>
+        <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 20V6a1.6 1.6 0 0 1 1.6-1.6h7A1.6 1.6 0 0 1 14.2 6v14"></path><path d="M14.2 9.5h4.2A1.6 1.6 0 0 1 20 11.1V20"></path><path d="M3 20h18"></path><path d="M7.2 8.2h3.6M7.2 11.6h3.6M7.2 15h3.6"></path></svg>
+        <input type="text" name="empresa" placeholder="Nome da sua empresa" autocomplete="organization" />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="8" width="18" height="12"></rect><path d="M9 8V6.2A1.6 1.6 0 0 1 10.6 4.6h2.8A1.6 1.6 0 0 1 15 6.2V8"></path></svg>
+        <input type="text" name="cargo" placeholder="Seu cargo" autocomplete="organization-title" />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="9" cy="8.5" r="2.8"></circle><path d="M3.5 19c0-3 2.4-4.8 5.5-4.8s5.5 1.8 5.5 4.8"></path><path d="M16.5 6.4a2.6 2.6 0 0 1 0 4.9"></path><path d="M17.5 14.4c2.3.5 3.6 2 3.6 4.2"></path></svg>
+        <select name="time" class="lead-modal__select" required>
+          <option value="" disabled selected hidden>Quantas pessoas há no time?</option>
+          <option value="1-10">1 a 10</option>
+          <option value="11-50">11 a 50</option>
+          <option value="51-200">51 a 200</option>
+          <option value="200+">Mais de 200</option>
+        </select>
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z"></path><path d="m4 12 8 4.5 8-4.5"></path><path d="m4 16.5 8 4.5 8-4.5"></path></svg>
+        <select name="necessidade" class="lead-modal__select" required>
+          <option value="" disabled selected hidden>Você precisa de um...</option>
+          <option value="plataforma">Plataforma com IA</option>
+          <option value="sistema">Sistema interno</option>
+          <option value="modelo">Modelo proprietário</option>
+          <option value="automacao">Automação inteligente</option>
+          <option value="consultoria">Consultoria / discovery</option>
+        </select>
+      </div>
+      <label class="lead-modal__check">
+        <input type="checkbox" name="termos" />
+        <span>Eu li e concordo com os Termos de Uso.</span>
+      </label>
+      <button type="submit" class="lead-modal__submit">Agendar reunião</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// ---------- NAV scroll state
+(function () {
+  const nav = document.getElementById('nav');
+  if (!nav) return;
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  });
+})();
+
+// ---------- Language switcher
+(() => {
+  const wrap = document.getElementById('nav-lang');
+  if (!wrap) return;
+  const btn = wrap.querySelector('.nav__lang-btn');
+  const menu = wrap.querySelector('.nav__lang-menu');
+  const current = wrap.querySelector('.nav__lang-current');
+  const labels = { 'pt-BR': 'PT-BR', 'en-US': 'EN-US', 'es-ES': 'ES-ES', 'it-IT': 'IT-IT', 'fr-FR': 'FR-FR' };
+  function setOpen(open) {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menu.classList.toggle('open', open);
+  }
+  btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+  menu.querySelectorAll('button[data-lang]').forEach((opt) => {
+    opt.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const lang = opt.getAttribute('data-lang');
+      current.textContent = labels[lang];
+      menu.querySelectorAll('button[data-lang]').forEach((o) => o.setAttribute('aria-selected', o === opt ? 'true' : 'false'));
+      document.documentElement.setAttribute('lang', lang);
+      setOpen(false);
+    });
+  });
+  document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+})();
+
+// ---------- Reveal on view + safety fallback
+(() => {
+  const items = [...document.querySelectorAll('.reveal')];
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.01, rootMargin: '0px 0px 120px 0px' });
+  items.forEach(el => io.observe(el));
+  const sweep = () => {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    items.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh + 200 && r.bottom > -200) el.classList.add('in');
+    });
+  };
+  setTimeout(sweep, 600);
+  window.addEventListener('load', () => setTimeout(sweep, 100), { once: true });
+})();
+
+// ---------- Lead modal
+(function () {
+  const modal = document.getElementById('lead-modal');
+  if (!modal) return;
+  let lastFocus = null;
+  function open() {
+    lastFocus = document.activeElement;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    const first = modal.querySelector('input, select');
+    if (first) setTimeout(() => first.focus(), 60);
+  }
+  function close() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-open-lead]').forEach(el => {
+    el.addEventListener('click', (e) => { e.preventDefault(); open(); });
+  });
+  modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', close));
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+  const form = modal.querySelector('.lead-modal__form');
+  if (form) form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity || form.reportValidity()) { window.location.href = 'obrigado.html'; }
+  });
+  // reflect filled state on selects so placeholder greys out correctly
+  modal.querySelectorAll('.lead-modal__select').forEach((sel) => {
+    sel.addEventListener('change', () => sel.classList.toggle('filled', !!sel.value));
+  });
+})();
+
+// ---------- Seamless loop for the giant footer logo via two crossfading videos
+(() => {
+  const stack = document.querySelector('.footer__giant-stack');
+  if (!stack) return;
+  const a = stack.querySelector('.footer__giant-img--a');
+  const b = stack.querySelector('.footer__giant-img--b');
+  if (!a || !b) return;
+  [a, b].forEach((v) => { v.muted = true; v.loop = false; v.playsInline = true; });
+
+  const FADE = 0.9;
+  const MIN_SWAP_MS = 600;
+  let activeIsA = true, lastSwitch = 0, started = false;
+
+  function startActive() { if (started) return; started = true; a.play().catch(() => {}); }
+  const startIO = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { startActive(); startIO.disconnect(); }
+  }, { rootMargin: '1400px' });
+  startIO.observe(stack);
+
+  let prefetched = false;
+  function prefetchLogo() {
+    if (prefetched) return; prefetched = true;
+    a.preload = 'auto';
+    try { a.load(); } catch (e) {}
+  }
+  function schedulePrefetch() {
+    const ric = window.requestIdleCallback || function (cb) { return setTimeout(cb, 1400); };
+    ric(prefetchLogo, { timeout: 3000 });
+  }
+  if (document.readyState === 'complete') schedulePrefetch();
+  else window.addEventListener('load', schedulePrefetch, { once: true });
+
+  function loop() {
+    const cur = activeIsA ? a : b;
+    const other = activeIsA ? b : a;
+    const d = cur.duration;
+    if (isFinite(d) && d > 0 && !cur.paused) {
+      if (cur.currentTime >= d - FADE && performance.now() - lastSwitch > MIN_SWAP_MS) {
+        lastSwitch = performance.now();
+        try { other.currentTime = 0; } catch (e) {}
+        other.play().catch(() => {});
+        activeIsA = !activeIsA;
+        stack.classList.toggle('is-b', !activeIsA);
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+
+<script>
+// ---------- Custom cursor "Abrir projeto" sobre os cards do carrossel
+(function () {
+  const cur = document.getElementById('case-cursor');
+  if (!cur) return;
+  let active = false, rx = 0, ry = 0, cx = 0, cy = 0, raf = null;
+  function tick() {
+    cx += (rx - cx) * 0.2;
+    cy += (ry - cy) * 0.2;
+    cur.style.left = cx + 'px';
+    cur.style.top = cy + 'px';
+    if (active || Math.abs(rx - cx) > 0.5 || Math.abs(ry - cy) > 0.5) {
+      raf = requestAnimationFrame(tick);
+    } else { raf = null; }
+  }
+  const zone = document.querySelector('.case-carousel');
+  if (zone) {
+    zone.addEventListener('mouseenter', (e) => {
+      rx = e.clientX; ry = e.clientY; cx = rx; cy = ry;
+      active = true; cur.classList.add('active');
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+    zone.addEventListener('mouseleave', () => {
+      active = false; cur.classList.remove('active');
+    });
+  }
+  document.addEventListener('mousemove', (e) => {
+    rx = e.clientX; ry = e.clientY;
+    if (active && !raf) raf = requestAnimationFrame(tick);
+  });
+})();
+</script>
+<!-- case-hero video: inicia o vídeo de fundo do hero a partir do 1º frame
+     assim que a tela de carregamento começa a sair (loop infinito). -->
+<script>
+(function () {
+  var v = document.querySelector('.case-hero__video');
+  if (!v) return;
+  v.muted = true;
+  var started = false;
+  function startVideo() {
+    if (started) return; started = true;
+    try { v.currentTime = 0; } catch (e) {}
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  var loader = document.getElementById('intro-loader');
+  if (!loader || !document.body.contains(loader)) { startVideo(); return; }
+  var obs = new MutationObserver(function () {
+    if (loader.classList.contains('intro-hide') || !document.body.contains(loader)) {
+      obs.disconnect(); startVideo();
+    }
+  });
+  obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  setTimeout(startVideo, 10000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && started && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  });
+})();
+</script>
+<!-- case-shot video: toca em loop ao entrar na viewport; pausa ao sair. -->
+<script>
+(function () {
+  var v = document.querySelector('.case-shot--video');
+  if (!v) return;
+  v.muted = true;
+  if (!('IntersectionObserver' in window)) { v.play().catch(function(){}); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+      else { v.pause(); }
+    });
+  }, { threshold: 0.25 });
+  io.observe(v);
+})();
+</script>
+<script src="assets/footer-logo-dots.js"></script>
+<script src="nav-transition.js"></script>
+<script src="nav-mobile.js" defer></script>
+<script src="case-cta.js"></script>
+</body>
+</html>

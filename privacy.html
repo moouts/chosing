@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="pt-BR" class="page-light">
+<head>
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preload" href="assets/c-anim-v6.png" as="image" fetchpriority="high" />
+<title>Política de Privacidade — CHOSING© DEPT. ❘ Digital Engineering AI First</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"></noscript>
+<style id="intro-critical">
+html.intro-lock,html.intro-lock body{overflow:hidden!important;height:100%}
+#intro-loader{position:fixed;inset:0;z-index:100000;background:#000;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .6s cubic-bezier(.4,0,.2,1);will-change:opacity}
+#intro-loader canvas{display:block;width:min(38vmin,340px);aspect-ratio:1;opacity:0;transition:opacity .3s ease}
+#intro-loader.intro-ready canvas{opacity:1}
+#intro-loader.intro-hide{opacity:0;pointer-events:none}
+</style>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="compliance.css" />
+<link rel="stylesheet" href="privacy.css" />
+<script src="image-slot.js" defer></script>
+<link rel="icon" type="image/png" href="assets/favicon-light.png" media="(prefers-color-scheme: light)" />
+<link rel="icon" type="image/png" href="assets/favicon-dark.png" media="(prefers-color-scheme: dark)" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<script src="lead-config.js"></script>
+</head>
+<body class="page-light">
+
+<!-- ================ INTRO LOADING SCREEN ================ -->
+<div id="intro-loader" role="status" aria-label="Carregando"><canvas aria-hidden="true"></canvas></div>
+<script src="intro-c.js?v=6"></script>
+
+<!-- ================ NAV ================ -->
+<nav class="nav nav--blend" id="nav">
+  <a class="nav__logo" href="index.html">
+    <img src="assets/chosing-logo.png" alt="CHOSING" decoding="async" />
+  </a>
+  <div class="nav__links">
+    <a href="about.html">Sobre</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="careers.html">Trabalhe conosco</a>
+    <a href="contato.html">Suporte</a>
+  </div>
+</nav>
+<div class="nav-aux">
+  <div class="nav__lang" id="nav-lang">
+    <button class="nav__lang-btn" id="nav-lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+      <span class="nav__lang-current">PT-BR</span>
+      <span class="nav__lang-caret" aria-hidden="true"></span>
+    </button>
+    <ul class="nav__lang-menu" role="listbox" aria-label="Idioma">
+      <li class="nav__lang-head" aria-hidden="true">Idioma</li>
+      <li><button type="button" data-lang="pt-BR" role="option" aria-selected="true"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-br"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-br)"><rect width="26" height="17" fill="#1E8A4C"/><path d="M13 2.4 23 8.5 13 14.6 3 8.5Z" fill="#FFD22E"/><circle cx="13" cy="8.5" r="2.9" fill="#16327F"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">PT-BR</span></button></li>
+      <li><button type="button" data-lang="en-US" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-us"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-us)"><rect width="26" height="17" fill="#ffffff"/><g fill="#B22234"><rect width="26" height="2.43"/><rect y="4.86" width="26" height="2.43"/><rect y="9.71" width="26" height="2.43"/><rect y="14.57" width="26" height="2.43"/></g><rect width="11" height="9.71" fill="#3C3B6E"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">EN-US</span></button></li>
+      <li><button type="button" data-lang="es-ES" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-es"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-es)"><rect width="26" height="17" fill="#C60B1E"/><rect y="4.25" width="26" height="8.5" fill="#FFC400"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">ES-ES</span></button></li>
+      <li><button type="button" data-lang="it-IT" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-it"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-it)"><rect width="8.67" height="17" fill="#008C45"/><rect x="8.67" width="8.67" height="17" fill="#ffffff"/><rect x="17.34" width="8.66" height="17" fill="#CD212A"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">IT-IT</span></button></li>
+      <li><button type="button" data-lang="fr-FR" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-fr"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-fr)"><rect width="8.67" height="17" fill="#0055A4"/><rect x="8.67" width="8.67" height="17" fill="#ffffff"/><rect x="17.34" width="8.66" height="17" fill="#EF4135"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">FR-FR</span></button></li>
+    </ul>
+  </div>
+  <a href="#contato" class="nav__cta" data-open-lead>
+    Agendar reunião
+  </a>
+</div>
+
+<!-- ================ PRIVACIDADE ================ -->
+<main class="cmpl" id="privacy">
+
+  <!-- HERO -->
+  <div class="cmpl-hero">
+    <h1 class="cmpl-hero__word reveal">POLÍTICA DE<br>PRIVACIDADE</h1>
+    <p class="cmpl-hero__lead reveal reveal--delay-1">Essa Política descreve quais dados coletamos, como utilizamos, com quem compartilhamos e quais são os direitos do titular, em conformidade com as legislações de proteção de dados aplicáveis nas jurisdições onde atuamos.</p>
+  </div>
+
+  <div class="cmpl-rule reveal"></div>
+
+  <!-- SECTIONS -->
+  <div class="cmpl-body">
+
+    <section class="cmpl-sec reveal">
+      <h2 class="cmpl-sec__title">Quem somos</h2>
+      <p class="cmpl-sec__text"><span class="c-mark">CHOSING©</span> Dept Tecnologia Ltda, inscrita sob o nº [identificação societária], com endereço em [endereço institucional]. Para fins desta Política, atuamos como Controladora (Controller, conforme o GDPR; Business, conforme leis americanas de privacidade) dos dados pessoais coletados por meio deste site.</p>
+    </section>
+
+    <section class="cmpl-sec reveal">
+      <h2 class="cmpl-sec__title">Quais dados coletamos</h2>
+      <p class="cmpl-sec__text"><strong>Dados fornecidos diretamente pelo titular.</strong> Quando você preenche um formulário, agenda uma reunião ou entra em contato, podemos coletar: nome, endereço de e-mail corporativo, telefone, nome da empresa, cargo, país de residência e o conteúdo da mensagem enviada.</p>
+      <p class="cmpl-sec__text"><strong>Dados de navegação coletados automaticamente.</strong> Ao acessar o site, registramos: endereço IP, localização aproximada (país e região), tipo de dispositivo, sistema operacional, navegador, páginas visitadas, duração da visita, origem do tráfego e informações de cookies (conforme nossa Política de Cookies).</p>
+      <p class="cmpl-sec__text">Não coletamos categorias especiais de dados (origem racial ou étnica, opiniões políticas, convicções religiosas, filiação sindical, dados genéticos, biométricos, de saúde ou relativos à vida sexual) por este canal.</p>
+    </section>
+
+    <section class="cmpl-sec reveal">
+      <h2 class="cmpl-sec__title">Por que coletamos esses dados</h2>
+      <p class="cmpl-sec__text">Tratamos dados pessoais para as seguintes finalidades:</p>
+      <ul class="cmpl-list">
+        <li>Responder a contatos e solicitações comerciais.</li>
+        <li>Agendar reuniões e conduzir o processo de venda consultiva.</li>
+        <li>Enviar comunicações institucionais quando houver consentimento ou interesse legítimo.</li>
+        <li>Cumprir obrigações legais e regulatórias.</li>
+        <li>Melhorar a experiência de navegação e o conteúdo do site.</li>
+        <li>Proteger nossos sistemas contra fraude e uso indevido.</li>
+      </ul>
+    </section>
+
+    <section class="cmpl-sec reveal">
+      <h2 class="cmpl-sec__title">Bases legais por regime aplicável</h2>
+      <p class="cmpl-sec__text">Cada tratamento é fundamentado em uma base legal específica, conforme a lei aplicável ao titular. Listamos abaixo, em ordem alfabética, os principais regimes que observamos:</p>
+      <p class="cmpl-sec__text"><strong>Brasil.</strong> Lei Geral de Proteção de Dados Pessoais (LGPD, Lei 13.709/2018). Bases legais aplicadas: consentimento, execução de contrato, cumprimento de obrigação legal, exercício regular de direitos, interesse legítimo ou proteção do crédito, conforme o caso.</p>
+      <p class="cmpl-sec__text"><strong>Espanha.</strong> GDPR (Regulamento UE 2016/679), complementado pela Ley Orgánica 3/2018 de Protección de Datos Personales y Garantía de los Derechos Digitales (LOPDGDD).</p>
+      <p class="cmpl-sec__text"><strong>Estados Unidos.</strong> Leis estaduais aplicáveis, incluindo California Consumer Privacy Act e California Privacy Rights Act (CCPA/CPRA), Virginia Consumer Data Protection Act (VCDPA), Colorado Privacy Act (CPA), Connecticut Data Privacy Act (CTDPA) e demais legislações estaduais vigentes.</p>
+      <p class="cmpl-sec__text"><strong>França.</strong> GDPR, complementado pela Loi Informatique et Libertés.</p>
+      <p class="cmpl-sec__text"><strong>Itália.</strong> GDPR, complementado pelo Codice in materia di protezione dei dati personali (Decreto Legislativo 196/2003, com alterações).</p>
+      <p class="cmpl-sec__text">As bases legais aplicáveis sob o GDPR incluem consentimento (art. 6º, 1, a), execução de contrato (art. 6º, 1, b), obrigação legal (art. 6º, 1, c) e interesse legítimo (art. 6º, 1, f), conforme a finalidade do tratamento.</p>
+    </section>
+
+    <section class="cmpl-sec reveal">
+      <h2 class="cmpl-sec__title">Transferência<br>internacional de dados</h2>
+      <p class="cmpl-sec__text">Como empresa global, a <span class="c-mark">CHOSING©</span> opera com infraestrutura distribuída em múltiplas jurisdições. Dados pessoais podem ser transferidos para servidores ou prestadores de serviço localizados em país distinto daquele de residência do titular, observados os requisitos legais aplicáveis a cada caso.</p>
+      <p class="cmpl-sec__text"><strong>Para titulares sob a LGPD.</strong> Transferências internacionais seguem o disposto nos artigos 33 a 36 da legislação brasileira, com base em decisão de adequação da ANPD, cláusulas contratuais específicas, normas corporativas globais ou demais hipóteses legais.</p>
+      <p class="cmpl-sec__text"><strong>Para titulares sob o GDPR.</strong> Transferências para países fora do Espaço Econômico Europeu são realizadas com base em decisão de adequação da Comissão Europeia ou, na ausência dela, mediante Cláusulas Contratuais Padrão (Standard Contractual Clauses) aprovadas pela União Europeia, acompanhadas de medidas técnicas e organizacionais suplementares quando exigido.</p>
+      <p class="cmpl-sec__text"><strong>Para titulares sob leis americanas.</strong> Observamos as exigências específicas de cada lei estadual aplicável quanto a transferências, divulgação e contratação de prestadores de serviço.</p>
+    </section>
+
+    <section class="cmpl-sec reveal">
+      <h2 class="cmpl-sec__title">Armazenamento e segurança</h2>
+      <p class="cmpl-sec__text">Os dados são armazenados em provedores que atendam aos requisitos das legislações aplicáveis a cada titular. Utilizamos medidas técnicas e administrativas proporcionais ao risco: criptografia em trânsito e em repouso, controle de acesso baseado em função, registro de auditoria e revisão periódica das práticas de segurança.</p>
+      <p class="cmpl-sec__text">Nenhum sistema é absolutamente imune a incidentes. Em caso de violação de dados pessoais, a <span class="c-mark">CHOSING©</span> notificará os titulares afetados e as autoridades competentes nos prazos exigidos pela legislação aplicável a cada caso.</p>
+    </section>
+
+    <section class="cmpl-sec reveal">
+      <h2 class="cmpl-sec__title">Retenção</h2>
+      <p class="cmpl-sec__text">Mantemos os dados pessoais pelo tempo necessário para cumprir as finalidades descritas, observados os prazos legais aplicáveis em cada jurisdição. Após esse período, os dados são eliminados ou anonimizados, salvo obrigação legal de retenção.</p>
+    </section>
+
+    <section class="cmpl-sec reveal">
+      <h2 class="cmpl-sec__title">Direitos do titular</h2>
+      <p class="cmpl-sec__text">Você tem direitos específicos sobre seus dados pessoais, conforme a lei aplicável ao seu país de residência. Os principais direitos comuns às legislações cobertas por esta Política são:</p>
+      <ul class="cmpl-list">
+        <li>Confirmar a existência de tratamento dos seus dados.</li>
+        <li>Acessar os dados que possuímos sobre você.</li>
+        <li>Corrigir dados incompletos, inexatos ou desatualizados.</li>
+        <li>Solicitar a eliminação dos dados, quando aplicável.</li>
+        <li>Solicitar a portabilidade dos dados a outro fornecedor.</li>
+        <li>Opor-se a determinados tratamentos.</li>
+        <li>Revogar o consentimento, quando ele for a base legal.</li>
+        <li>Não ser submetido a decisões automatizadas com efeito jurídico significativo, sem revisão humana.</li>
+      </ul>
+      <p class="cmpl-sec__text">As seções abaixo detalham direitos específicos por regime legal aplicável, listados em ordem alfabética.</p>
+    </section>
+
+    <section class="cmpl-sec reveal">
+      <h2 class="cmpl-sec__title">Direitos sob a LGPD (Brasil)</h2>
+      <p class="cmpl-sec__text">Titulares cobertos pela LGPD têm direito a:</p>
+      <ul class="cmpl-list">
+        <li>Confirmação da existência de tratamento.</li>
+        <li>Acesso aos dados.</li>
+        <li>Correção de dados incompletos, inexatos ou desatualizados.</li>
+        <li>Anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade.</li>
+        <li>Portabilidade dos dados a outro fornecedor.</li>
+        <li>Eliminação dos dados tratados com base no consentimento.</li>
+        <li>Informação sobre entidades públicas e privadas com as quais a <span class="c-mark">CHOSING©</span> compartilhou dados.</li>
+        <li>Informação sobre a possibilidade de não fornecer consentimento e sobre as consequências da negativa.</li>
+        <li>Revogação do consentimento.</li>
+      </ul>
+    </section>
+
+    <section class="cmpl-sec reveal">
+      <h2 class="cmpl-sec__title">Direitos sob o GDPR</h2>
+      <p class="cmpl-sec__text">Titulares cobertos pelo GDPR têm direito a:</p>
+      <ul class="cmpl-list">
+        <li>Acesso aos dados pessoais (art. 15).</li>
+        <li>Retificação de dados incorretos (art. 16).</li>
+        <li>Apagamento dos dados, conhecido como “direito ao esquecimento” (art. 17).</li>
+        <li>Limitação do tratamento (art. 18).</li>
+        <li>Portabilidade dos dados (art. 20).</li>
+        <li>Oposição ao tratamento (art. 21).</li>
+        <li>Não ser submetido a decisões automatizadas, incluindo definição de perfis (art. 22).</li>
+        <li>Retirar o consentimento a qualquer momento, sem prejuízo da licitude do tratamento anterior.</li>
+        <li>Apresentar reclamação à autoridade de proteção de dados competente do seu país.</li>
+      </ul>
+    </section>
+
+    <section class="cmpl-sec reveal">
+      <h2 class="cmpl-sec__title">Direitos sob leis estaduais americanas</h2>
+      <p class="cmpl-sec__text">Residentes de estados americanos com legislação de privacidade vigente têm direito a:</p>
+      <ul class="cmpl-list">
+        <li>Saber quais categorias de dados pessoais coletamos.</li>
+        <li>Acessar os dados pessoais que possuímos.</li>
+        <li>Corrigir dados imprecisos.</li>
+        <li>Solicitar a exclusão dos dados pessoais.</li>
+        <li>Optar por não ter seus dados vendidos ou compartilhados para publicidade direcionada cruzada.</li>
+        <li>Limitar o uso de informações pessoais sensíveis.</li>
+        <li>Não sofrer discriminação pelo exercício desses direitos.</li>
+      </ul>
+      <p class="cmpl-sec__text">Residentes da Califórnia podem exercer o direito de “Do Not Sell or Share My Personal Information” por meio do link disponível no rodapé do site.</p>
+    </section>
+
+    <section class="cmpl-sec reveal">
+      <h2 class="cmpl-sec__title">Autoridades competentes</h2>
+      <p class="cmpl-sec__text">Você pode apresentar reclamação à autoridade de proteção de dados do seu país. As principais autoridades competentes nas jurisdições cobertas por esta Política são, em ordem alfabética:</p>
+      <ul class="cmpl-list">
+        <li><strong>Brasil:</strong> Autoridade Nacional de Proteção de Dados (ANPD), <a href="https://www.gov.br/anpd" target="_blank" rel="noopener">www.gov.br/anpd</a>.</li>
+        <li><strong>Espanha:</strong> Agencia Española de Protección de Datos (AEPD), <a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>.</li>
+        <li><strong>Estados Unidos:</strong> autoridade estadual competente, conforme o estado de residência (por exemplo, California Privacy Protection Agency, <a href="https://cppa.ca.gov" target="_blank" rel="noopener">cppa.ca.gov</a>).</li>
+        <li><strong>França:</strong> Commission Nationale de l'Informatique et des Libertés (CNIL), <a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>.</li>
+        <li><strong>Itália:</strong> Garante per la Protezione dei Dati Personali, <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">www.garanteprivacy.it</a>.</li>
+      </ul>
+    </section>
+
+    <section class="cmpl-sec reveal">
+      <h2 class="cmpl-sec__title">Como exercer seus direitos</h2>
+      <p class="cmpl-sec__text">Para exercer qualquer direito previsto nesta Política, envie um pedido para <a href="mailto:help@chosingdept.com">help@chosingdept.com</a>, indicando seu país de residência e o direito que deseja exercer. Responderemos no prazo previsto pela legislação aplicável ao seu caso.</p>
+      <p class="cmpl-sec__text">Podemos solicitar informações adicionais para confirmar sua identidade antes de processar o pedido.</p>
+    </section>
+
+  </div>
+
+  <!-- ATUALIZAÇÕES -->
+  <div class="cmpl-revisao reveal">
+    <h2 class="cmpl-revisao__word">ATUALIZAÇÕES</h2>
+    <span class="cmpl-revisao__line" aria-hidden="true"></span>
+    <p class="cmpl-revisao__text">Essa Política pode ser revisada periodicamente. A versão vigente estará sempre disponível neste site.<br>Última atualização: 11 de junho de 2026.</p>
+  </div>
+
+</main>
+
+<!-- ================ FOOTER ================ -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <div class="footer__brand-mark">
+        <video class="footer__brand-video" src="assets/footer-mark.mp4" autoplay loop muted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="CHOSING"></video>
+      </div>
+      <p>Companhia de engenharia digital<br>AI First. Plataformas, sistemas, modelos proprietários e infraestrutura crítica especializada.</p>
+    </div>
+
+    <div class="footer__col">
+      <h4>A CHOSING</h4>
+      <ul>
+        <li><a href="contato.html">Suporte</a></li>
+        <li><a href="projetos.html">Projetos</a></li>
+        <li><a href="#contato" data-open-lead>Agende uma reunião</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="about.html">Quem somos</a></li>
+        <li><a href="compliance.html">Compliance</a></li>
+        <li><a href="careers.html">Trabalhe conosco</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Social</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/poweredbychosing/" target="_blank" rel="noopener">Instagram<span class="arrow"></span></a></li>
+        <li><a href="https://www.linkedin.com/company/chosingdept/about/" target="_blank" rel="noopener">LinkedIn<span class="arrow"></span></a></li>
+        <li><a href="#">Behance<span class="arrow"></span></a></li>
+        <li><a href="#">Dribbble<span class="arrow"></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__giant">
+    <div class="footer__giant-stack" aria-label="CHOSING">
+      <canvas id="footer-logo-canvas" class="footer__giant-logo" aria-hidden="true" data-color="#0a0a0a"></canvas>
+    </div>
+    <span class="year">2026 / DEPT.</span>
+  </div>
+
+  <div class="footer__legal">
+    <span>Todos os direitos reservados.</span>
+    <div class="footer__legal-links">
+      <a href="privacy.html">Política de Privacidade</a>
+      <a href="cookies.html">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ================ LEAD MODAL ================ -->
+<div class="lead-modal" id="lead-modal" aria-hidden="true">
+  <div class="lead-modal__card" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title">
+    <button class="lead-modal__close" type="button" aria-label="Fechar" data-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+        <line x1="7" y1="7" x2="17" y2="17"></line>
+        <line x1="17" y1="7" x2="7" y2="17"></line>
+      </svg>
+    </button>
+    <h2 class="lead-modal__title" id="lead-modal-title">Fale com um especialista <strong>CHOSING©</strong></h2>
+    <p class="lead-modal__sub">Insira seus dados abaixo:</p>
+    <form class="lead-modal__form" novalidate>
+      <div class="lead-modal__row">
+        <div class="lead-modal__field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"></path></svg>
+          <input type="text" name="nome" placeholder="Nome e sobrenome" autocomplete="name" required />
+        </div>
+        <div class="lead-modal__field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6.5 4h3l1.4 4-2 1.3a11 11 0 0 0 5.3 5.3l1.3-2 4 1.4v3a1.6 1.6 0 0 1-1.7 1.6A15.5 15.5 0 0 1 4.9 5.7 1.6 1.6 0 0 1 6.5 4Z"></path></svg>
+          <input type="tel" name="telefone" placeholder="Telefone com DDD" autocomplete="tel" inputmode="tel" required />
+        </div>
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="6" width="18" height="12"></rect><path d="m4 7.5 8 5L20 7.5"></path></svg>
+        <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 20V6a1.6 1.6 0 0 1 1.6-1.6h7A1.6 1.6 0 0 1 14.2 6v14"></path><path d="M14.2 9.5h4.2A1.6 1.6 0 0 1 20 11.1V20"></path><path d="M3 20h18"></path><path d="M7.2 8.2h3.6M7.2 11.6h3.6M7.2 15h3.6"></path></svg>
+        <input type="text" name="empresa" placeholder="Nome da sua empresa" autocomplete="organization" />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="8" width="18" height="12"></rect><path d="M9 8V6.2A1.6 1.6 0 0 1 10.6 4.6h2.8A1.6 1.6 0 0 1 15 6.2V8"></path></svg>
+        <input type="text" name="cargo" placeholder="Seu cargo" autocomplete="organization-title" />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="9" cy="8.5" r="2.8"></circle><path d="M3.5 19c0-3 2.4-4.8 5.5-4.8s5.5 1.8 5.5 4.8"></path><path d="M16.5 6.4a2.6 2.6 0 0 1 0 4.9"></path><path d="M17.5 14.4c2.3.5 3.6 2 3.6 4.2"></path></svg>
+        <select name="time" class="lead-modal__select" required>
+          <option value="" disabled selected hidden>Quantas pessoas há no time?</option>
+          <option value="1-10">1 a 10</option>
+          <option value="11-50">11 a 50</option>
+          <option value="51-200">51 a 200</option>
+          <option value="200+">Mais de 200</option>
+        </select>
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z"></path><path d="m4 12 8 4.5 8-4.5"></path><path d="m4 16.5 8 4.5 8-4.5"></path></svg>
+        <select name="necessidade" class="lead-modal__select" required>
+          <option value="" disabled selected hidden>Você precisa de um...</option>
+          <option value="plataforma">Plataforma com IA</option>
+          <option value="sistema">Sistema interno</option>
+          <option value="modelo">Modelo proprietário</option>
+          <option value="automacao">Automação inteligente</option>
+          <option value="consultoria">Consultoria / discovery</option>
+        </select>
+      </div>
+      <label class="lead-modal__check">
+        <input type="checkbox" name="termos" required />
+        <span>Eu li e concordo com a <a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+      </label>
+      <button type="submit" class="lead-modal__submit">Agendar reunião</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// ---------- NAV scroll state
+(function () {
+  const nav = document.getElementById('nav');
+  if (!nav) return;
+  window.addEventListener('scroll', () => {
+    var y = window.scrollY, on = nav.classList.contains('scrolled'); if (!on && y > 60) nav.classList.add('scrolled'); else if (on && y < 10) nav.classList.remove('scrolled');
+  });
+})();
+
+// ---------- Language switcher
+(() => {
+  const wrap = document.getElementById('nav-lang');
+  if (!wrap) return;
+  const btn = wrap.querySelector('.nav__lang-btn');
+  const menu = wrap.querySelector('.nav__lang-menu');
+  const current = wrap.querySelector('.nav__lang-current');
+  const labels = { 'pt-BR': 'PT-BR', 'en-US': 'EN-US', 'es-ES': 'ES-ES', 'it-IT': 'IT-IT', 'fr-FR': 'FR-FR' };
+  function setOpen(open) {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menu.classList.toggle('open', open);
+  }
+  btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+  menu.querySelectorAll('button[data-lang]').forEach((opt) => {
+    opt.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const lang = opt.getAttribute('data-lang');
+      current.textContent = labels[lang];
+      menu.querySelectorAll('button[data-lang]').forEach((o) => o.setAttribute('aria-selected', o === opt ? 'true' : 'false'));
+      document.documentElement.setAttribute('lang', lang);
+      setOpen(false);
+    });
+  });
+  document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+})();
+
+// ---------- Reveal on view + safety fallback
+(() => {
+  const items = [...document.querySelectorAll('.reveal')];
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.01, rootMargin: '0px 0px 120px 0px' });
+  items.forEach(el => io.observe(el));
+  const sweep = () => {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    items.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh + 200 && r.bottom > -200) el.classList.add('in');
+    });
+  };
+  setTimeout(sweep, 600);
+  window.addEventListener('load', () => setTimeout(sweep, 100), { once: true });
+})();
+
+// ---------- Lead modal
+(function () {
+  const modal = document.getElementById('lead-modal');
+  if (!modal) return;
+  let lastFocus = null;
+  function open() {
+    lastFocus = document.activeElement;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    const first = modal.querySelector('input, select');
+    if (first) setTimeout(() => first.focus(), 60);
+  }
+  function close() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-open-lead]').forEach(el => {
+    el.addEventListener('click', (e) => { e.preventDefault(); open(); });
+  });
+  modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', close));
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+  const form = modal.querySelector('.lead-modal__form');
+  if (form) {
+    // Envio real via lead-config.js; só vai para obrigado.html depois de um 2xx.
+    const L = window.ChosingLead;
+    const tel = form.querySelector('[name=telefone]');
+    if (tel && L) tel.addEventListener('input', () => { tel.setCustomValidity(''); tel.value = L.phoneMask(tel.value); });
+    let status = form.querySelector('.lead-modal__status');
+    if (!status) {
+      status = document.createElement('p');
+      status.className = 'lead-modal__status'; status.setAttribute('role', 'alert'); status.hidden = true;
+      form.appendChild(status);
+    }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (form.dataset.busy) return;
+      if (tel && L) tel.setCustomValidity(L.phoneDigits(tel.value).length < 10 ? 'Informe um telefone com DDD.' : '');
+      if (form.reportValidity && !form.reportValidity()) return;
+      const btn = form.querySelector('[type=submit]');
+      const data = L ? L.read(form) : {};
+      data.origem = 'modal:' + (location.pathname.split('/').pop() || 'index.html');
+      form.dataset.busy = '1'; if (btn) btn.disabled = true; status.hidden = true;
+      (L ? L.send(data) : Promise.reject(new Error('lead-config.js ausente')))
+        .then(() => { window.location.href = 'obrigado.html'; })
+        .catch(() => {
+          delete form.dataset.busy; if (btn) btn.disabled = false;
+          status.innerHTML = L ? L.errorHTML(data) : 'Não foi possível enviar agora. Tente novamente.';
+          status.hidden = false;
+        });
+    });
+  }
+  // reflect filled state on selects so placeholder greys out correctly
+  modal.querySelectorAll('.lead-modal__select').forEach((sel) => {
+    sel.addEventListener('change', () => sel.classList.toggle('filled', !!sel.value));
+  });
+})();
+
+// ---------- Seamless loop for the giant footer logo via two crossfading videos
+(() => {
+  const stack = document.querySelector('.footer__giant-stack');
+  if (!stack) return;
+  const a = stack.querySelector('.footer__giant-img--a');
+  const b = stack.querySelector('.footer__giant-img--b');
+  if (!a || !b) return;
+  [a, b].forEach((v) => { v.muted = true; v.loop = false; v.playsInline = true; });
+
+  const FADE = 0.9;
+  const MIN_SWAP_MS = 600;
+  let activeIsA = true, lastSwitch = 0, started = false;
+
+  function startActive() { if (started) return; started = true; a.play().catch(() => {}); }
+  const startIO = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { startActive(); startIO.disconnect(); }
+  }, { rootMargin: '1400px' });
+  startIO.observe(stack);
+
+  let prefetched = false;
+  function prefetchLogo() {
+    if (prefetched) return; prefetched = true;
+    a.preload = 'auto';
+    try { a.load(); } catch (e) {}
+  }
+  function schedulePrefetch() {
+    const ric = window.requestIdleCallback || function (cb) { return setTimeout(cb, 1400); };
+    ric(prefetchLogo, { timeout: 3000 });
+  }
+  if (document.readyState === 'complete') schedulePrefetch();
+  else window.addEventListener('load', schedulePrefetch, { once: true });
+
+  function loop() {
+    const cur = activeIsA ? a : b;
+    const other = activeIsA ? b : a;
+    const d = cur.duration;
+    if (isFinite(d) && d > 0 && !cur.paused) {
+      if (cur.currentTime >= d - FADE && performance.now() - lastSwitch > MIN_SWAP_MS) {
+        lastSwitch = performance.now();
+        try { other.currentTime = 0; } catch (e) {}
+        other.play().catch(() => {});
+        activeIsA = !activeIsA;
+        stack.classList.toggle('is-b', !activeIsA);
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+
+<script src="assets/footer-logo-dots.js"></script>
+<script src="nav-transition.js"></script>
+<script src="nav-mobile.js" defer></script>
+</body>
+</html>

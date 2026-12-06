@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="pt-BR" class="page-light">
+<head>
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preload" href="assets/c-anim-v6.png" as="image" fetchpriority="high" />
+<title>Sobre — CHOSING© DEPT. ❘ Digital Engineering AI First</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"></noscript>
+<style id="intro-critical">
+html.intro-lock,html.intro-lock body{overflow:hidden!important;height:100%}
+#intro-loader{position:fixed;inset:0;z-index:100000;background:#000;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .6s cubic-bezier(.4,0,.2,1);will-change:opacity}
+#intro-loader canvas{display:block;width:min(38vmin,340px);aspect-ratio:1;opacity:0;transition:opacity .3s ease}
+#intro-loader.intro-ready canvas{opacity:1}
+#intro-loader.intro-hide{opacity:0;pointer-events:none}
+</style>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="about.css" />
+<script src="image-slot.js" defer></script>
+</head>
+<body class="page-light">
+
+<!-- ================ INTRO LOADING SCREEN ================ -->
+<div id="intro-loader" role="status" aria-label="Carregando"><canvas aria-hidden="true"></canvas></div>
+<script src="intro-c.js?v=6"></script>
+
+<!-- ================ NAV ================ -->
+<nav class="nav nav--blend" id="nav">
+  <a class="nav__logo" href="index.html">
+    <img src="assets/chosing-logo.png" alt="CHOSING" decoding="async" />
+  </a>
+  <div class="nav__links">
+    <a href="projetos.html">Projetos</a>
+    <a href="careers.html">Trabalhe conosco</a>
+    <a href="contato.html">Suporte</a>
+  </div>
+</nav>
+<div class="nav-aux">
+  <div class="nav__lang" id="nav-lang">
+    <button class="nav__lang-btn" id="nav-lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+      <span class="nav__lang-current">PT-BR</span>
+      <span class="nav__lang-caret" aria-hidden="true"></span>
+    </button>
+    <ul class="nav__lang-menu" role="listbox" aria-label="Idioma">
+      <li class="nav__lang-head" aria-hidden="true">Idioma</li>
+      <li><button type="button" data-lang="pt-BR" role="option" aria-selected="true"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-br"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-br)"><rect width="26" height="17" fill="#1E8A4C"/><path d="M13 2.4 23 8.5 13 14.6 3 8.5Z" fill="#FFD22E"/><circle cx="13" cy="8.5" r="2.9" fill="#16327F"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">PT-BR</span></button></li>
+      <li><button type="button" data-lang="en-US" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-us"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-us)"><rect width="26" height="17" fill="#ffffff"/><g fill="#B22234"><rect width="26" height="2.43"/><rect y="4.86" width="26" height="2.43"/><rect y="9.71" width="26" height="2.43"/><rect y="14.57" width="26" height="2.43"/></g><rect width="11" height="9.71" fill="#3C3B6E"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">EN-US</span></button></li>
+      <li><button type="button" data-lang="es-ES" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-es"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-es)"><rect width="26" height="17" fill="#C60B1E"/><rect y="4.25" width="26" height="8.5" fill="#FFC400"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">ES-ES</span></button></li>
+      <li><button type="button" data-lang="it-IT" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-it"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-it)"><rect width="8.67" height="17" fill="#008C45"/><rect x="8.67" width="8.67" height="17" fill="#ffffff"/><rect x="17.34" width="8.66" height="17" fill="#CD212A"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">IT-IT</span></button></li>
+      <li><button type="button" data-lang="fr-FR" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-fr"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-fr)"><rect width="8.67" height="17" fill="#0055A4"/><rect x="8.67" width="8.67" height="17" fill="#ffffff"/><rect x="17.34" width="8.66" height="17" fill="#EF4135"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">FR-FR</span></button></li>
+    </ul>
+  </div>
+  <a href="index.html#contato" class="nav__cta" data-open-lead>
+    Agendar reunião
+  </a>
+</div>
+
+<!-- ================ ABOUT ================ -->
+<main class="about">
+
+  <!-- HERO -->
+  <section class="about-hero">
+    <p class="about-hero__eyebrow">Sobre nós</p>
+    <h1 class="about-hero__title"><span class="about-hero__title-a">Engenharia não é serviço.</span><br><span class="about-hero__title-b">É posicionamento.</span></h1>
+    <p class="about-hero__lead">
+      A <span class="c-mark">CHOSING©</span> nasceu da insatisfação com a distância<br>
+      entre o que o mercado promete em slides e o que<br>
+      de fato vai para a produção. Entre o “deck bonito”<br>
+      e o sistema que aguenta o pico de quinta-feira às 19h.<br>
+      Entre a “transformação digital” e o código que funciona<br>
+      de verdade. Nós existimos para fechar essa lacuna.
+    </p>
+  </section>
+
+  <!-- MARQUEE (divider between Sobre nós and Quem somos) -->
+  <div class="marquee marquee--light" aria-hidden="true">
+    <div class="marquee__track">
+      <span class="marquee__item"><span class="marquee__sep"></span> Arquitetura sólida <span class="marquee__sep"></span> Decisões que sustentam <span class="marquee__sep"></span> Projetos que escalam </span>
+      <span class="marquee__item"><span class="marquee__sep"></span> Arquitetura sólida <span class="marquee__sep"></span> Decisões que sustentam <span class="marquee__sep"></span> Projetos que escalam </span>
+      <span class="marquee__item"><span class="marquee__sep"></span> Arquitetura sólida <span class="marquee__sep"></span> Decisões que sustentam <span class="marquee__sep"></span> Projetos que escalam </span>
+    </div>
+  </div>
+
+  <!-- QUEM SOMOS -->
+  <section class="about-who about-who--noborder">
+    <div class="about-who__label reveal">Quem somos</div>
+    <p class="about-who__lead about-who__lead--lg reveal"><span class="about-who__lead-l1">Uma geração que aprendeu</span><br>a programar antes de aprender a se portar em reunião.</p>
+    <div class="about-who__body reveal reveal--delay-1">
+        <p>Somos desenvolvedores, engenheiros de software, designers<br>
+        e pesquisadores que viveram o boom do mobile, a virada<br>
+        do cloud e o nascimento dos LLMs: não em sala de aula,<br>
+        em produção. Já construímos plataformas com milhões<br>
+        de transações por dia e sistemas internos onde uma fila<br>
+        mal modelada custa o mês inteiro da empresa.</p>
+    </div>
+  </section>
+
+  <!-- COMO TRABALHAMOS -->
+  <section class="about-work">
+    <div class="about-work__left">
+      <div class="about-work__label reveal">Como trabalhamos</div>
+      <h2 class="about-work__head reveal">Um time.<br>Uma sala.<br><span class="about-work__head-nowrap">Um relógio rodando.</span></h2>
+      <div class="about-work__note reveal reveal--delay-1">
+        <span class="about-work__arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M6 18 18 6"/><path d="M8.5 6H18v9.5"/></svg>
+        </span>
+        <p>Ciclos curtos.<br>Releases semanais.<br>Tudo versionado,<br>observável, documentado.</p>
+      </div>
+    </div>
+    <div class="about-work__media reveal">
+      <img src="assets/como-trabalhamos-3.jpg" alt="Equipe da CHOSING© trabalhando lado a lado" loading="eager" decoding="async" />
+    </div>
+    <div class="about-work__right reveal reveal--delay-1">
+        <p>Operamos em<br>squads enxutos<br>com acesso<br>direto ao founder<br>ou ao C-level.</p>
+      <p>Quem desenha conversa com<br>quem implementa.</p>
+      <p>Quem implementa conversa com quem usa.</p>
+    </div>
+  </section>
+
+  <!-- O QUE DEFENDEMOS (carousel) -->
+  <section class="defend">
+    <div class="defend__intro">
+      <h2 class="defend__title reveal">O que<br>defendemos</h2>
+      <p class="defend__sub reveal reveal--delay-1">Princípios inegociáveis em cada projeto<br>que desenvolvemos.</p>
+      <div class="defend__nav reveal reveal--delay-1">
+        <button type="button" class="defend__arrow" data-dir="prev" aria-label="Anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M20 12H4"/><path d="M9 6l-6 6 6 6"/></svg>
+        </button>
+        <button type="button" class="defend__arrow" data-dir="next" aria-label="Próximo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 12h16"/><path d="M15 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="defend__viewport">
+      <div class="defend__track" id="defend-track">
+        <article class="defend-card reveal">
+          <span class="defend-card__icon defend-card__icon--spark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter"><path d="M16 3.5c.7 6.4 2.1 7.8 8.5 8.5-6.4.7-7.8 2.1-8.5 8.5-.7-6.4-2.1-7.8-8.5-8.5 6.4-.7 7.8-2.1 8.5-8.5Z"/></svg>
+          </span>
+          <h3 class="defend-card__title">IA na fundação,<br>não no acabamento</h3>
+          <p class="defend-card__text">A inteligência artificial entra na arquitetura desde o primeiro diagrama, não como um recurso adicionado ao final.</p>
+        </article>
+        <article class="defend-card reveal">
+          <span class="defend-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter"><ellipse cx="16" cy="8" rx="9" ry="3.4"/><path d="M7 8v7c0 1.9 4 3.4 9 3.4s9-1.5 9-3.4V8"/><path d="M7 15v7c0 1.9 4 3.4 9 3.4s9-1.5 9-3.4v-7"/></svg>
+          </span>
+          <h3 class="defend-card__title">Modelos<br>proprietários,<br>dados como ativo</h3>
+          <p class="defend-card__text">Construímos modelos e pipelines próprios para que a operação fique verticalizada, pronta para escalar.</p>
+        </article>
+        <article class="defend-card reveal">
+          <span class="defend-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 17h5l3.5-9 6 18 3.5-9h6"/></svg>
+          </span>
+          <h3 class="defend-card__title">Decisão aumentada,<br>em tempo real</h3>
+          <p class="defend-card__text">Sistemas que transformam dados em decisão no momento em que ela importa, com rastreabilidade e controle.</p>
+        </article>
+        <article class="defend-card reveal">
+          <span class="defend-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter" stroke-linecap="square"><rect x="5" y="6" width="22" height="8"/><rect x="5" y="18" width="22" height="8"/><path d="M9 10h.01M9 22h.01"/></svg>
+          </span>
+          <h3 class="defend-card__title">Infraestrutura crítica,<br>pronta para produção</h3>
+          <p class="defend-card__text">Engenharia preparada para regulação, confiabilidade e escala, de fintechs reguladas a plataformas de missão crítica.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="about-cta">
+    <h2 class="about-cta__head reveal">Queremos ouvir você</h2>
+    <div class="about-cta__grid">
+      <div class="about-cta__media reveal">
+        <img src="assets/cta-meeting-2.jpg" alt="Equipe da CHOSING© em reunião com notebooks sobre a mesa" loading="eager" decoding="async" />
+      </div>
+      <div class="about-cta__panel reveal reveal--delay-1">
+        <div class="about-cta__top">
+          <h3 class="about-cta__title">Meeting <strong>CHOSING©</strong></h3>
+          <div class="about-cta__tags">
+            <span class="about-cta__tag">30 minutos</span>
+            <span class="about-cta__tag">Ao vivo</span>
+          </div>
+        </div>
+        <p class="about-cta__sub">Agende uma conversa online com o time que conduz os projetos. Sem compromisso, sem proposta no primeiro contato: apenas o espaço para entender seu desafio e identificar onde podemos somar.</p>
+        <div class="about-cta__actions">
+          <a href="index.html#contato" class="about-cta__btn about-cta__btn--dark" data-open-lead>Agendar reunião</a>
+          <a href="projetos.html" class="about-cta__btn about-cta__btn--outline">Ver projetos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================ FOOTER ================ -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <div class="footer__brand-mark">
+        <video class="footer__brand-video" src="assets/footer-mark.mp4" autoplay loop muted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="CHOSING"></video>
+      </div>
+      <p>Companhia de engenharia digital<br>AI First. Plataformas, sistemas, modelos proprietários e infraestrutura crítica especializada.</p>
+    </div>
+
+    <div class="footer__col">
+      <h4>A CHOSING</h4>
+      <ul>
+        <li><a href="contato.html">Suporte</a></li>
+        <li><a href="projetos.html">Projetos</a></li>
+        <li><a href="#contato" data-open-lead>Agende uma reunião</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="about.html">Quem somos</a></li>
+        <li><a href="compliance.html">Compliance</a></li>
+        <li><a href="careers.html">Trabalhe conosco</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Social</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/poweredbychosing/" target="_blank" rel="noopener">Instagram<span class="arrow"></span></a></li>
+        <li><a href="https://www.linkedin.com/company/chosingdept/about/" target="_blank" rel="noopener">LinkedIn<span class="arrow"></span></a></li>
+        <li><a href="#">Behance<span class="arrow"></span></a></li>
+        <li><a href="#">Dribbble<span class="arrow"></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__giant">
+    <div class="footer__giant-stack" aria-label="CHOSING">
+      <canvas id="footer-logo-canvas" class="footer__giant-logo" aria-hidden="true" data-color="#0a0a0a"></canvas>
+    </div>
+    <span class="year">2026 / DEPT.</span>
+  </div>
+
+  <div class="footer__legal">
+    <span>Todos os direitos reservados.</span>
+    <div class="footer__legal-links">
+      <a href="privacy.html">Política de Privacidade</a>
+      <a href="cookies.html">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ================ LEAD MODAL ================ -->
+<div class="lead-modal" id="lead-modal" aria-hidden="true">
+  <div class="lead-modal__card" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title">
+    <button class="lead-modal__close" type="button" aria-label="Fechar" data-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+        <line x1="7" y1="7" x2="17" y2="17"></line>
+        <line x1="17" y1="7" x2="7" y2="17"></line>
+      </svg>
+    </button>
+    <h2 class="lead-modal__title" id="lead-modal-title">Fale com um especialista <strong>CHOSING©</strong></h2>
+    <p class="lead-modal__sub">Insira seus dados abaixo:</p>
+    <form class="lead-modal__form" novalidate>
+      <div class="lead-modal__row">
+        <div class="lead-modal__field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"></path></svg>
+          <input type="text" name="nome" placeholder="Nome e sobrenome" autocomplete="name" />
+        </div>
+        <div class="lead-modal__field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6.5 4h3l1.4 4-2 1.3a11 11 0 0 0 5.3 5.3l1.3-2 4 1.4v3a1.6 1.6 0 0 1-1.7 1.6A15.5 15.5 0 0 1 4.9 5.7 1.6 1.6 0 0 1 6.5 4Z"></path></svg>
+          <input type="tel" name="telefone" placeholder="Telefone" autocomplete="tel" />
+        </div>
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="6" width="18" height="12"></rect><path d="m4 7.5 8 5L20 7.5"></path></svg>
+        <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 20V6a1.6 1.6 0 0 1 1.6-1.6h7A1.6 1.6 0 0 1 14.2 6v14"></path><path d="M14.2 9.5h4.2A1.6 1.6 0 0 1 20 11.1V20"></path><path d="M3 20h18"></path><path d="M7.2 8.2h3.6M7.2 11.6h3.6M7.2 15h3.6"></path></svg>
+        <input type="text" name="empresa" placeholder="Nome da sua empresa" autocomplete="organization" />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="8" width="18" height="12"></rect><path d="M9 8V6.2A1.6 1.6 0 0 1 10.6 4.6h2.8A1.6 1.6 0 0 1 15 6.2V8"></path></svg>
+        <input type="text" name="cargo" placeholder="Seu cargo" autocomplete="organization-title" />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="9" cy="8.5" r="2.8"></circle><path d="M3.5 19c0-3 2.4-4.8 5.5-4.8s5.5 1.8 5.5 4.8"></path><path d="M16.5 6.4a2.6 2.6 0 0 1 0 4.9"></path><path d="M17.5 14.4c2.3.5 3.6 2 3.6 4.2"></path></svg>
+        <select name="time" class="lead-modal__select" required>
+          <option value="" disabled selected hidden>Quantas pessoas há no time?</option>
+          <option value="1-10">1 a 10</option>
+          <option value="11-50">11 a 50</option>
+          <option value="51-200">51 a 200</option>
+          <option value="200+">Mais de 200</option>
+        </select>
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z"></path><path d="m4 12 8 4.5 8-4.5"></path><path d="m4 16.5 8 4.5 8-4.5"></path></svg>
+        <select name="necessidade" class="lead-modal__select" required>
+          <option value="" disabled selected hidden>Você precisa de um...</option>
+          <option value="plataforma">Plataforma com IA</option>
+          <option value="sistema">Sistema interno</option>
+          <option value="modelo">Modelo proprietário</option>
+          <option value="automacao">Automação inteligente</option>
+          <option value="consultoria">Consultoria / discovery</option>
+        </select>
+      </div>
+      <label class="lead-modal__check">
+        <input type="checkbox" name="termos" />
+        <span>Eu li e concordo com os Termos de Uso.</span>
+      </label>
+      <button type="submit" class="lead-modal__submit">Agendar reunião</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// ---------- NAV scroll state
+(function () {
+  const nav = document.getElementById('nav');
+  if (!nav) return;
+  window.addEventListener('scroll', () => {
+    var y = window.scrollY, on = nav.classList.contains('scrolled'); if (!on && y > 60) nav.classList.add('scrolled'); else if (on && y < 10) nav.classList.remove('scrolled');
+  });
+})();
+
+// ---------- Language switcher
+(() => {
+  const wrap = document.getElementById('nav-lang');
+  if (!wrap) return;
+  const btn = wrap.querySelector('.nav__lang-btn');
+  const menu = wrap.querySelector('.nav__lang-menu');
+  const current = wrap.querySelector('.nav__lang-current');
+  const labels = { 'pt-BR': 'PT-BR', 'en-US': 'EN-US', 'es-ES': 'ES-ES', 'it-IT': 'IT-IT', 'fr-FR': 'FR-FR' };
+  function setOpen(open) {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menu.classList.toggle('open', open);
+  }
+  btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+  menu.querySelectorAll('button[data-lang]').forEach((opt) => {
+    opt.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const lang = opt.getAttribute('data-lang');
+      current.textContent = labels[lang];
+      menu.querySelectorAll('button[data-lang]').forEach((o) => o.setAttribute('aria-selected', o === opt ? 'true' : 'false'));
+      document.documentElement.setAttribute('lang', lang);
+      setOpen(false);
+    });
+  });
+  document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+})();
+
+// ---------- Reveal on view (re-triggers) + safety fallback
+(() => {
+  const items = [...document.querySelectorAll('.reveal, .reveal-rise, .reveal-pop')];
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { e.target.classList.toggle('in', e.isIntersecting); });
+  }, { threshold: 0.01, rootMargin: '0px 0px 120px 0px' });
+  items.forEach(el => io.observe(el));
+  // Fallback: if IntersectionObserver never reports (some embed/restore contexts),
+  // reveal anything within the viewport so content — including images — is never stuck hidden.
+  const sweep = () => {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    items.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh + 200 && r.bottom > -200) el.classList.add('in');
+    });
+  };
+  setTimeout(sweep, 600);
+  window.addEventListener('load', () => setTimeout(sweep, 100), { once: true });
+  window.addEventListener('scroll', sweep, { passive: true });
+})();
+
+// ---------- Lead modal
+(function () {
+  const modal = document.getElementById('lead-modal');
+  if (!modal) return;
+  let lastFocus = null;
+  function open() {
+    lastFocus = document.activeElement;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    const first = modal.querySelector('input, select');
+    if (first) setTimeout(() => first.focus(), 60);
+  }
+  function close() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-open-lead]').forEach(el => {
+    el.addEventListener('click', (e) => { e.preventDefault(); open(); });
+  });
+  modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', close));
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+  const form = modal.querySelector('.lead-modal__form');
+  if (form) form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity || form.reportValidity()) { window.location.href = 'obrigado.html'; }
+  });
+})();
+
+// ---------- Seamless loop for the giant footer logo via two crossfading videos
+// (same animation as the home footer — the page-light filter renders it black)
+(() => {
+  const stack = document.querySelector('.footer__giant-stack');
+  if (!stack) return;
+  const a = stack.querySelector('.footer__giant-img--a');
+  const b = stack.querySelector('.footer__giant-img--b');
+  if (!a || !b) return;
+  [a, b].forEach((v) => { v.muted = true; v.loop = false; v.playsInline = true; });
+
+  const FADE = 0.9;             // seconds before the active clip ends to start the other
+  const MIN_SWAP_MS = 600;      // guard against double-fires on a stuttered frame
+  let activeIsA = true, lastSwitch = 0, started = false;
+
+  function startActive() { if (started) return; started = true; a.play().catch(() => {}); }
+  const startIO = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { startActive(); startIO.disconnect(); }
+  }, { rootMargin: '1400px' });
+  startIO.observe(stack);
+
+  let prefetched = false;
+  function prefetchLogo() {
+    if (prefetched) return; prefetched = true;
+    a.preload = 'auto';
+    try { a.load(); } catch (e) {}
+  }
+  function schedulePrefetch() {
+    const ric = window.requestIdleCallback || function (cb) { return setTimeout(cb, 1400); };
+    ric(prefetchLogo, { timeout: 3000 });
+  }
+  if (document.readyState === 'complete') schedulePrefetch();
+  else window.addEventListener('load', schedulePrefetch, { once: true });
+
+  function loop() {
+    const cur = activeIsA ? a : b;
+    const other = activeIsA ? b : a;
+    const d = cur.duration;
+    if (isFinite(d) && d > 0 && !cur.paused) {
+      if (cur.currentTime >= d - FADE && performance.now() - lastSwitch > MIN_SWAP_MS) {
+        lastSwitch = performance.now();
+        try { other.currentTime = 0; } catch (e) {}
+        other.play().catch(() => {});
+        activeIsA = !activeIsA;
+        stack.classList.toggle('is-b', !activeIsA);
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+// ---------- Marquee starts running when scrolled into view (same as home)
+(() => {
+  const marquee = document.querySelector('.marquee');
+  if (!marquee) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) marquee.classList.add('in-view'); });
+  }, { threshold: 0.05 });
+  io.observe(marquee);
+})();
+
+// ---------- "O que defendemos" carousel arrows
+(() => {
+  const track = document.getElementById('defend-track');
+  if (!track) return;
+  const prev = document.querySelector('.defend__arrow[data-dir="prev"]');
+  const next = document.querySelector('.defend__arrow[data-dir="next"]');
+
+  // --- Build a seamless, infinite loop: clone the card set on both sides.
+  const originals = [...track.children];
+  const makeClones = () => {
+    const frag = document.createDocumentFragment();
+    originals.forEach(n => {
+      const c = n.cloneNode(true);
+      c.classList.remove('reveal', 'reveal--delay-1', 'reveal--delay-2');
+      c.setAttribute('aria-hidden', 'true');
+      frag.appendChild(c);
+    });
+    return frag;
+  };
+  track.appendChild(makeClones());            // trailing set
+  track.insertBefore(makeClones(), track.firstChild); // leading set
+
+  const oc = originals.length;
+  // Absolute pixel-left of card i (integer, reflects the card's ACTUAL rendered
+  // position). Resting on -posOf(i) makes the left edge exactly flush every time
+  // (no sliver) and means the loop can never accumulate rounding drift.
+  const posOf = i => track.querySelectorAll('.defend-card')[i].offsetLeft;
+
+  // Transform-based (NOT a scroll container): the track can ONLY be moved by the
+  // arrows — no wheel / drag / touch scroll.
+  let target = oc;              // logical index sitting at / animating to the left edge
+  let offset = 0, raf = null;
+  const apply = () => { track.style.transform = 'translate3d(' + offset + 'px,0,0)'; };
+
+  // Always animate to a card's ABSOLUTE position (not by a fixed delta), so the
+  // resting frame is pixel-exact and successive steps can't drift.
+  function animateTo(idx) {
+    cancelAnimationFrame(raf);
+    const start = offset, end = -posOf(idx), t0 = performance.now(), dur = 360;
+    const ease = p => 1 - Math.pow(1 - p, 3);
+    function frame(now) {
+      const p = Math.min(1, (now - t0) / dur);
+      offset = start + (end - start) * ease(p);
+      apply();
+      if (p < 1) raf = requestAnimationFrame(frame);
+      else { offset = end; apply(); }
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  function go(dir) {
+    // Keep target within the middle band [oc, 2oc) by an INVISIBLE jump between
+    // identical clone cards: the offset is compensated by the exact measured
+    // clone-to-clone distance, so the on-screen frame is unchanged.
+    if (target >= 2 * oc) { const d = posOf(target) - posOf(target - oc); target -= oc; offset += d; apply(); }
+    else if (target < oc) { const d = posOf(target + oc) - posOf(target); target += oc; offset -= d; apply(); }
+    target += dir;
+    animateTo(target);
+  }
+
+  if (next) next.addEventListener('click', () => go(1));
+  if (prev) prev.addEventListener('click', () => go(-1));
+
+  // Park showing the middle set once layout is ready (rAF + load fallback).
+  function park() { target = oc; offset = -posOf(oc); apply(); }
+  window.addEventListener('resize', park);
+  requestAnimationFrame(park);
+  if (document.readyState === 'complete') setTimeout(park, 0);
+  else window.addEventListener('load', () => setTimeout(park, 0), { once: true });
+})();
+</script>
+
+<script src="assets/footer-logo-dots.js"></script>
+<script src="nav-transition.js"></script>
+<script src="nav-mobile.js" defer></script>
+</body>
+</html>

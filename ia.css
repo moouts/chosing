@@ -1,0 +1,88 @@
+/* CHOSING© — inteligencia-artificial.html: guia das soluções de IA.
+   Sobre o sistema da página Sobre (sobre.css) e do setor (setor.css); aqui só o que é próprio do guia. */
+
+/* ---------- hero + índice ---------- */
+.ia-hero .ab-hero__t{grid-column:1/span 8}
+.ia-hero .ab-hero__side{grid-column:9/span 4}
+.ia-toc{margin-top:clamp(56px,6vw,104px)}
+.ia-toc__k{margin:0 0 16px;font:500 12px/1.2 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.ia-toc ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gut);list-style:none;margin:0;padding:0;border-top:1px solid var(--fg)}
+.ia-toc li{border-bottom:1px solid var(--rule)}
+.ia-toc a{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:baseline;gap:8px;min-height:64px;padding:20px 0;font:400 clamp(17px,1.25vw,20px)/1.25 var(--f);letter-spacing:-.01em;color:var(--fg);transition:opacity .2s ease}
+.ia-toc a span{font:500 12px/1 var(--f);letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--dim)}
+.ia-toc a svg{width:16px;height:16px;align-self:center;transform:rotate(90deg)}
+@media (hover:hover){.ia-toc a:hover{opacity:.6}}
+.ia-toc a:focus-visible{outline:1px solid var(--fg);outline-offset:-1px}
+
+/* ---------- tópico ---------- */
+.ia-topic{scroll-margin-top:var(--hdr-h)}
+.ia-topic + .ia-topic{padding-top:0}
+.ia-topic__g{align-items:start;row-gap:40px}
+.ia-topic__l{grid-column:1/span 4;position:sticky;top:calc(var(--hdr-h) + 32px)}
+.ia-h2{margin:0;font:400 clamp(32px,3.2vw,52px)/1.04 var(--f);letter-spacing:-.03em;color:var(--fg);text-wrap:balance}
+.ia-topic__r{grid-column:6/span 7;min-width:0}
+.ia-def{margin:0;max-width:58ch;font:400 clamp(19px,1.45vw,24px)/1.4 var(--f);letter-spacing:-.01em;color:var(--fg);text-wrap:pretty}
+.ia-def strong{font-weight:500}
+.ia-blk{margin-top:clamp(48px,5vw,80px)}
+.ia-h3{margin:0 0 20px;padding-top:16px;border-top:1px solid var(--rule);font:500 12px/1.2 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--fg)}
+.ia-p{margin:0;max-width:60ch;font:400 17px/1.55 var(--f);color:var(--dim);text-wrap:pretty}
+.ia-p + .ia-p{margin-top:16px}
+.ia-p strong{font-weight:500;color:var(--fg)}
+
+.ia-steps{list-style:none;margin:0;padding:0;counter-reset:ia}
+.ia-steps li{counter-increment:ia;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--rule);font:400 17px/1.5 var(--f);color:var(--fg);text-wrap:pretty}
+.ia-steps li::before{content:counter(ia,decimal-leading-zero);padding-top:.35em;font:500 12px/1 var(--f);letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--dim)}
+.ia-steps b{font-weight:500}
+
+.ia-ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gut)}
+.ia-ex h4{margin:0 0 12px;font:500 16px/1.3 var(--f);color:var(--fg)}
+.ia-ex ul{list-style:none;margin:0;padding:0}
+.ia-ex li{position:relative;padding:10px 0 10px 20px;border-bottom:1px solid var(--rule);font:400 16px/1.5 var(--f);color:var(--dim);text-wrap:pretty}
+.ia-ex li::before{content:"";position:absolute;left:0;top:calc(10px + .75em);width:8px;height:1px;background:var(--fg)}
+
+.ia-table-w{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ia-table{width:100%;min-width:560px;border-collapse:collapse;font:400 15px/1.45 var(--f);color:var(--dim)}
+.ia-table caption{text-align:left;margin-bottom:12px;font:400 15px/1.45 var(--f);color:var(--dim)}
+.ia-table th,.ia-table td{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.ia-table thead td{border-bottom-color:var(--fg)}
+.ia-table thead th{font:500 11px/1.3 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--fg);border-bottom-color:var(--fg)}
+.ia-table tbody th{font-weight:500;color:var(--fg)}
+.ia-table td.is-us{color:var(--fg)}
+
+.ia-act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:clamp(40px,4vw,64px)}
+.ia-act .ab-btn{min-width:0}
+
+/* ---------- FAQ ---------- */
+.ia-faq{grid-column:5/span 8;margin:0;padding:0;list-style:none;border-top:1px solid var(--fg)}
+.ia-faq__l{grid-column:1/span 4}
+.ia-faq details{border-bottom:1px solid var(--rule)}
+.ia-faq summary{position:relative;display:block;padding:24px 56px 24px 0;list-style:none;cursor:pointer;font:400 clamp(20px,1.6vw,26px)/1.25 var(--f);letter-spacing:-.01em;color:var(--fg)}
+.ia-faq summary::-webkit-details-marker{display:none}
+.ia-faq summary::before,.ia-faq summary::after{content:"";position:absolute;right:8px;top:50%;width:18px;height:1px;background:currentColor;transition:transform .3s cubic-bezier(.65,0,.35,1)}
+.ia-faq summary::after{transform:rotate(90deg)}
+.ia-faq details[open] summary::after{transform:rotate(0)}
+.ia-faq summary:focus-visible{outline:1px solid var(--fg);outline-offset:2px}
+.ia-faq__a{margin:0;padding:0 56px 28px 0;max-width:64ch;font:400 17px/1.55 var(--f);color:var(--dim);text-wrap:pretty}
+.ia-faq__a a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- tablet ---------- */
+@media (max-width:1100px){
+.ia-hero .ab-hero__t{grid-column:1/-1}
+.ia-hero .ab-hero__side{grid-column:1/span 8}
+.ia-toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ia-topic__l{grid-column:1/span 5}
+.ia-topic__r{grid-column:6/-1}
+.ia-faq__l{grid-column:1/-1}.ia-faq{grid-column:1/-1;margin-top:32px}
+}
+
+/* ---------- celular ---------- */
+@media (max-width:767px){
+.ia-toc ol{grid-template-columns:minmax(0,1fr)}
+.ia-topic__l{position:static}
+.ia-h2{font-size:30px}
+.ia-ex{grid-template-columns:minmax(0,1fr);row-gap:32px}
+.ia-faq summary{padding-right:40px}
+.ia-faq__a{padding-right:0}
+.ia-act .ab-btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){.ia-faq summary::before,.ia-faq summary::after{transition:none}}

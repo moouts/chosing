@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moletom CHOSING© — arte das costas</title>
+<link rel="icon" href="assets/favicon-dark.png">
+<link rel="stylesheet" href="moletom.css">
+</head>
+<body>
+<header class="mo-top"><b>CHOSING© DEPT.</b><span>Moletom · arte das costas</span><span class="r">C pixelado do loader</span></header>
+<main class="mo">
+<section class="mo-stage" data-screen-label="Mockup"><p class="tag">Costas · moletom preto, gola careca</p><svg id="mock" viewBox="-24 -8 98 80" aria-label="Mockup das costas do moletom com a arte"></svg></section>
+<aside class="mo-side">
+<div class="sec"><p class="lbl">Arte</p><h1 class="h">O C, de costas.</h1></div>
+<div class="sec">
+<p class="lbl">Quadro do giro</p>
+<div class="row"><input id="fr" type="range" min="0" max="100" step="1" value="0" aria-label="Quadro"><span class="v" id="frV">000</span></div>
+<div class="btns"><button class="btn s" id="frP" type="button">← Anterior</button><button class="btn s" id="frN" type="button">Próximo →</button><button class="btn s" id="frF" type="button">De frente</button></div>
+</div>
+<div class="sec">
+<p class="lbl">Densidade</p>
+<div class="row"><input id="dn" type="range" min="48" max="96" step="1" value="72" aria-label="Células de largura"><span class="v" id="dnV">72 células</span></div>
+<p class="note">Menos células = pixel maior e mais legível no tecido.</p>
+<label class="chk"><input id="gp" type="checkbox" checked> Respiro entre células, como no loader</label>
+</div>
+<div class="sec">
+<p class="lbl">Legenda</p>
+<label class="chk"><input id="cp" type="checkbox" checked> Legenda abaixo do C</label>
+<input class="txt" id="cp2" type="text" value="AI_FIRST_TEAM_PROGRAM" aria-label="Segunda linha da legenda" spellcheck="false">
+<p class="val">[texto da 2ª linha a validar com a CHOSING]</p>
+</div>
+<div class="sec">
+<p class="lbl">Medidas</p>
+<ul class="ms" id="ms"></ul>
+<div class="warn" id="warn"></div>
+</div>
+<div class="sec">
+<p class="lbl">Exportar · 300 DPI</p>
+<div class="btns"><button class="btn f" id="dW" type="button">Baixar PNG branco</button><button class="btn" id="dB" type="button">Baixar PNG preto</button><button class="btn" id="dS" type="button">Baixar SVG</button></div>
+<p class="note">PNG branco: moletom escuro (versão principal). PNG preto: moletom claro. Fundo transparente, uma cor só, sem antialias. SVG vetorial para serigrafia (legenda como texto em Helvetica Neue Bold; peça para a gráfica converter em curvas).</p>
+</div>
+</aside>
+</main>
+<script src="assets/c-dither.js"></script>
+<script src="moletom.js"></script>
+</body>
+</html>

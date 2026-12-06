@@ -1,0 +1,198 @@
+/* ============================================================
+   CASE (project case study) — template das páginas de projeto
+   Tema escuro (herda os tokens padrão de styles.css).
+   Hero com placeholder de imagem + título sobreposto, bloco de
+   metadados + "Sobre", e galeria de placeholders de imagem.
+   Carregado DEPOIS de styles.css.
+   ============================================================ */
+
+/* ---------- REVEAL ---------- */
+/* Header sem o efeito de diferença (apenas nas páginas de case) */
+.nav.nav--blend { mix-blend-mode: normal; }
+.nav-aux .nav__cta { mix-blend-mode: normal; }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s cubic-bezier(.16,.84,.28,1), transform .9s cubic-bezier(.16,.84,.28,1); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal--delay-1 { transition-delay: .08s; }
+.reveal--delay-2 { transition-delay: .16s; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+.case { background: #000; }
+
+/* Cor padrão dos placeholders de imagem (retângulo cinza do wireframe) */
+:root { --case-ph: #3a3a3a; }
+
+/* ============================================================
+   HERO — placeholder de imagem (cinza) com eyebrow + título por cima
+   ============================================================ */
+.case-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex; align-items: flex-end;
+  background: var(--case-ph);   /* cor enquanto não há imagem */
+  overflow: hidden;
+}
+/* Imagem/vídeo de fundo (quando inserido): troque pelo seu arquivo.
+   <img class="case-hero__img" src="assets/SUA-IMAGEM.jpg" alt=""> */
+.case-hero__img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; display: block; z-index: 0;
+}
+/* Scrim sutil para manter o texto legível sobre imagens */
+.case-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, rgba(0,0,0,.82), rgba(0,0,0,.28) 38%, rgba(0,0,0,0) 64%);
+}
+.case-hero__inner {
+  position: relative; z-index: 2;
+  width: 100%; max-width: 1680px; margin: 0 auto;
+  padding: 0 var(--pad-x) clamp(34px, 5vh, 68px);
+}
+.case-hero__eyebrow {
+  font-family: var(--f-sans); font-weight: 400;
+  font-size: calc(clamp(17px, 1.4vw, 26px) + 1px);
+  letter-spacing: -0.005em; color: #ffffff;
+}
+.case-hero__title {
+  margin-top: clamp(18px, 1.7vw, 32px);
+  font-family: var(--f-sans); font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(52px, 12vw, 200px);
+  line-height: 0.9; letter-spacing: -0.035em;
+  color: #ffffff;
+}
+
+/* ============================================================
+   BODY — coluna de metadados (esquerda) + Sobre/galeria (direita)
+   ============================================================ */
+.case-body {
+  max-width: 1680px; margin: 0 auto;
+  padding: clamp(56px, 9vh, 132px) var(--pad-x) 0;
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) minmax(0, 1fr);
+  gap: clamp(36px, 5vw, 110px);
+  align-items: start;
+}
+
+.case-meta { display: flex; flex-direction: column; gap: clamp(28px, 2.6vw, 44px); }
+.case-meta__item { display: flex; flex-direction: column; gap: 6px; }
+.case-meta__label {
+  font-family: var(--f-sans); font-weight: 400;
+  font-size: 19px; letter-spacing: -0.005em;
+  color: var(--text-dim);
+}
+.case-meta__value {
+  font-family: var(--f-sans); font-weight: 400;
+  font-size: 19px; letter-spacing: -0.005em;
+  line-height: 1.65;
+  color: #ffffff;
+}
+
+.case-main { display: flex; flex-direction: column; min-width: 0; }
+.case-about__label {
+  font-family: var(--f-sans); font-weight: 400;
+  font-size: 20px; letter-spacing: -0.005em;
+  color: var(--text-dim);
+}
+.case-about__text {
+  margin-top: clamp(22px, 2.2vw, 36px); max-width: 70ch;
+  font-family: var(--f-sans); font-weight: 400;
+  font-size: 20px;
+  line-height: 1.62; letter-spacing: -0.005em;
+  color: #ffffff; text-wrap: pretty;
+}
+
+/* ---------- Galeria de placeholders de imagem ---------- */
+.case-gallery {
+  margin-top: clamp(72px, 10vh, 150px);
+  display: flex; flex-direction: column;
+  gap: clamp(14px, 1.6vw, 28px);
+}
+/* Cada retângulo é um PLACEHOLDER. Para preencher, troque a <div> por:
+   <img class="case-shot" src="assets/SUA-IMAGEM.jpg" alt=""> */
+.case-shot {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--case-ph);
+  display: flex; align-items: center; justify-content: center;
+  object-fit: cover;
+  overflow: hidden;
+}
+.case-shot__note {
+  font-family: var(--f-mono); font-weight: 400;
+  font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: rgba(255,255,255,0.34);
+  pointer-events: none;
+}
+
+.case-body + .case-gallery--full { margin-top: clamp(44px, 7vh, 104px); }
+
+/* ============================================================
+   VEJA TAMBÉM — outros projetos (cases relacionados)
+   ============================================================ */
+.case-also { margin-top: clamp(86px, 15vh, 210px); padding-bottom: clamp(120px, 16vh, 240px); }
+.case-also__head {
+  max-width: 1680px; margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+.case-also__eyebrow {
+  font-family: var(--f-sans); font-weight: 400;
+  font-size: calc(clamp(17px, 1.4vw, 26px) + 1px);
+  letter-spacing: -0.005em; color: #ffffff;
+}
+.case-also__title {
+  margin-top: clamp(18px, 1.8vw, 34px);
+  font-family: var(--f-sans); font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(56px, 9.5vw, 168px);
+  line-height: 0.9; letter-spacing: -0.035em;
+  color: #ffffff;
+}
+.case-carousel {
+  margin-top: clamp(56px, 8vh, 120px);
+  width: 100%; overflow: hidden;
+  cursor: none;
+}
+.case-carousel__track {
+  display: flex; width: max-content;
+  animation: case-marquee 62s linear infinite; /* trilho com o dobro de cards: mesma velocidade de antes */
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+.case-carousel:hover .case-carousel__track { animation-play-state: paused; }
+.case-cursor { pointer-events: none; }
+.case-ccard {
+  flex: 0 0 clamp(500px, 46vw, 760px);
+  margin-right: clamp(14px, 1.6vw, 28px);
+  display: block;
+  cursor: none;
+}
+.case-ccard .project__tags { flex-wrap: nowrap; }
+.case-ccard .project__name { font-size: calc(clamp(24px, 2vw, 30px) + 4px); }
+.case-ccard .project__tag { font-size: 20px; }
+.case-ccard .project__media.work-card__ph { background: var(--case-ph); }
+/* Os clipes do carrossel piscam entre cenas claras e escuras; nos quadros de
+   transição as bordas podem ficar mais claras que o centro. Um leve corte extra
+   (zoom) remove a faixa de borda mais volátil sem mexer no conteúdo central. */
+.case-ccard .project__media .project__video {
+  top: -9%; left: -9%; width: 118%; height: 118%;
+}
+@keyframes case-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-carousel__track { animation: none; }
+}
+
+/* Remover o dropshadow preto do dropdown de idiomas nestas páginas */
+.nav__lang-menu { box-shadow: none; }
+
+@media (max-width: 760px) {
+  .case-body { grid-template-columns: 1fr; gap: clamp(28px, 6vw, 44px); }
+  /* Carousel cards shouldn't be wider than the phone screen. */
+  .case-ccard { flex: 0 0 clamp(240px, 82vw, 420px); }
+}

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preload" href="assets/c-anim-v6.webp" as="image" type="image/webp" fetchpriority="high" />
+<link rel="preload" href="assets/chosing-quem-somos.mp4" as="video" type="video/mp4" />
+<link rel="preload" href="assets/chosing-quem-somos-poster.jpg" as="image" fetchpriority="high" />
+<title>Sobre ❘ CHOSING© DEPT.</title>
+<meta name="description" content="CHOSING© DEPT. Engenharia digital AI First: plataformas, sistemas, modelos proprietários e infraestrutura crítica para empresas e órgãos públicos." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Sobre ❘ CHOSING© DEPT." />
+<meta property="og:description" content="CHOSING© DEPT. Engenharia digital AI First: plataformas, sistemas, modelos proprietários e infraestrutura crítica para empresas e órgãos públicos." />
+<meta property="og:image" content="assets/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" type="image/png" href="assets/favicon-light.png" media="(prefers-color-scheme: light)" />
+<link rel="icon" type="image/png" href="assets/favicon-dark.png" media="(prefers-color-scheme: dark)" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="index-mobile.css" />
+<link rel="stylesheet" href="brand.css?v=1794800000012" />
+<link rel="stylesheet" href="chrome.css?v=1" />
+<link rel="stylesheet" href="sobre.css?v=1" />
+<script src="image-slot.js" defer></script>
+<style id="intro-critical">
+html{scrollbar-gutter:stable}
+html.intro-lock,html.intro-lock body{overflow:hidden!important;height:100%}
+#intro-loader{position:fixed;inset:0;z-index:100000;background:#000;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .6s cubic-bezier(.4,0,.2,1);will-change:opacity}
+#intro-loader canvas{display:block;width:min(38vmin,340px);aspect-ratio:1;opacity:0;transition:opacity .3s ease}
+#intro-loader.intro-ready canvas{opacity:1}
+#intro-loader.intro-hide{opacity:0;pointer-events:none}
+html.js [data-lines]:not(.is-split),html.js [data-words]:not(.is-split),html.js [data-decl]:not(.is-split),html.js .pq__t:not(.is-split){visibility:hidden;animation:il-vis 0s 7s forwards}
+@keyframes il-vis{to{visibility:visible}}
+</style>
+<script src="lead-config.js"></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ================ INTRO LOADING SCREEN ================ -->
+<div id="intro-loader" role="status" aria-label="Carregando"><canvas aria-hidden="true"></canvas></div>
+<script>/* loader waits for the film: canplaythrough or 8s of buffer ahead (min 1.2s, max 8s) */
+window.ChosingIntroGate={min:1200,max:8000,
+el:function(){return document.getElementById('ab-video')},
+progress:function(){var v=this.el();if(!v)return 0;if(v.readyState>=4)return 1;var b=v.buffered,t=v.currentTime||0;for(var i=0;i<b.length;i++)if(b.start(i)<=t+.25)return Math.min(1,(b.end(i)-t)/8);return 0},
+ready:function(){var v=this.el();return !!v&&(v.__ctp||v.readyState>=4||this.progress()>=1)},
+exit:function(){var v=this.el();if(!v)return;v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}};</script>
+<script src="intro-c.js?v=6"></script>
+
+<!-- ================ NAV ================ -->
+<div class="hdr-bg" aria-hidden="true"></div>
+<nav class="nav" id="nav">
+  <a class="nav__logo" href="index.html" aria-label="CHOSING© DEPT. — início">
+    <img class="nav__logo-word" src="assets/chosing-logo.webp" alt="CHOSING" decoding="async" />
+    <img class="nav__logo-ic" src="assets/logo-icon.webp" alt="" aria-hidden="true" decoding="async" />
+  </a>
+  <div class="nav__links">
+    <a href="para-companhias.html">Para companhias</a>
+    <a href="para-orgaos-publicos.html">Para órgãos públicos</a>
+    <a href="about.html" aria-current="page">Sobre</a>
+    <a href="projetos.html">Projetos</a>
+  </div>
+</nav>
+<div class="nav-aux">
+  <div class="nav__mb" id="nav-mb">
+    <button class="nav__mb-btn" id="nav-mb-btn" type="button" aria-label="Abrir menu" aria-haspopup="true" aria-expanded="false" aria-controls="nav-overlay"><span class="nav__mb-i" aria-hidden="true"><span></span><span></span><span></span></span></button>
+  </div>
+  <div class="nav__lang" id="nav-lang">
+    <button class="nav__lang-btn" id="nav-lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+      <span class="nav__lang-current">PT-BR</span>
+      <span class="nav__lang-caret" aria-hidden="true"></span>
+    </button>
+    <ul class="nav__lang-menu" role="listbox" aria-label="Idioma">
+      <li class="nav__lang-head" aria-hidden="true">Idioma</li>
+      <li><button type="button" data-lang="pt-BR" role="option" aria-selected="true"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><mask id="fm-br" maskUnits="userSpaceOnUse" x="0" y="0" width="26" height="17"><rect width="26" height="17" fill="#fff"></rect><path d="M13 2.2 23.2 8.5 13 14.8 2.8 8.5z" fill="#000"></path><circle cx="13" cy="8.5" r="3.7" fill="#fff"></circle><path d="M9.5 7.4c2.6-.5 5.3.4 7.1 2.4l-.5.9c-1.7-1.9-4.2-2.7-6.7-2.2z" fill="#000"></path></mask></defs><rect width="26" height="17" fill="currentColor" mask="url(#fm-br)"></rect></svg></span><span class="lang-name">PT-BR</span></button></li>
+      <li><button type="button" data-lang="en-US" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><mask id="fm-us" maskUnits="userSpaceOnUse" x="0" y="0" width="26" height="17"><rect width="26" height="17" fill="#fff"></rect><rect y="1.31" width="26" height="1.31" fill="#000"></rect><rect y="3.92" width="26" height="1.31" fill="#000"></rect><rect y="6.54" width="26" height="1.31" fill="#000"></rect><rect y="9.15" width="26" height="1.31" fill="#000"></rect><rect y="11.77" width="26" height="1.31" fill="#000"></rect><rect y="14.38" width="26" height="1.31" fill="#000"></rect><rect width="11" height="9.15" fill="#fff"></rect><circle cx="2" cy="2" r=".75" fill="#000"></circle><circle cx="5.5" cy="2" r=".75" fill="#000"></circle><circle cx="9" cy="2" r=".75" fill="#000"></circle><circle cx="3.75" cy="4.6" r=".75" fill="#000"></circle><circle cx="7.25" cy="4.6" r=".75" fill="#000"></circle><circle cx="2" cy="7.1" r=".75" fill="#000"></circle><circle cx="5.5" cy="7.1" r=".75" fill="#000"></circle><circle cx="9" cy="7.1" r=".75" fill="#000"></circle></mask></defs><rect width="26" height="17" fill="currentColor" mask="url(#fm-us)"></rect></svg></span><span class="lang-name">EN-US</span></button></li>
+      <li><button type="button" data-lang="es-ES" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><mask id="fm-es" maskUnits="userSpaceOnUse" x="0" y="0" width="26" height="17"><rect width="26" height="17" fill="#fff"></rect><rect x="1" y="4.25" width="24" height="8.5" fill="#000"></rect><rect x="5" y="6.5" width="3" height="4" fill="#fff"></rect></mask></defs><rect width="26" height="17" fill="currentColor" mask="url(#fm-es)"></rect></svg></span><span class="lang-name">ES-ES</span></button></li>
+      <li><button type="button" data-lang="it-IT" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><mask id="fm-it" maskUnits="userSpaceOnUse" x="0" y="0" width="26" height="17"><rect width="26" height="17" fill="#fff"></rect><rect x="8.67" y="1" width="8.66" height="15" fill="#000"></rect><rect x="18.33" y="1" width="6.67" height="15" fill="#000"></rect></mask></defs><rect width="26" height="17" fill="currentColor" mask="url(#fm-it)"></rect></svg></span><span class="lang-name">IT-IT</span></button></li>
+      <li><button type="button" data-lang="fr-FR" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><mask id="fm-fr" maskUnits="userSpaceOnUse" x="0" y="0" width="26" height="17"><rect width="26" height="17" fill="#fff"></rect><rect x="8.67" y="1" width="8.66" height="15" fill="#000"></rect></mask></defs><rect width="26" height="17" fill="currentColor" mask="url(#fm-fr)"></rect></svg></span><span class="lang-name">FR-FR</span></button></li>
+    </ul>
+  </div>
+  <div class="nav__slot"><a class="nav__slot-l" href="contato.html"><span>Contato</span></a><a href="#contato" class="nav__cta" data-open-lead>Agendar reunião</a></div>
+</div>
+
+<div class="mo" id="nav-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu">
+<div class="mo__grid">
+<div class="mo__col mo__col--nav"><div class="mo__hd"><span class="mo__l">(Navegação)</span></div>
+<ul class="mo__nav"><li><a href="about.html" aria-current="page">Sobre</a></li><li class="mo__grp"><div class="mo__grp-hd"><button type="button" class="mo__tg" aria-expanded="false" aria-controls="mo-subs"><span class="mo__tg-t">O que criamos</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6"></path></svg></button></div><div class="mo__subs-w" id="mo-subs"><ul class="mo__subs"><li class="mo__sub"><a href="sistemas-e-plataformas.html"><svg class="mo__ar" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 1v6.5h8.5M7.5 4.5 10.5 7.5 7.5 10.5"></path></svg><span>Sistemas e plataformas</span></a></li><li class="mo__sub"><a href="inteligencia-artificial.html#llm-vertical"><svg class="mo__ar" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 1v6.5h8.5M7.5 4.5 10.5 7.5 7.5 10.5"></path></svg><span>LLMs verticais</span></a></li><li class="mo__sub"><a href="inteligencia-artificial.html#modelos-proprios"><svg class="mo__ar" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 1v6.5h8.5M7.5 4.5 10.5 7.5 7.5 10.5"></path></svg><span>Modelos próprios</span></a></li><li class="mo__sub"><a href="inteligencia-artificial.html#agentes-de-ia"><svg class="mo__ar" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 1v6.5h8.5M7.5 4.5 10.5 7.5 7.5 10.5"></path></svg><span>Agentes de IA</span></a></li><li class="mo__sub"><a href="inteligencia-artificial.html#rag"><svg class="mo__ar" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 1v6.5h8.5M7.5 4.5 10.5 7.5 7.5 10.5"></path></svg><span>RAG e base de conhecimento</span></a></li><li class="mo__sub"><a href="inteligencia-artificial.html#copilotos"><svg class="mo__ar" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 1v6.5h8.5M7.5 4.5 10.5 7.5 7.5 10.5"></path></svg><span>Copilotos de IA</span></a></li><li class="mo__sub"><a href="inteligencia-artificial.html#documentos"><svg class="mo__ar" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 1v6.5h8.5M7.5 4.5 10.5 7.5 7.5 10.5"></path></svg><span>Leitura inteligente de documentos</span></a></li><li class="mo__sub"><a href="inteligencia-artificial.html#engenharia-de-dados"><svg class="mo__ar" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 1v6.5h8.5M7.5 4.5 10.5 7.5 7.5 10.5"></path></svg><span>Engenharia de dados para IA</span></a></li></ul></div></li><li><a href="projetos.html">Projetos</a></li><li><a href="contato.html">Contato</a></li></ul></div>
+<div class="mo__col"><div class="mo__hd"><span class="mo__l">(Projetos)</span><a class="mo__ul" href="projetos.html">Ver todos <svg class="mo__ne" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5"></path></svg></a></div>
+<div class="mo__cards"><a class="mo__card" href="licinexus.html"><span class="mo__img"><img src="assets/poster-licinexus.jpg" alt="" loading="lazy" decoding="async"><img class="mo__img-c" src="assets/poster-licinexus.jpg" alt="" loading="lazy" decoding="async"></span><span class="mo__cn">LiciNexus</span><span class="mo__cp">AI / LLM · Modelos próprios</span><span class="mo__lk mo__btn"><span>Ver case</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M2 8h11.5M9 3.5 13.5 8 9 12.5"></path></svg></span></a><a class="mo__card" href="infrajus.html"><span class="mo__img"><img src="assets/poster-infrajus.jpg" alt="" loading="lazy" decoding="async"><img class="mo__img-c" src="assets/poster-infrajus.jpg" alt="" loading="lazy" decoding="async"></span><span class="mo__cn">Infrajus</span><span class="mo__cp">SaaS · Automação inteligente</span><span class="mo__lk mo__btn"><span>Ver case</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M2 8h11.5M9 3.5 13.5 8 9 12.5"></path></svg></span></a></div></div>
+<div class="mo__col mo__col--info"><div class="mo__hd"><span class="mo__l">(A CHOSING©)</span><a class="mo__ul" href="about.html">Quem somos <svg class="mo__ne" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5"></path></svg></a></div>
+<p class="mo__txt">Engenharia digital AI First. Plataformas, sistemas, modelos proprietários e infraestrutura crítica.</p>
+<a class="mo__lk mo__lk--lg" href="#contato" data-open-lead><svg class="mo__ar" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 1v6.5h8.5M7.5 4.5 10.5 7.5 7.5 10.5"></path></svg><span>Agende uma reunião</span></a>
+<div class="mo__boxes"><a class="mo__box mo__box--light" href="para-companhias.html"><span class="mo__box-t">Para companhias</span><svg class="mo__box-ar" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 12h34M27 3l9 9-9 9"></path></svg></a><a class="mo__box mo__box--dark" href="para-orgaos-publicos.html"><span class="mo__box-t">Para órgãos públicos</span><svg class="mo__box-ar" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 12h34M27 3l9 9-9 9"></path></svg></a></div>
+</div>
+<div class="mo__foot"><div class="mo__lang" id="mo-lang"><span class="mo__l">(Idioma)</span><div class="mo__lang-opts" role="listbox" aria-label="Idioma"><button type="button" data-lang="pt-BR" role="option" aria-selected="true"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><mask id="mo-fm-br" maskUnits="userSpaceOnUse" x="0" y="0" width="26" height="17"><rect width="26" height="17" fill="#fff"></rect><path d="M13 2.2 23.2 8.5 13 14.8 2.8 8.5z" fill="#000"></path><circle cx="13" cy="8.5" r="3.7" fill="#fff"></circle><path d="M9.5 7.4c2.6-.5 5.3.4 7.1 2.4l-.5.9c-1.7-1.9-4.2-2.7-6.7-2.2z" fill="#000"></path></mask></defs><rect width="26" height="17" fill="currentColor" mask="url(#mo-fm-br)"></rect></svg></span><span class="lang-name">PT-BR</span></button><button type="button" data-lang="en-US" role="option" aria-selected="false"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><mask id="mo-fm-us" maskUnits="userSpaceOnUse" x="0" y="0" width="26" height="17"><rect width="26" height="17" fill="#fff"></rect><rect y="1.31" width="26" height="1.31" fill="#000"></rect><rect y="3.92" width="26" height="1.31" fill="#000"></rect><rect y="6.54" width="26" height="1.31" fill="#000"></rect><rect y="9.15" width="26" height="1.31" fill="#000"></rect><rect y="11.77" width="26" height="1.31" fill="#000"></rect><rect y="14.38" width="26" height="1.31" fill="#000"></rect><rect width="11" height="9.15" fill="#fff"></rect><circle cx="2" cy="2" r=".75" fill="#000"></circle><circle cx="5.5" cy="2" r=".75" fill="#000"></circle><circle cx="9" cy="2" r=".75" fill="#000"></circle><circle cx="3.75" cy="4.6" r=".75" fill="#000"></circle><circle cx="7.25" cy="4.6" r=".75" fill="#000"></circle><circle cx="2" cy="7.1" r=".75" fill="#000"></circle><circle cx="5.5" cy="7.1" r=".75" fill="#000"></circle><circle cx="9" cy="7.1" r=".75" fill="#000"></circle></mask></defs><rect width="26" height="17" fill="currentColor" mask="url(#mo-fm-us)"></rect></svg></span><span class="lang-name">EN-US</span></button><button type="button" data-lang="es-ES" role="option" aria-selected="false"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><mask id="mo-fm-es" maskUnits="userSpaceOnUse" x="0" y="0" width="26" height="17"><rect width="26" height="17" fill="#fff"></rect><rect x="1" y="4.25" width="24" height="8.5" fill="#000"></rect><rect x="5" y="6.5" width="3" height="4" fill="#fff"></rect></mask></defs><rect width="26" height="17" fill="currentColor" mask="url(#mo-fm-es)"></rect></svg></span><span class="lang-name">ES-ES</span></button><button type="button" data-lang="it-IT" role="option" aria-selected="false"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><mask id="mo-fm-it" maskUnits="userSpaceOnUse" x="0" y="0" width="26" height="17"><rect width="26" height="17" fill="#fff"></rect><rect x="8.67" y="1" width="8.66" height="15" fill="#000"></rect><rect x="18.33" y="1" width="6.67" height="15" fill="#000"></rect></mask></defs><rect width="26" height="17" fill="currentColor" mask="url(#mo-fm-it)"></rect></svg></span><span class="lang-name">IT-IT</span></button><button type="button" data-lang="fr-FR" role="option" aria-selected="false"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><mask id="mo-fm-fr" maskUnits="userSpaceOnUse" x="0" y="0" width="26" height="17"><rect width="26" height="17" fill="#fff"></rect><rect x="8.67" y="1" width="8.66" height="15" fill="#000"></rect></mask></defs><rect width="26" height="17" fill="currentColor" mask="url(#mo-fm-fr)"></rect></svg></span><span class="lang-name">FR-FR</span></button></div></div><ul><li><a href="compliance.html">Compliance <svg class="mo__ne" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5"></path></svg></a></li><li><a href="careers.html">Trabalhe conosco <svg class="mo__ne" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5"></path></svg></a></li></ul><div class="mo__foot-r"><ul><li><a href="https://www.instagram.com/poweredbychosing/" target="_blank" rel="noopener">Instagram <svg class="mo__ne" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5"></path></svg></a></li><li><a href="https://www.linkedin.com/company/chosingdept/about/" target="_blank" rel="noopener">LinkedIn <svg class="mo__ne" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5"></path></svg></a></li></ul><a class="mo__login" href="login.html">Login <svg class="mo__ne" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5"></path></svg></a></div></div>
+</div>
+</div>
+
+<main id="conteudo" tabindex="-1">
+<section class="ab-sec ab-hero s-light" data-hdr-hero data-screen-label="01 Sobre">
+<p class="ab-lbl" data-fade>Sobre <span>//</span> CHOSING© DEPT.</p>
+<div class="g12 ab-hero__g">
+<h1 class="ab-hero__t" data-lines>Engenharia não é serviço. É posicionamento.</h1>
+<div class="ab-hero__side">
+<p class="ab-hero__p1" data-fade=".1">A CHOSING© nasceu da insatisfação com a distância entre o que o mercado promete em slides e o que de fato vai para a produção.</p>
+<p class="ab-hero__p2" data-fade=".18">Entre o “deck bonito” e o sistema que aguenta o pico de quinta-feira às 19h. Entre a “transformação digital” e o código que funciona de verdade. Nós existimos para fechar essa lacuna.</p>
+<div class="ab-ctas" data-fade=".26"><a class="ab-btn" href="#contato" data-open-lead>Agendar reunião</a><a class="ab-link" href="projetos.html">Ver projetos ↳</a></div>
+</div>
+</div>
+<div class="ab-film">
+<div class="ab-film__m"><video id="ab-video" src="assets/chosing-quem-somos.mp4" poster="assets/chosing-quem-somos-poster.jpg" muted playsinline loop preload="auto" aria-label="Filme CHOSING©: o time e o agente em execução"></video>
+<div class="ab-film__ctl"><button type="button" data-snd aria-pressed="false">Ativar som ↗</button><button type="button" data-play>Pausar</button></div></div>
+<div class="ab-agent"><div class="ab-agent__r1"><span class="ab-agent__px" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Agente CHOSING© // em execução</span></div><p class="ab-agent__r2" aria-hidden="true"><span data-type></span><span class="ab-agent__cur"></span></p><p class="ab-agent__r3"><span data-timer>00:00</span></p></div>
+</div>
+<script>(function(){var v=document.getElementById('ab-video');v.addEventListener('canplaythrough',function(){v.__ctp=1},{once:true})})();</script>
+</section>
+<section class="ab-sec s-dark" data-screen-label="02 Quem somos">
+<p class="ab-lbl" data-fade>01 <span>//</span> Quem somos</p>
+<div class="g12">
+<h2 class="ab-h2" data-lines>Uma geração que aprendeu a programar antes de aprender a se portar em reunião.</h2>
+<p class="ab-who__p" data-fade=".1">Somos desenvolvedores, engenheiros de software, designers e pesquisadores que viveram o boom do mobile, a virada do cloud e o nascimento dos LLMs: não em sala de aula, em produção. Já construímos plataformas com milhões de transações por dia e sistemas internos onde uma fila mal modelada custa o mês inteiro da empresa.</p>
+</div>
+<div class="ab-strip">
+<figure class="ab-strip__i" data-tone="generico" data-fade><image-slot id="ab-time-1" shape="rect" fit="cover" placeholder="Foto P&amp;B do time — 3:4"></image-slot></figure>
+<figure class="ab-strip__i" data-tone="generico" data-fade=".06"><image-slot id="ab-time-2" shape="rect" fit="cover" placeholder="Foto P&amp;B do time — 3:4"></image-slot></figure>
+<figure class="ab-strip__i" data-tone="generico" data-fade=".12"><image-slot id="ab-time-3" shape="rect" fit="cover" placeholder="Foto P&amp;B do time — 3:4"></image-slot></figure>
+<figure class="ab-strip__i" data-tone="generico" data-fade=".18"><image-slot id="ab-time-4" shape="rect" fit="cover" placeholder="Foto P&amp;B do time — 3:4"></image-slot></figure>
+</div>
+</section>
+<section class="ab-sec s-light" data-screen-label="03 Como trabalhamos">
+<p class="ab-lbl" data-fade>02 <span>//</span> Como trabalhamos</p>
+<div class="g12 ab-work__g">
+<div class="ab-work__l"><h2 class="ab-h2" data-lines>Um time. Uma sala. Um relógio rodando.</h2>
+<figure class="ab-work__fig" data-tone="como-trabalhamos" data-res data-res-auto><img src="assets/como-trabalhamos-3.jpg" alt="Equipe da CHOSING© trabalhando lado a lado" loading="lazy" decoding="async"></figure></div>
+<ol class="ab-rows">
+<li><span class="ab-rows__n">01</span><p class="ab-rows__t">Ciclos curtos, releases semanais, tudo versionado, observável e documentado.</p></li>
+<li><span class="ab-rows__n">02</span><p class="ab-rows__t">Squads enxutos com acesso direto ao founder ou ao C-level.</p></li>
+<li><span class="ab-rows__n">03</span><p class="ab-rows__t">Quem desenha conversa com quem implementa.</p></li>
+<li><span class="ab-rows__n">04</span><p class="ab-rows__t">Quem implementa conversa com quem usa.</p></li>
+</ol>
+</div>
+</section>
+<section class="ab-sec s-dark" data-screen-label="04 O que defendemos">
+<p class="ab-lbl" data-fade>03 <span>//</span> O que defendemos</p>
+<div class="g12"><h2 class="ab-h2" data-lines>Princípios inegociáveis em cada projeto que desenvolvemos.</h2></div>
+<div class="ab-def__g">
+<article class="ab-def__i"><span class="ab-def__n" aria-hidden="true">01</span><span class="ab-glyph" data-glyph="a" aria-hidden="true"></span><h3 class="ab-def__h">IA na fundação, não no acabamento</h3><p class="ab-def__p">A inteligência artificial entra na arquitetura desde o primeiro diagrama, não como um recurso adicionado ao final.</p></article>
+<article class="ab-def__i"><span class="ab-def__n" aria-hidden="true">02</span><span class="ab-glyph" data-glyph="b" aria-hidden="true"></span><h3 class="ab-def__h">Modelos proprietários, dados como ativo</h3><p class="ab-def__p">Construímos modelos e pipelines próprios para que a operação fique verticalizada, pronta para escalar.</p></article>
+<article class="ab-def__i"><span class="ab-def__n" aria-hidden="true">03</span><span class="ab-glyph" data-glyph="c" aria-hidden="true"></span><h3 class="ab-def__h">Decisão aumentada, em tempo real</h3><p class="ab-def__p">Sistemas que transformam dados em decisão no momento em que ela importa, com rastreabilidade e controle.</p></article>
+<article class="ab-def__i"><span class="ab-def__n" aria-hidden="true">04</span><span class="ab-glyph" data-glyph="d" aria-hidden="true"></span><h3 class="ab-def__h">Infraestrutura crítica, pronta para produção</h3><p class="ab-def__p">Engenharia preparada para regulação, confiabilidade e escala, de fintechs reguladas a plataformas de missão crítica.</p></article>
+</div>
+</section>
+<section class="ab-sec s-light" id="contato" data-screen-label="05 Queremos ouvir você">
+<div class="g12"><h2 class="ab-h2" data-lines>Queremos ouvir você</h2></div>
+<div class="g12 ab-cta__g">
+<figure class="ab-cta__fig" data-tone="cta-meeting" data-res data-res-auto><img src="assets/cta-meeting-2.jpg" alt="Equipe da CHOSING© em reunião com notebooks sobre a mesa" loading="lazy" decoding="async"></figure>
+<div class="ab-cta__p" data-fade=".1"><h3 class="ab-cta__h">Meeting <strong>CHOSING©</strong></h3><div class="ab-tags"><span class="ab-tag">30 minutos</span><span class="ab-tag">Ao vivo</span></div>
+<p class="ab-cta__txt">Agende uma conversa online com o time que conduz os projetos. Sem compromisso, sem proposta no primeiro contato: apenas o espaço para entender seu desafio e identificar onde podemos somar.</p>
+<a class="ab-btn" href="#contato" data-open-lead>Agendar reunião</a></div>
+</div>
+</section>
+</main>
+<section class="ft ft--cards s-light" data-screen-label="10 Cards">
+<div class="ft__cta"><a class="ft__box ft__box--light" href="#contato" data-open-lead><span class="ft__box-t">Agendar uma reunião</span><svg class="ft__arr" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12h34M27 3l9 9-9 9"></path></svg></a><a class="ft__box ft__box--dark" href="projetos.html"><span class="ft__box-t">Ver projetos</span><svg class="ft__arr" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12h34M27 3l9 9-9 9"></path></svg></a></div>
+</section>
+<footer class="ft s-light" data-screen-label="11 Footer">
+<div class="ft__main">
+<div class="ft__side">
+<img class="ft__logo" src="assets/chosing-logo-footer-780.png" width="780" height="123" alt="CHOSING©"><p class="ft__copy">CHOSING DEPT TECNOLOGIA LTDA<br>CNPJ: 67.662.870/0001-05</p>
+
+<div class="ft__social"><a href="https://www.instagram.com/poweredbychosing/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/chosingdept/about/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/[URL]" target="_blank" rel="noopener">Behance</a><a href="https://dribbble.com/[URL]" target="_blank" rel="noopener">Dribbble</a></div>
+</div>
+<div class="ft__col"><h4 class="ft__h">Navegação</h4><ul><li><a href="about.html">Sobre</a></li><li><a href="inteligencia-artificial.html">O que criamos</a></li><li><a href="sistemas-e-plataformas.html">Sistemas e plataformas</a></li><li><a href="para-companhias.html">Para companhias</a></li><li><a href="para-orgaos-publicos.html">Para órgãos públicos</a></li><li><a href="projetos.html">Projetos</a></li><li><a href="contato.html">Contato</a></li></ul></div>
+<div class="ft__col"><h4 class="ft__h">Projetos</h4><ul><li><a href="licinexus.html">LiciNexus</a></li><li><a href="infrajus.html">Infrajus</a></li><li><a href="mse-naval.html">MSE Naval</a></li></ul></div>
+<div class="ft__col"><h4 class="ft__h">Empresa</h4><ul><li><a href="about.html">Quem somos</a></li><li><a href="compliance.html">Compliance <svg class="mo__ne" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5"></path></svg></a></li><li><a href="careers.html">Trabalhe conosco <svg class="mo__ne" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5"></path></svg></a></li><li><a href="contato.html">Suporte</a></li></ul></div>
+<div class="ft__col"><h4 class="ft__h">Legal</h4><ul><li><a href="privacy.html">Política de Privacidade</a></li><li><a href="cookies.html">Cookies</a></li></ul></div>
+<div class="ft__col ft__col--hq"><h4 class="ft__h">Nossa sede</h4><ul><li><p class="ft__addr">Av. Embaixador Abelardo Bueno, 1111 - Bloco 2, Sala 435<br>Barra da Tijuca, Rio de Janeiro - RJ, CEP 22775-040</p></li><li><a href="https://maps.app.goo.gl/7tz5bwQrTr8BeLV29" target="_blank" rel="noopener">Venha nos visitar <svg class="mo__ne" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5"></path></svg></a></li></ul></div>
+</div>
+</footer>
+
+<!-- ================ LEAD MODAL ================ -->
+<div class="lead-modal" id="lead-modal" aria-hidden="true">
+  <div class="lead-modal__scrim" data-close></div>
+  <div class="lead-modal__card" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title">
+    <button class="lead-modal__close" type="button" aria-label="Fechar" data-close><span class="lead-modal__x" aria-hidden="true"><span></span><span></span></span></button>
+    <div class="lead-modal__media"><video class="lead-modal__video" src="assets/chosing-cta-4.mp4" poster="assets/poster-cta-4.jpg" loop muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video></div>
+    <div class="lead-modal__body"><div class="lead-modal__in">
+    <div class="lead-modal__hd"><h2 class="lead-modal__title" id="lead-modal-title">Fale com um especialista</h2>
+    <p class="lead-modal__sub">Insira seus dados abaixo e nosso time entrará em contato.</p></div>
+    <form class="lead-modal__form" action="obrigado.html" method="get" novalidate>
+      <div class="lead-modal__row">
+        <div class="lead-modal__field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"></path></svg>
+          <label class="sr-only" for="lead-nome">Nome e sobrenome</label>
+        <input type="text" name="nome" id="lead-nome" placeholder="Nome e sobrenome" autocomplete="name" />
+        </div>
+        <div class="lead-modal__field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6.5 4h3l1.4 4-2 1.3a11 11 0 0 0 5.3 5.3l1.3-2 4 1.4v3a1.6 1.6 0 0 1-1.7 1.6A15.5 15.5 0 0 1 4.9 5.7 1.6 1.6 0 0 1 6.5 4Z"></path></svg>
+          <label class="sr-only" for="lead-tel">Telefone</label>
+        <input type="tel" name="telefone" id="lead-tel" placeholder="Telefone" autocomplete="tel" inputmode="numeric" maxlength="15" data-mask-phone />
+        </div>
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="6" width="18" height="12"></rect><path d="m4 7.5 8 5L20 7.5"></path></svg>
+        <label class="sr-only" for="lead-email">E-mail</label>
+        <input type="email" name="email" id="lead-email" placeholder="Seu melhor e-mail" autocomplete="email" />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 9.5 12 4.5l9 5"></path><path d="M5.5 10v8M10 10v8M14 10v8M18.5 10v8"></path><path d="M3.5 20h17"></path></svg>
+        <label class="sr-only" for="lead-org">Tipo de organização</label>
+        <select name="organizacao" id="lead-org" class="lead-modal__select" aria-label="Tipo de organização" required>
+          <option value="" disabled selected hidden>Tipo de organização</option>
+          <option value="empresa">Empresa</option>
+          <option value="orgao-publico">Órgão público</option>
+        </select>
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 20V6a1.6 1.6 0 0 1 1.6-1.6h7A1.6 1.6 0 0 1 14.2 6v14"></path><path d="M14.2 9.5h4.2A1.6 1.6 0 0 1 20 11.1V20"></path><path d="M3 20h18"></path><path d="M7.2 8.2h3.6M7.2 11.6h3.6M7.2 15h3.6"></path></svg>
+        <label class="sr-only" for="lead-empresa">Nome da empresa ou órgão</label>
+        <input type="text" name="empresa" id="lead-empresa" placeholder="Nome da sua empresa" autocomplete="organization" />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="8" width="18" height="12"></rect><path d="M9 8V6.2A1.6 1.6 0 0 1 10.6 4.6h2.8A1.6 1.6 0 0 1 15 6.2V8"></path></svg>
+        <label class="sr-only" for="lead-cargo">Cargo</label>
+        <input type="text" name="cargo" id="lead-cargo" placeholder="Seu cargo" autocomplete="organization-title" />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="9" cy="8.5" r="2.8"></circle><path d="M3.5 19c0-3 2.4-4.8 5.5-4.8s5.5 1.8 5.5 4.8"></path><path d="M16.5 6.4a2.6 2.6 0 0 1 0 4.9"></path><path d="M17.5 14.4c2.3.5 3.6 2 3.6 4.2"></path></svg>
+        <label class="sr-only" for="lead-time">Tamanho do time</label>
+        <select name="time" id="lead-time" class="lead-modal__select" required>
+          <option value="" disabled selected hidden>Quantas pessoas há no time?</option>
+          <option value="1-10">1 a 10</option>
+          <option value="11-50">11 a 50</option>
+          <option value="51-200">51 a 200</option>
+          <option value="200+">Mais de 200</option>
+        </select>
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z"></path><path d="m4 12 8 4.5 8-4.5"></path><path d="m4 16.5 8 4.5 8-4.5"></path></svg>
+        <label class="sr-only" for="lead-nec">Necessidade</label>
+        <select name="necessidade" id="lead-nec" class="lead-modal__select" required>
+          <option value="" disabled selected hidden>Você precisa de um...</option>
+          <option value="plataforma">Plataforma com IA</option>
+          <option value="sistema">Sistema interno</option>
+          <option value="modelo">Modelo proprietário</option>
+          <option value="automacao">Automação inteligente</option>
+          <option value="consultoria">Consultoria / discovery</option>
+        </select>
+      </div>
+      <label class="lead-modal__check">
+        <input type="checkbox" name="termos" />
+        <span>Eu li e concordo com a <a class="lead-modal__pp" href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+      </label>
+      <button type="submit" class="lead-modal__submit">Agendar reunião</button>
+      <p class="lead-modal__status" role="alert" hidden></p>
+    </form>
+    </div><div class="lead-modal__foot"><img class="lead-modal__logo" src="assets/chosing-logo-wide-black.png" width="954" height="149" alt="CHOSING©"><span class="lead-modal__tag">AI FIRST DEPARTMENT AND TECH INDUSTRIES.</span></div></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="brand-core.js?v=2"></script>
+<script src="lead-modal.js?v=1"></script>
+<script src="hover.js?v=1794800000011"></script>
+<script src="brand.js?v=1794800000005"></script>
+<script src="assets/footer-logo-dots.js"></script>
+<script src="nav-transition.js"></script>
+<script src="sobre.js?v=1"></script>
+<script src="nav-mobile.js" defer></script>
+<script>(function(){var b=document.querySelector('.mo__tg');if(!b)return;var g=b.closest('.mo__grp');b.addEventListener('click',function(e){e.preventDefault();var info=document.querySelector('.mo__col--info');if(info&&!g.classList.contains('is-open')){info.style.height=info.getBoundingClientRect().height+'px';info.style.alignSelf='start'}var o=g.classList.toggle('is-open');if(info&&!o){setTimeout(function(){if(!g.classList.contains('is-open')){info.style.height='';info.style.alignSelf=''}},450)}b.setAttribute('aria-expanded',o);0});window.addEventListener('resize',function(){var info=document.querySelector('.mo__col--info');if(info&&!g.classList.contains('is-open')){info.style.height='';info.style.alignSelf=''}})})();</script>
+<script>/* snap footer cards to device pixels (fractional y blurs the 1px inset stroke) */(function(){var bs=document.querySelectorAll('.ft__cta .ft__box');if(!bs.length)return;var raf;function snap(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){var d=devicePixelRatio||1;bs.forEach(function(el){el.style.translate='';var r=el.getBoundingClientRect(),y=(r.top+scrollY)*d,x=r.left*d,oy=(Math.round(y)-y)/d,ox=(Math.round(x)-x)/d;el.style.translate=(Math.abs(ox)>.001||Math.abs(oy)>.001)?ox+'px '+oy+'px':''})})}window.addEventListener('load',snap);window.addEventListener('resize',snap);new ResizeObserver(snap).observe(document.body);})();</script>
+</body>
+</html>

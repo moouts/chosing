@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /obrigado.html
+Disallow: /login.html
+Disallow: /index-anterior.html
+Disallow: /about-anterior.html
+Disallow: /projetos-anterior.html
+Disallow: /index-print.html
+Disallow: /qa-bug-hunt/
+
+Sitemap: https://chosingdept.com/sitemap.xml

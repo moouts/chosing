@@ -1,0 +1,53 @@
+/* ============================================================
+   POLÍTICA DE PRIVACIDADE — typography overrides scoped to #privacy
+   (mirrors the compliance/cookies template; loaded after compliance.css)
+   ============================================================ */
+
+/* Subheadline + closing band text → black, 22px, Helvetica Neue regular */
+#privacy .cmpl-hero__lead {
+  color: #000000;
+  font-size: 22px;
+  line-height: 1.45;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  max-width: 42ch;
+}
+#privacy .cmpl-revisao__text {
+  color: #000000;
+  font-size: 21px;
+  line-height: 1.45;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  width: clamp(260px, 30vw, 420px);
+}
+
+/* Section body texts + lists → 21px, Helvetica Neue regular, muted grey */
+#privacy .cmpl-sec__text,
+#privacy .cmpl-list {
+  font-size: 21px;
+  line-height: 1.55;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  color: #6b6b6b;
+}
+#privacy .cmpl-list li::before { background: #6b6b6b; }
+/* Lead-in labels: black, Helvetica Neue medium */
+#privacy .cmpl-sec__text strong,
+#privacy .cmpl-list strong {
+  color: #000000;
+  font-weight: 500;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* Bold Helvetica Neue brand/company mark in body */
+#privacy .c-mark { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; }
+
+/* Section titles (display words POLÍTICA DE PRIVACIDADE / ATUALIZAÇÕES unchanged) */
+#privacy .cmpl-sec__title {
+  font-size: clamp(34px, 9vw, 64px);
+}
+
+/* Hero display word sized so the long "PRIVACIDADE" never overflows its column */
+#privacy .cmpl-hero__word {
+  font-size: clamp(36px, 6.4vw, 108px);
+}

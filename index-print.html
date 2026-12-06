@@ -1,0 +1,1390 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preload" href="assets/chosing-intro-5.mp4" as="video" type="video/mp4" fetchpriority="high" />
+<link rel="preload" href="assets/intro-poster.jpg" as="image" fetchpriority="high" />
+<title>CHOSING© DEPT. ❘ Digital Engineering AI First</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="styles.css" />
+<script src="image-slot.js" defer></script>
+<style id="intro-critical">
+  /* Intro loading screen — inlined so it paints black instantly, before styles.css */
+  html.intro-lock, html.intro-lock body { overflow: hidden !important; height: 100%; }
+  #intro-loader {
+    position: fixed; inset: 0; z-index: 100000;
+    background: #000 url("assets/intro-poster.jpg") center center / cover no-repeat; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 1; transition: opacity .6s cubic-bezier(.4,0,.2,1);
+    will-change: opacity;
+  }
+  #intro-loader.intro-hide { opacity: 0; pointer-events: none; }
+  #intro-loader video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    background: #000;
+    /* GPU compositing for smooth playback; fade the first frame in instead of popping. */
+    transform: translateZ(0) scale(1.012); backface-visibility: hidden;
+    opacity: 0; transition: opacity .5s ease, transform .9s cubic-bezier(.4,0,.2,1);
+  }
+  #intro-loader.intro-ready video { opacity: 1; }
+  /* Cinematic exit: gentle zoom as the screen cross-fades to the page. */
+  #intro-loader.intro-hide video { transform: translateZ(0) scale(1.06); }
+  /* Subtle film grain over the intro video */
+  #intro-loader::after {
+    content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    opacity: .26; mix-blend-mode: overlay;
+    animation: intro-grain .6s steps(3) infinite;
+  }
+  @keyframes intro-grain {
+    0% { background-position: 0 0; }
+    33% { background-position: -80px 50px; }
+    66% { background-position: 70px -60px; }
+    100% { background-position: 0 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #intro-loader, #intro-loader video { transition: none; }
+    #intro-loader video { opacity: 1; transform: none; }
+    #intro-loader::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================ INTRO LOADING SCREEN ================ -->
+<div id="intro-loader" role="status" aria-label="Carregando">
+  <video id="intro-video" poster="assets/intro-poster.jpg" muted playsinline webkit-playsinline preload="auto" autoplay fetchpriority="high"
+         disablepictureinpicture disableremoteplayback
+         src="assets/chosing-intro-5.mp4"></video>
+</div>
+<script>
+(function () {
+  var html = document.documentElement;
+  var loader = document.getElementById('intro-loader');
+  var video = document.getElementById('intro-video');
+  if (!loader) return;
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { teardown(); return; }
+
+  html.classList.add('intro-lock');
+
+  var RATE = 2.8;
+  function setRate() { try { video.playbackRate = RATE; } catch (e) {} }
+
+  var done = false, started = false, startCap, backstop;
+  function dismiss() {
+    if (done) return; done = true;
+    clearTimeout(startCap); clearTimeout(backstop);
+    loader.classList.add('intro-hide');
+    html.classList.remove('intro-lock');
+    var remove = function () { teardown(); };
+    loader.addEventListener('transitionend', remove, { once: true });
+    setTimeout(remove, 1200);
+  }
+  function teardown() {
+    html.classList.remove('intro-lock');
+    if (loader && loader.parentNode) loader.parentNode.removeChild(loader);
+  }
+  function revealFrame() { loader.classList.add('intro-ready'); }
+
+  // Consolidated "playback has begun" handler — schedules the dismissal off the
+  // (sped-up) clip duration. Idempotent, so it's safe to call from several signals.
+  function start() {
+    if (started) return; started = true;
+    revealFrame();
+    setRate();
+    clearTimeout(startCap);
+    var dur = (isFinite(video.duration) && video.duration) ? video.duration : 4;
+    backstop = setTimeout(dismiss, (dur / RATE) * 1000 + 2500);
+  }
+
+  video.addEventListener('ended', dismiss);
+  video.addEventListener('error', dismiss);
+  video.addEventListener('loadeddata', revealFrame);
+  video.addEventListener('canplay', revealFrame);
+  video.addEventListener('playing', start);
+  video.addEventListener('timeupdate', function () {
+    if (video.currentTime > 0) { revealFrame(); start(); }
+  });
+  video.addEventListener('loadedmetadata', setRate);
+
+  // A cached clip can reach loadeddata/playing/ended BEFORE this script runs, so its
+  // events would be missed and the frame would never be revealed. Reconcile current
+  // state up-front so the intro always shows and always dismisses on its own.
+  if (video.readyState >= 2) revealFrame();
+  if (video.ended) { dismiss(); return; }
+  if (video.currentTime > 0 && !video.paused) start();
+
+  setRate();
+  video.muted = true;
+  var p = video.play();
+  // play() resolving is the most reliable signal that playback actually began —
+  // it fires even when the 'playing'/'canplay' events were missed on a cached clip.
+  if (p && p.then) { p.then(start).catch(function () {}); }
+
+  // Ultimate fallback: if playback truly never begins, reveal the page anyway.
+  startCap = setTimeout(function () { if (!started) dismiss(); }, 3500);
+})();
+</script>
+
+<!-- ================ NAV ================ -->
+<nav class="nav nav--blend" id="nav">
+  <a class="nav__logo" href="#top">
+    <img src="assets/chosing-logo.png" alt="CHOSING" decoding="async" />
+  </a>
+  <div class="nav__links">
+    <a href="about.html">Sobre</a>
+    <a href="#servicos">O que criamos</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="contato.html">Contato</a>
+  </div>
+</nav>
+<div class="nav-aux">
+  <div class="nav__lang" id="nav-lang">
+    <button class="nav__lang-btn" id="nav-lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+      <span class="nav__lang-current">PT-BR</span>
+      <span class="nav__lang-caret" aria-hidden="true"></span>
+    </button>
+    <ul class="nav__lang-menu" role="listbox" aria-label="Idioma">
+      <li class="nav__lang-head" aria-hidden="true">Idioma</li>
+      <li><button type="button" data-lang="pt-BR" role="option" aria-selected="true"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-br"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-br)"><rect width="26" height="17" fill="#1E8A4C"/><path d="M13 2.4 23 8.5 13 14.6 3 8.5Z" fill="#FFD22E"/><circle cx="13" cy="8.5" r="2.9" fill="#16327F"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(0,0,0,.18)"/></svg></span><span class="lang-name">PT-BR</span></button></li>
+      <li><button type="button" data-lang="en-US" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-us"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-us)"><rect width="26" height="17" fill="#ffffff"/><g fill="#B22234"><rect width="26" height="2.43"/><rect y="4.86" width="26" height="2.43"/><rect y="9.71" width="26" height="2.43"/><rect y="14.57" width="26" height="2.43"/></g><rect width="11" height="9.71" fill="#3C3B6E"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(0,0,0,.18)"/></svg></span><span class="lang-name">EN-US</span></button></li>
+      <li><button type="button" data-lang="es-ES" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-es"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-es)"><rect width="26" height="17" fill="#C60B1E"/><rect y="4.25" width="26" height="8.5" fill="#FFC400"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(0,0,0,.18)"/></svg></span><span class="lang-name">ES-ES</span></button></li>
+      <li><button type="button" data-lang="it-IT" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-it"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-it)"><rect width="8.67" height="17" fill="#008C45"/><rect x="8.67" width="8.67" height="17" fill="#ffffff"/><rect x="17.34" width="8.66" height="17" fill="#CD212A"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">IT-IT</span></button></li>
+      <li><button type="button" data-lang="fr-FR" role="option"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 26 17"><defs><clipPath id="flag-fr"><rect width="26" height="17"/></clipPath></defs><g clip-path="url(#flag-fr)"><rect width="8.67" height="17" fill="#0055A4"/><rect x="8.67" width="8.67" height="17" fill="#ffffff"/><rect x="17.34" width="8.66" height="17" fill="#EF4135"/></g><rect x=".5" y=".5" width="25" height="16" fill="none" stroke="rgba(255,255,255,.28)"/></svg></span><span class="lang-name">FR-FR</span></button></li>
+    </ul>
+  </div>
+  <a href="#contato" class="nav__cta" data-open-lead>
+    Agendar reunião
+  </a>
+</div>
+
+<!-- ================ HERO ================ -->
+<section class="hero" id="top">
+  <div class="hero__mark" aria-hidden="true">
+    <div class="hero__c-stack">
+      <canvas class="hero__c-canvas" width="380" height="380" aria-hidden="true"></canvas>
+    </div>
+  </div>
+
+  <h1 class="hero__title">
+    Somos o time de tecnologia<br>
+    AI First na linha de frente<br>
+    das empresas que vão definir<br>
+    a próxima década.
+  </h1>
+
+  <div class="hero__bottom">
+    <p class="hero__subline reveal reveal--delay-2">
+      Projetamos, desenvolvemos e operamos plataformas,<br>
+      sistemas e infraestrutura crítica com inteligência<br>
+      artificial no núcleo, desde a primeira linha de arquitetura.
+    </p>
+    <div class="hero__ctas reveal reveal--delay-3">
+      <a href="#contato" class="btn primary" data-open-lead>
+        <span>Agendar reunião</span>
+      </a>
+      <a href="#projetos" class="btn">
+        <span>Ver projetos</span>
+      </a>
+    </div>
+  </div>
+
+  </div>
+</section>
+
+<!-- ================ MANIFESTO ================ -->
+<section class="manifesto" id="sobre">
+  <h2 class="manifesto__title reveal">
+    <span class="manifesto__line">Não usamos IA.</span>
+    <span class="manifesto__line manifesto__line--two">
+      <span class="manifesto__word">Pensamos</span>
+      <span class="manifesto__media reveal-pop" aria-hidden="true">
+        <video class="manifesto__media-video" src="assets/manifesto-inline-2.mp4" muted playsinline loop preload="metadata"></video>
+      </span>
+      <span class="manifesto__word">com IA.</span>
+    </span>
+  </h2>
+
+  <div class="manifesto__bottom">
+    <div class="manifesto__caption reveal-rise">Sobre</div>
+    <div class="manifesto__column">
+      <p class="manifesto__lead reveal-rise reveal-rise--d1">
+        Trabalhamos onde a<br>
+        inteligência artificial deixa<br>
+        de ser funcionalidade<br>
+        e vira fundação.
+      </p>
+      <p class="manifesto__body reveal-rise reveal-rise--d2">
+        Plataformas proprietárias, fintechs reguladas,<br>
+        sistemas com decisão aumentada e infraestrutura<br>
+        interna preparada para escalar modelos em<br>
+        produção. Dados como ativo. Decisão em tempo<br>
+        real. Processos que aprendem.
+      </p>
+      <a class="manifesto__cta reveal-rise reveal-rise--d2" href="about.html">
+        <span class="manifesto__cta-label">Conhecer a CHOSING©</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"></path></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================ BRANDS STRIP ================ -->
+<div class="brands-strip" aria-hidden="true">
+  <div class="brands__marquee">
+    <div class="brands__track">
+      <img src="assets/brands/new-1.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-2.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-3.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-4.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-5.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-6.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-1.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-2.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-3.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-4.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-5.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-6.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <!-- duplicate for seamless loop -->
+      <img src="assets/brands/new-1.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-2.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-3.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-4.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-5.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-6.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-1.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-2.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-3.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-4.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-5.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+      <img src="assets/brands/new-6.png" alt="" loading="eager" fetchpriority="low" decoding="async" />
+    </div>
+  </div>
+</div>
+
+<!-- ================ SERVICES ================ -->
+<section class="services" id="servicos">
+  <div class="section-label">O que criamos</div>
+  <div class="services__head">
+    <h2 class="reveal">Arquitetura, código, modelos<br>e operação. De ponta a ponta.</h2>
+  </div>
+
+  <div class="services__list" id="services-list">
+    <a class="service" href="#" data-cta="Saber mais">
+      <div class="service__body">
+        <span class="service__title">Engenharia <em>de Dados</em></span>
+        <span class="service__line">Transformamos dado bruto em ativo competitivo.</span>
+      </div>
+      <span class="service__tags"><span class="service__tag">Pipelines</span><span class="service__tag">Governança</span></span>
+    </a>
+    <a class="service" href="projetos.html?filter=crm" data-cta="Ver CRMs criados">
+      <div class="service__body">
+        <span class="service__title">CRMs que <em>decidem</em> por você</span>
+        <span class="service__line">Pipeline que prevê fechamento antes do vendedor abrir o e-mail.</span>
+      </div>
+      <span class="service__tags"><span class="service__tag">Scoring</span><span class="service__tag">Forecast</span></span>
+    </a>
+    <a class="service" href="projetos.html?filter=fintech" data-cta="Ver fintechs criadas">
+      <div class="service__body">
+        <span class="service__title">Fintechs <em>que não dormem</em></span>
+        <span class="service__line">Antifraude em milissegundos com modelos treinados no seu fluxo.</span>
+      </div>
+      <span class="service__tags"><span class="service__tag">PIX</span><span class="service__tag">Compliance</span></span>
+    </a>
+    <a class="service" href="projetos.html?filter=saas" data-cta="Ver SaaS criados">
+      <div class="service__body">
+        <span class="service__title">SaaS com <em>IA no core</em></span>
+        <span class="service__line">Inteligência vertical que escala junto com cada cliente.</span>
+      </div>
+      <span class="service__tags"><span class="service__tag">Multi-tenant</span><span class="service__tag">LLM nativo</span></span>
+    </a>
+    <a class="service" href="projetos.html?filter=plataforma" data-cta="Ver sistemas internos criados">
+      <div class="service__body">
+        <span class="service__title">Operação interna em <em>piloto automático</em></span>
+        <span class="service__line">Agentes que executam o que antes travava no backlog.</span>
+      </div>
+      <span class="service__tags"><span class="service__tag">ERP</span><span class="service__tag">Workflows</span></span>
+    </a>
+    <a class="service" href="projetos.html?filter=startup" data-cta="Ver startups criadas">
+      <div class="service__body">
+        <span class="service__title">Startups que nascem <em>AI-first</em></span>
+        <span class="service__line">Do MVP ao product-market fit com IA no DNA, não na superfície.</span>
+      </div>
+      <span class="service__tags"><span class="service__tag">MVP</span><span class="service__tag">PMF</span></span>
+    </a>
+    <a class="service" href="projetos.html?filter=llm" data-cta="Ver LLMs criadas">
+      <div class="service__body">
+        <span class="service__title">Modelos <em>proprietários</em></span>
+        <span class="service__line">LLMs verticais treinados no seu domínio.</span>
+      </div>
+      <span class="service__tags"><span class="service__tag">RAG</span><span class="service__tag">Fine-tuning</span><span class="service__tag">Eval</span></span>
+    </a>
+  </div>
+
+  <div class="service__preview" id="svc-preview"></div>
+</section>
+
+
+
+<!-- ================ MARQUEE ================ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span class="marquee__item"><span class="marquee__sep"></span> O sangue novo de uma geração nativa em IA</span>
+    <span class="marquee__item"><span class="marquee__sep"></span> O sangue novo de uma geração nativa em IA</span>
+    <span class="marquee__item"><span class="marquee__sep"></span> O sangue novo de uma geração nativa em IA</span>
+  </div>
+</div>
+
+<!-- ================ PROJECTS ================ -->
+<section class="projects" id="projetos">
+  <div class="section-label">Desenvolvidos</div>
+  <div class="projects__head">
+    <h2 class="reveal">Projetos que assinamos</h2>
+    <a href="projetos.html" class="projects__cta">Ver todos os projetos</a>
+  </div>
+
+  <div class="projects__grid">
+
+    <a class="project reveal-card" href="licinexus.html">
+      <div class="project__media">
+        <video class="project__video" src="assets/licinexus-animation4.mp4" poster="assets/poster-licinexus.jpg" loop muted playsinline preload="none"></video>
+        <div class="project__meta">
+          <span class="project__name">LiciNexus</span>
+          <span class="project__tags">
+            <span class="project__tag">AI / LLM</span>
+            <span class="project__tag">Modelos próprios</span>
+          </span>
+        </div>
+      </div>
+    </a>
+
+    <a class="project reveal-card" href="infrajus.html">
+      <div class="project__media">
+        <video class="project__video" src="assets/infrajus-animation-v2.mp4" poster="assets/poster-infrajus.jpg" loop muted playsinline preload="none"></video>
+        <div class="project__meta">
+          <span class="project__name">Infrajus</span>
+          <span class="project__tags">
+            <span class="project__tag">SaaS</span>
+            <span class="project__tag">Automação inteligente</span>
+          </span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ================ CTA FINAL ================ -->
+<section class="cta-final" id="contato">
+  <h2 class="cta-final__title reveal">
+    <span>Vamos construir</span>
+    <span>juntos</span>
+  </h2>
+
+  <div class="cta-final__grid">
+    <div class="cta-final__media">
+      <video class="cta-final__video" src="assets/chosing-cta-4.mp4" muted loop playsinline preload="none"></video>
+    </div>
+    <div class="cta-final__column">
+      <p class="cta-final__kicker">Menos de 30 minutos. 100% gratuita.</p>
+      <p class="cta-final__lead reveal reveal--delay-1">
+        Agende uma reunião<br>
+        online com nosso time<br>
+        e coloque a inteligência<br>
+        artificial no coração<br>
+        do seu negócio.
+      </p>
+      <a href="#" class="cta-final__cta" data-open-lead>
+        <span>Agendar reunião agora</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================ FOOTER ================ -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <div class="footer__brand-mark">
+        <video class="footer__brand-video" src="assets/footer-mark.mp4" autoplay loop muted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="CHOSING"></video>
+      </div>
+      <p>Companhia de engenharia digital<br>AI First. Plataformas, sistemas, modelos proprietários e infraestrutura crítica especializada.</p>
+    </div>
+
+    <div class="footer__col">
+      <h4>A CHOSING</h4>
+      <ul>
+        <li><a href="contato.html">Suporte</a></li>
+        <li><a href="projetos.html">Projetos</a></li>
+        <li><a href="#contato" data-open-lead>Agende uma reunião</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="about.html">Quem somos</a></li>
+        <li><a href="compliance.html">Compliance</a></li>
+        <li><a href="careers.html">Trabalhe conosco</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Social</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/poweredbychosing/" target="_blank" rel="noopener">Instagram<span class="arrow"></span></a></li>
+        <li><a href="https://www.linkedin.com/company/chosingdept/about/" target="_blank" rel="noopener">LinkedIn<span class="arrow"></span></a></li>
+        <li><a href="#">Behance<span class="arrow"></span></a></li>
+        <li><a href="#">Dribbble<span class="arrow"></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__giant">
+    <div class="footer__giant-stack" aria-label="CHOSING">
+      <canvas id="footer-logo-canvas" class="footer__giant-logo" aria-hidden="true"></canvas>
+    </div>
+    <span class="year">2026 / DEPT.</span>
+  </div>
+
+  <div class="footer__legal">
+    <span>Todos os direitos reservados.</span>
+    <div class="footer__legal-links">
+      <a href="privacy.html">Política de Privacidade</a>
+      <a href="cookies.html">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ================ TWEAKS ================ -->
+<!-- ================ LEAD MODAL ================ -->
+<div class="lead-modal" id="lead-modal" aria-hidden="true">
+  <div class="lead-modal__card" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title">
+    <button class="lead-modal__close" type="button" aria-label="Fechar" data-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+        <line x1="7" y1="7" x2="17" y2="17"></line>
+        <line x1="17" y1="7" x2="7" y2="17"></line>
+      </svg>
+    </button>
+    <h2 class="lead-modal__title" id="lead-modal-title">Fale com um especialista <strong>CHOSING©</strong></h2>
+    <p class="lead-modal__sub">Insira seus dados abaixo:</p>
+    <form class="lead-modal__form" novalidate>
+      <div class="lead-modal__row">
+        <div class="lead-modal__field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"></path></svg>
+          <input type="text" name="nome" placeholder="Nome e sobrenome" autocomplete="name" />
+        </div>
+        <div class="lead-modal__field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6.5 4h3l1.4 4-2 1.3a11 11 0 0 0 5.3 5.3l1.3-2 4 1.4v3a1.6 1.6 0 0 1-1.7 1.6A15.5 15.5 0 0 1 4.9 5.7 1.6 1.6 0 0 1 6.5 4Z"></path></svg>
+          <input type="tel" name="telefone" placeholder="Telefone" autocomplete="tel" />
+        </div>
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="6" width="18" height="12"></rect><path d="m4 7.5 8 5L20 7.5"></path></svg>
+        <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 20V6a1.6 1.6 0 0 1 1.6-1.6h7A1.6 1.6 0 0 1 14.2 6v14"></path><path d="M14.2 9.5h4.2A1.6 1.6 0 0 1 20 11.1V20"></path><path d="M3 20h18"></path><path d="M7.2 8.2h3.6M7.2 11.6h3.6M7.2 15h3.6"></path></svg>
+        <input type="text" name="empresa" placeholder="Nome da sua empresa" autocomplete="organization" />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="8" width="18" height="12"></rect><path d="M9 8V6.2A1.6 1.6 0 0 1 10.6 4.6h2.8A1.6 1.6 0 0 1 15 6.2V8"></path></svg>
+        <input type="text" name="cargo" placeholder="Seu cargo" autocomplete="organization-title" />
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="9" cy="8.5" r="2.8"></circle><path d="M3.5 19c0-3 2.4-4.8 5.5-4.8s5.5 1.8 5.5 4.8"></path><path d="M16.5 6.4a2.6 2.6 0 0 1 0 4.9"></path><path d="M17.5 14.4c2.3.5 3.6 2 3.6 4.2"></path></svg>
+        <select name="time" class="lead-modal__select" required>
+          <option value="" disabled selected hidden>Quantas pessoas há no time?</option>
+          <option value="1-10">1 a 10</option>
+          <option value="11-50">11 a 50</option>
+          <option value="51-200">51 a 200</option>
+          <option value="200+">Mais de 200</option>
+        </select>
+      </div>
+      <div class="lead-modal__field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z"></path><path d="m4 12 8 4.5 8-4.5"></path><path d="m4 16.5 8 4.5 8-4.5"></path></svg>
+        <select name="necessidade" class="lead-modal__select" required>
+          <option value="" disabled selected hidden>Você precisa de um...</option>
+          <option value="plataforma">Plataforma com IA</option>
+          <option value="sistema">Sistema interno</option>
+          <option value="modelo">Modelo proprietário</option>
+          <option value="automacao">Automação inteligente</option>
+          <option value="consultoria">Consultoria / discovery</option>
+        </select>
+      </div>
+      <label class="lead-modal__check">
+        <input type="checkbox" name="termos" />
+        <span>Eu li e concordo com os Termos de Uso.</span>
+      </label>
+      <button type="submit" class="lead-modal__submit">Agendar reunião</button>
+    </form>
+  </div>
+</div>
+
+<div id="tweaks-root"></div>
+<div class="case-cursor" id="case-cursor">Abrir projeto</div>
+
+<!-- GSAP + ScrollTrigger (pinned) — cinematic section transitions -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+const TWEAKS_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accent": "#8a857a",
+  "bg": "#000000",
+  "displayMode": "mixed"
+}/*EDITMODE-END*/;
+
+// ---------- NAV scroll state
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// ---------- Smooth anchor scrolling (fluid eased scroll for the in-page menu)
+(function () {
+  const navEl = document.getElementById('nav');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let anim = null;
+
+  // gentle ease-in-out so the page glides to rest instead of snapping
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  function scrollToY(destY) {
+    if (anim) cancelAnimationFrame(anim);
+    const startY = window.scrollY || window.pageYOffset;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const target = Math.max(0, Math.min(destY, max));
+    const dist = target - startY;
+    if (Math.abs(dist) < 2) return;
+    // scale duration with distance so short hops feel snappy and long ones cinematic
+    const dur = Math.min(1200, Math.max(620, Math.abs(dist) * 0.5));
+    const t0 = performance.now();
+    function frame(now) {
+      const p = Math.min(1, (now - t0) / dur);
+      window.scrollTo(0, startY + dist * ease(p));
+      if (p < 1) anim = requestAnimationFrame(frame);
+      else anim = null;
+    }
+    anim = requestAnimationFrame(frame);
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    if (a.hasAttribute('data-open-lead')) return;          // leave modal triggers alone
+    const id = a.getAttribute('href');
+    if (!id || id === '#') return;
+    a.addEventListener('click', (e) => {
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      const navH = navEl ? navEl.getBoundingClientRect().height : 0;
+      const top = target.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - navH - 18;
+      if (reduce) window.scrollTo(0, Math.max(0, top));
+      else scrollToY(top);
+      history.pushState(null, '', id);
+    });
+  });
+
+  // a manual scroll gesture cancels the tween so the user stays in control
+  ['wheel', 'touchstart'].forEach((ev) =>
+    window.addEventListener(ev, () => { if (anim) { cancelAnimationFrame(anim); anim = null; } }, { passive: true }));
+})();
+
+// ---------- Fullscreen vs. windowed detection (drives hero type tweaks)
+(function () {
+  const root = document.documentElement;
+  function sync() {
+    const apiFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    const s = window.screen || {};
+    const sh = typeof s.height === 'number' ? s.height : 0;
+    // Browser fullscreen: window very nearly fills the screen. Check outer size
+    // (works for top windows) AND an inner-height ratio (works inside a preview frame).
+    const outerFs = sh > 0 && window.outerHeight > 0
+      && Math.abs(window.outerHeight - sh) <= 4
+      && Math.abs(window.outerWidth - s.width) <= 4;
+    const innerFs = sh > 0 && window.innerHeight >= sh * 0.9;
+    const fs = apiFs || outerFs || innerFs;
+    root.classList.toggle('is-fullscreen', fs);
+    root.classList.toggle('is-windowed', !fs);
+  }
+  sync();
+  window.addEventListener('resize', sync);
+  window.addEventListener('focus', sync);
+  document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('webkitfullscreenchange', sync);
+})();
+
+// ---------- Language switcher
+(() => {
+  const wrap = document.getElementById('nav-lang');
+  if (!wrap) return;
+  const btn = wrap.querySelector('.nav__lang-btn');
+  const menu = wrap.querySelector('.nav__lang-menu');
+  const current = wrap.querySelector('.nav__lang-current');
+  const labels = { 'pt-BR': 'PT-BR', 'en-US': 'EN-US', 'es-ES': 'ES-ES', 'it-IT': 'IT-IT', 'fr-FR': 'FR-FR' };
+
+  function setOpen(open) {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menu.classList.toggle('open', open);
+  }
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(btn.getAttribute('aria-expanded') !== 'true');
+  });
+
+  menu.querySelectorAll('button[data-lang]').forEach((opt) => {
+    opt.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const lang = opt.getAttribute('data-lang');
+      current.textContent = labels[lang];
+      menu.querySelectorAll('button[data-lang]').forEach((o) => {
+        o.setAttribute('aria-selected', o === opt ? 'true' : 'false');
+      });
+      document.documentElement.setAttribute('lang', lang);
+      setOpen(false);
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!wrap.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+})();
+
+// ---------- Reveal on view (re-triggers: resets when scrolled out, replays on return)
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { e.target.classList.toggle('in', e.isIntersecting); });
+}, { threshold: 0.01, rootMargin: '0px 0px 140px 0px' });
+document.querySelectorAll('.reveal, .split').forEach(el => io.observe(el));
+document.querySelectorAll('.reveal-pop').forEach(el => io.observe(el));
+document.querySelectorAll('.reveal-rise').forEach(el => io.observe(el));
+
+// ---------- Scroll dynamics: letter reveals + section reveals
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1) Section reveal variants — reuse the existing in-view observer
+  document.querySelectorAll('.service').forEach(el => { el.classList.add('reveal-x'); io.observe(el); });
+  document.querySelectorAll('.project').forEach(el => { el.classList.add('reveal-card'); io.observe(el); });
+  document.querySelectorAll('.section-label, .footer__col, .footer__brand').forEach(el => {
+    if (!el.classList.contains('reveal')) { el.classList.add('reveal'); io.observe(el); }
+  });
+
+  if (reduce) return;
+
+  // 2) Letter / word rise on the big headlines
+  const SKIP = (n) => n.nodeType === 1 && (
+    n.classList.contains('manifesto__media') ||
+    ['VIDEO', 'IMG', 'SVG', 'BR'].includes(n.tagName)
+  );
+  function splitEl(el, state, stagger) {
+    Array.from(el.childNodes).forEach((node) => {
+      if (node.nodeType === 3) {
+        if (!node.textContent.trim()) return;
+        const wrap = document.createElement('span');
+        wrap.className = 'anim-line';
+        wrap.style.display = 'inline';
+        node.textContent.split(/(\s+)/).forEach((part) => {
+          if (part === '') return;
+          if (/^\s+$/.test(part)) { wrap.appendChild(document.createTextNode(part)); return; }
+          const w = document.createElement('span');
+          w.className = 'anim-w';
+          for (const ch of part) {
+            const m = document.createElement('span'); m.className = 'anim-m';
+            const i = document.createElement('span'); i.className = 'anim-i';
+            i.textContent = ch;
+            i.style.transitionDelay = (state.idx * stagger) + 'ms';
+            state.idx++;
+            m.appendChild(i); w.appendChild(m);
+          }
+          wrap.appendChild(w);
+        });
+        el.replaceChild(wrap, node);
+      } else if (node.nodeType === 1 && !SKIP(node)) {
+        splitEl(node, state, stagger);
+      }
+    });
+  }
+
+  const targets = [
+    ['.hero__title', 9],
+    ['.manifesto__title', 13],
+    ['.services__head h2', 11],
+    ['.projects__head h2', 15],
+    ['.cta-final__title', 10],
+  ];
+  const items = [];
+  targets.forEach(([sel, stagger]) => {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    el.classList.remove('reveal', 'reveal--delay-1', 'reveal--delay-2', 'reveal--delay-3');
+    el.style.opacity = '1';
+    const state = { idx: 0 };
+    splitEl(el, state, stagger);
+    items.push({ el, count: state.idx, stagger });
+  });
+
+  // Robust scroll-driven reveal — never leaves a headline stuck hidden
+  function reveal(it) {
+    if (it.done) return;
+    it.done = true;
+    it.el.classList.add('anim-in');
+    // restart the inline video inside the manifesto lettering each time it animates in
+    if (it.el.classList.contains('manifesto__title')) {
+      const mv = document.querySelector('.manifesto__media-video');
+      if (mv) { try { mv.currentTime = 0; } catch (e) {} mv.play().catch(() => {}); }
+    }
+    const total = 620 + it.count * it.stagger;
+    it.timer = setTimeout(() => it.el.classList.add('anim-done'), total + 100);
+  }
+  function unreveal(it) {
+    if (!it.done) return;
+    it.done = false;
+    clearTimeout(it.timer);
+    it.el.classList.remove('anim-in', 'anim-done');
+  }
+  function check() {
+    const vh = window.innerHeight;
+    items.forEach((it) => {
+      const r = it.el.getBoundingClientRect();
+      const inView = r.top < vh * 0.92 && r.bottom > 0;
+      if (inView) reveal(it);
+      else unreveal(it);
+    });
+  }
+  window.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check, { passive: true });
+  window.addEventListener('load', check);
+  check();
+})();
+
+// ---------- Service hover preview
+const preview = document.getElementById('svc-preview');
+let activePreview = false;
+function positionPreview(e) {
+  const x = e.clientX + 24;
+  const y = e.clientY - 80;
+  preview.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+}
+document.querySelectorAll('.service[data-preview]').forEach(svc => {
+  const url = svc.getAttribute('data-preview');
+  svc.addEventListener('mouseenter', (e) => {
+    preview.style.backgroundImage = `url("${url}")`;
+    positionPreview(e);          // place it at the cursor BEFORE fading in (no corner flash)
+    preview.classList.add('active');
+    activePreview = true;
+  });
+  svc.addEventListener('mouseleave', () => {
+    preview.classList.remove('active');
+    activePreview = false;
+  });
+});
+document.addEventListener('mousemove', (e) => {
+  if (!activePreview) return;
+  positionPreview(e);
+});
+// Hide the floating preview on scroll so it never gets stranded outside the section
+// (scrolling with a stationary cursor doesn't fire mouseleave on the service row).
+window.addEventListener('scroll', () => {
+  if (activePreview) { activePreview = false; preview.classList.remove('active'); }
+}, { passive: true });
+// Preload the hover images lazily (after load / on idle) so they don't compete with first paint.
+window.addEventListener('load', () => {
+  const urls = [...document.querySelectorAll('.service[data-preview]')].map(s => s.getAttribute('data-preview'));
+  const pre = () => urls.forEach(u => { const i = new Image(); i.src = u; });
+  if ('requestIdleCallback' in window) requestIdleCallback(pre, { timeout: 3000 });
+  else setTimeout(pre, 1800);
+});
+
+// ---------- Custom cursor over case cards
+(function () {
+  const cur = document.getElementById('case-cursor');
+  if (!cur) return;
+  const DEFAULT_CTA = cur.textContent;
+  let active = false, rx = 0, ry = 0, cx = 0, cy = 0, raf = null;
+  function tick() {
+    cx += (rx - cx) * 0.2;
+    cy += (ry - cy) * 0.2;
+    cur.style.left = cx + 'px';
+    cur.style.top = cy + 'px';
+    if (active || Math.abs(rx - cx) > 0.5 || Math.abs(ry - cy) > 0.5) {
+      raf = requestAnimationFrame(tick);
+    } else { raf = null; }
+  }
+  document.querySelectorAll('.projects__grid .project').forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      active = true; cur.classList.add('active');
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+    card.addEventListener('mouseleave', () => {
+      active = false; cur.classList.remove('active');
+    });
+  });
+  // Same custom cursor over the "O que criamos" rows, with a per-row CTA label.
+  document.querySelectorAll('.services__list .service[data-cta]').forEach(row => {
+    row.addEventListener('mouseenter', () => {
+      cur.textContent = row.getAttribute('data-cta');
+      active = true; cur.classList.add('active', 'svc');
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+    row.addEventListener('mouseleave', () => {
+      active = false; cur.classList.remove('active', 'svc');
+      cur.textContent = DEFAULT_CTA;
+    });
+  });
+  document.addEventListener('mousemove', (e) => {
+    rx = e.clientX; ry = e.clientY;
+    if (active && !raf) raf = requestAnimationFrame(tick);
+  });
+})();
+
+// ---------- Apply tweaks live
+function applyTweaks(t) {
+  const root = document.documentElement;
+  root.style.setProperty('--accent', t.accent);
+  root.style.setProperty('--bg', t.bg);
+}
+// ---------- Marquee starts in view (deterministic starting position)
+(() => {
+  const marquee = document.querySelector('.marquee');
+  if (!marquee) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) marquee.classList.add('in-view'); });
+  }, { threshold: 0.05 });
+  io.observe(marquee);
+})();
+
+// ---------- Brands carousel: rAF-driven, truly seamless & jank-free
+(() => {
+  const track = document.querySelector('.brands-strip .brands__track');
+  if (!track) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // take over from the CSS animation so the loop never hitches at the keyframe seam
+  track.style.animation = 'none';
+  track.style.willChange = 'transform';
+
+  const SPEED = 42; // px per second
+  let half = 0;     // width of one identical half (the track holds two)
+  let x = 0;
+  let last = performance.now();
+  let running = true;
+
+  function measure() {
+    // track contains two identical halves — wrap on exactly half the scroll width
+    half = track.scrollWidth / 2;
+    if (-x >= half) x = x % half || 0;
+  }
+
+  const imgs = [...track.querySelectorAll('img')];
+  Promise.all(imgs.map((im) => im.complete
+    ? Promise.resolve()
+    : new Promise((r) => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); })
+  )).then(measure);
+  window.addEventListener('resize', measure, { passive: true });
+  measure();
+
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 0.05); // clamp so a tab-switch can't jump it
+    last = now;
+    if (running && half > 0) {
+      x -= SPEED * dt;
+      if (-x >= half) x += half; // seamless wrap
+      track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+    }
+    requestAnimationFrame(frame);
+  }
+  // pause the loop while the strip is off-screen — keeps it smooth, no wasted work
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => { running = e.isIntersecting; if (running) last = performance.now(); });
+  }, { threshold: 0 });
+  io.observe(track);
+
+  requestAnimationFrame(frame);
+})();
+
+// ---------- Lead modal
+(function () {
+  const modal = document.getElementById('lead-modal');
+  if (!modal) return;
+  const card = modal.querySelector('.lead-modal__card');
+  let lastFocus = null;
+  function open() {
+    lastFocus = document.activeElement;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    const first = modal.querySelector('input, select');
+    if (first) setTimeout(() => first.focus(), 60);
+  }
+  function close() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-open-lead]').forEach(el => {
+    el.addEventListener('click', (e) => { e.preventDefault(); open(); });
+  });
+  modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', close));
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) close();
+  });
+  modal.querySelectorAll('.lead-modal__select').forEach(s => {
+    s.addEventListener('change', () => s.classList.toggle('filled', !!s.value));
+  });
+  const form = modal.querySelector('.lead-modal__form');
+  if (form) form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity || form.reportValidity()) { window.location.href = 'obrigado.html'; }
+  });
+})();
+
+// ---------- Manifesto inline video — plays only while the headline is in view
+(() => {
+  const vid = document.querySelector('.manifesto__media-video');
+  if (!vid) return;
+  vid.muted = true;
+  vid.loop = true;
+  vid.playsInline = true;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        vid.play().catch(() => {});
+      } else {
+        vid.pause();
+      }
+    });
+  }, { threshold: 0.15 });
+  io.observe(vid);
+})();
+
+// ---------- CTA final video — loops infinitely, starts once it scrolls into view
+(() => {
+  const vid = document.querySelector('.cta-final__video');
+  if (!vid) return;
+  vid.muted = true;
+  vid.loop = true;
+  vid.playsInline = true;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        vid.play().catch(() => {});
+      } else {
+        vid.pause();
+      }
+    });
+  }, { rootMargin: '1600px 0px 1600px 0px', threshold: 0 });
+  io.observe(vid);
+
+  // Background prefetch: once the page is idle (after first paint and main media),
+  // begin buffering the full-quality clip so it's ready well before the user scrolls
+  // down to the CTA — no scroll-speed dependency, no quality reduction.
+  let prefetched = false;
+  function prefetchCta() {
+    if (prefetched) return; prefetched = true;
+    vid.preload = 'auto';
+    try { vid.load(); } catch (e) {}
+  }
+  function schedulePrefetch() {
+    const ric = window.requestIdleCallback || function (cb) { return setTimeout(cb, 1200); };
+    ric(prefetchCta, { timeout: 2600 });
+  }
+  if (document.readyState === 'complete') schedulePrefetch();
+  else window.addEventListener('load', schedulePrefetch, { once: true });
+})();
+
+// ---------- Spinning-C: sprite-sheet animation, continuous forward loop
+(() => {
+  const cv = document.querySelector('.hero__c-canvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const META = { count: 101, fs: 300, cols: 13 };
+  // Tight content crop within each 200px cell (the source frames have ~30px of dead
+  // margin around the mark) so the C sits flush in the canvas — left-aligned with the
+  // headline and visually larger.
+  const CROP = { x: 46, y: 36, s: 218 };
+  const LOOP_MS = 3300; // duration of one full revolution
+  const img = new Image();
+  img.decoding = 'async';
+  img.onload = () => {
+    const frameMs = LOOP_MS / META.count; // constant time per frame → uniform angular speed
+    // Draw one sprite cell with a given alpha + compositing op (no clear).
+    function blit(k, alpha, op) {
+      const sx = (k % META.cols) * META.fs;
+      const sy = Math.floor(k / META.cols) * META.fs;
+      ctx.globalAlpha = alpha;
+      ctx.globalCompositeOperation = op;
+      ctx.drawImage(img, sx + CROP.x, sy + CROP.y, CROP.s, CROP.s, 0, 0, cv.width, cv.height);
+    }
+    // Render a fractional frame by cross-dissolving the two neighbouring frames
+    // (out = f0*(1-t) + f1*t). Cheap (2 draws/frame) so it renders every refresh
+    // without dropping frames — smooth and jank-free.
+    function render(f) {
+      const i0 = Math.floor(f) % META.count;
+      const i1 = (i0 + 1) % META.count;
+      const t = f - Math.floor(f);
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      blit(i0, 1 - t, 'source-over');
+      blit(i1, t, 'lighter');
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    render(0); // show a frame immediately, even if rAF is throttled
+    // Animate only while the hero is on-screen (pause-aware timing so it resumes
+    // seamlessly) — frees resources so the spin stays smooth and jank-free.
+    let raf = 0, t0 = 0, pausedAt = 0;
+    function draw(now) {
+      render(((now - t0) / frameMs) % META.count);
+      raf = requestAnimationFrame(draw);
+    }
+    function play() {
+      if (raf) return;
+      const now = performance.now();
+      t0 = pausedAt ? t0 + (now - pausedAt) : now;
+      pausedAt = 0;
+      raf = requestAnimationFrame(draw);
+    }
+    function pause() {
+      if (!raf) return;
+      cancelAnimationFrame(raf); raf = 0; pausedAt = performance.now();
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? play() : pause()); }, { rootMargin: '120px' }).observe(cv);
+    } else { play(); }
+  };
+  img.src = 'assets/c-anim-v6.png';
+})();
+
+// ---------- Project case videos — lazy (preload="none") but prefetched ahead of view
+// Large rootMargin starts loading/playing ~1000px before the card is visible, so it's
+// already buffered when you reach it (no first-paint delay) without costing initial load.
+(() => {
+  const vids = document.querySelectorAll('.project__video');
+  if (!vids.length) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); }
+      else { v.pause(); }
+    });
+  }, { rootMargin: '1400px 0px 1400px 0px', threshold: 0 });
+  vids.forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; io.observe(v); });
+
+  // Background warm-up: once the page is idle (after first paint + intro), start buffering
+  // each case clip in sequence so it's ready before the user scrolls to it — no quality loss,
+  // no competition with first paint. Staggered so the heaviest clip doesn't hog the pipe.
+  let warmed = false;
+  function warm() {
+    if (warmed) return; warmed = true;
+    vids.forEach((v, i) => {
+      setTimeout(() => { try { v.preload = 'auto'; v.load(); } catch (e) {} }, i * 900);
+    });
+  }
+  const ric = window.requestIdleCallback || function (cb) { return setTimeout(cb, 1600); };
+  if (document.readyState === 'complete') ric(warm, { timeout: 3500 });
+  else window.addEventListener('load', () => ric(warm, { timeout: 3500 }), { once: true });
+})();
+
+// ---------- Seamless loop for the giant footer logo via two crossfading videos
+(() => {
+  const stack = document.querySelector('.footer__giant-stack');
+  if (!stack) return;
+  const a = stack.querySelector('.footer__giant-img--a');
+  const b = stack.querySelector('.footer__giant-img--b');
+  if (!a || !b) return;
+  [a, b].forEach((v) => { v.muted = true; v.loop = false; v.playsInline = true; });
+
+  // crossfade window — how many seconds before the active video's end we kick the other one off
+  const FADE = 0.45;
+  // minimum delay between swaps so a stutter on one frame can't cause double-fires
+  const MIN_SWAP_MS = 800;
+
+  let activeIsA = true;
+  let lastSwitch = 0;
+
+  let started = false;
+  function startActive() {
+    if (started) return; started = true;
+    a.play().catch(() => {});
+  }
+  // videos use preload="none" — start loading well before the footer is reached
+  const startIO = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { startActive(); startIO.disconnect(); }
+  }, { rootMargin: '1400px' });
+  startIO.observe(stack);
+
+  // Background prefetch: once the page is idle (after first paint and main media), begin
+  // buffering the full-quality logo clip so it's ready before the user reaches the footer —
+  // no scroll-speed dependency, no quality reduction. Both videos share one src, so warming
+  // 'a' populates the HTTP cache that 'b' reuses instantly.
+  let prefetched = false;
+  function prefetchLogo() {
+    if (prefetched) return; prefetched = true;
+    a.preload = 'auto';
+    try { a.load(); } catch (e) {}
+  }
+  function schedulePrefetch() {
+    const ric = window.requestIdleCallback || function (cb) { return setTimeout(cb, 1400); };
+    ric(prefetchLogo, { timeout: 3000 });
+  }
+  if (document.readyState === 'complete') schedulePrefetch();
+  else window.addEventListener('load', schedulePrefetch, { once: true });
+
+  function loop() {
+    const cur = activeIsA ? a : b;
+    const other = activeIsA ? b : a;
+    const d = cur.duration;
+    if (isFinite(d) && d > 0 && !cur.paused) {
+      if (cur.currentTime >= d - FADE && performance.now() - lastSwitch > MIN_SWAP_MS) {
+        lastSwitch = performance.now();
+        try { other.currentTime = 0; } catch {}
+        other.play().catch(() => {});
+        activeIsA = !activeIsA;
+        stack.classList.toggle('is-b', !activeIsA);
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+// ---------- Cinematic section transitions (GSAP ScrollTrigger) ----------
+// Replaces the simple CSS reveals on the home sections with depth-styled (3D tilt,
+// dolly, defocus) entrances. Every tween ends at the element's natural position —
+// layout is untouched. Falls back to the original CSS reveals if GSAP fails to load.
+// Header, footer, the spinning-C loop and the footer wordmark are NOT touched.
+(() => {
+  if (!(window.gsap && window.ScrollTrigger)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Take ownership: strip the CSS-reveal classes (kills their opacity/transition
+  // baseline without touching the elements' own hover transitions).
+  const RC = ['reveal', 'reveal-x', 'reveal-card', 'reveal-rise', 'reveal-pop',
+    'reveal--delay-1', 'reveal--delay-2', 'reveal--delay-3', 'reveal-rise--d1', 'reveal-rise--d2', 'in'];
+  const own = (sel) => {
+    const els = Array.from(document.querySelectorAll(sel));
+    els.forEach((el) => el.classList.remove(...RC));
+    return els;
+  };
+
+  const EASE = 'expo.out';
+  const rise = { y: 70, opacity: 0, rotationX: 22, transformOrigin: '50% 100%', transformPerspective: 900, filter: 'blur(8px)' };
+  const riseTo = { y: 0, opacity: 1, rotationX: 0, filter: 'blur(0px)' };
+
+  // HERO — timed to the loading screen: plays only after the intro lifts (intro-lock removed)
+  const heroTl = gsap.timeline({ paused: true, defaults: { ease: EASE } });
+  const sub = own('.hero__subline'), ctas = own('.hero__ctas');
+  if (sub.length) heroTl.fromTo(sub, { y: 54, opacity: 0, rotationX: 26, transformOrigin: '50% 100%', transformPerspective: 900, filter: 'blur(10px)' }, { ...riseTo, duration: 1.3 }, 0.1);
+  if (ctas.length) heroTl.fromTo(ctas, { y: 42, opacity: 0, scale: 0.92, transformPerspective: 700 }, { y: 0, opacity: 1, scale: 1, duration: 1.1, clearProps: 'transform' }, 0.45);
+  const htmlEl = document.documentElement;
+  const playHero = () => { ScrollTrigger.refresh(); heroTl.play(); };
+  if (htmlEl.classList.contains('intro-lock')) {
+    const mo = new MutationObserver(() => {
+      if (!htmlEl.classList.contains('intro-lock')) { mo.disconnect(); playHero(); }
+    });
+    mo.observe(htmlEl, { attributes: true, attributeFilter: ['class'] });
+  } else { playHero(); }
+
+  const section = (trigger, build, start) => {
+    const tl = gsap.timeline({
+      defaults: { ease: EASE },
+      scrollTrigger: { trigger, start: start || 'top 75%', toggleActions: 'play none none reverse' }
+    });
+    build(tl);
+  };
+
+  // BRANDS STRIP — soft dolly-in
+  const strip = own('.brands-strip');
+  if (strip.length) section(strip[0], (tl) => {
+    tl.fromTo(strip, { opacity: 0, y: 34, scale: 0.985 }, { opacity: 1, y: 0, scale: 1, duration: 1.1 });
+  }, 'top 88%');
+
+  // MANIFESTO (Sobre) — inline clip pops from depth, copy rises in 3D
+  const mMedia = own('.manifesto__media');
+  const mItems = ['.manifesto__caption', '.manifesto__lead', '.manifesto__body', '.manifesto__cta'].flatMap(own);
+  const manifesto = document.querySelector('.manifesto');
+  if (manifesto) section(manifesto, (tl) => {
+    if (mMedia.length) tl.fromTo(mMedia, { scale: 0.5, opacity: 0, rotationY: 38, transformPerspective: 800, filter: 'blur(14px)' }, { scale: 1, opacity: 1, rotationY: 0, filter: 'blur(0px)', duration: 1.4 }, 0);
+    if (mItems.length) tl.fromTo(mItems, rise, { ...riseTo, duration: 1.15, stagger: 0.12, clearProps: 'transform' }, 0.15);
+  });
+
+  // SERVICES — rows cascade up from a tilted plane (heading keeps its letter animation)
+  const svcLabel = own('.services .section-label'), svcRows = own('.services .service');
+  const services = document.querySelector('.services');
+  if (services) section(services, (tl) => {
+    if (svcLabel.length) tl.fromTo(svcLabel, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9 }, 0);
+    if (svcRows.length) tl.fromTo(svcRows,
+      { y: 84, opacity: 0, rotationX: 18, transformOrigin: '50% 0%', transformPerspective: 1000, filter: 'blur(6px)' },
+      { y: 0, opacity: 1, rotationX: 0, filter: 'blur(0px)', duration: 1.15, stagger: 0.09, clearProps: 'transform' }, 0.1);
+  }, 'top 70%');
+
+  // PROJECTS — cards rise from depth with a perspective tilt and rack-focus
+  const pLabel = own('.projects .section-label'), pCta = own('.projects__cta'), cards = own('.projects .project');
+  const projects = document.querySelector('.projects');
+  if (projects) section(projects, (tl) => {
+    if (pLabel.length) tl.fromTo(pLabel, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9 }, 0);
+    if (pCta.length) tl.fromTo(pCta, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, clearProps: 'transform' }, 0.15);
+    if (cards.length) tl.fromTo(cards,
+      { y: 130, opacity: 0, scale: 0.9, rotationX: 16, transformOrigin: '50% 100%', transformPerspective: 1100, filter: 'blur(12px)' },
+      { y: 0, opacity: 1, scale: 1, rotationX: 0, filter: 'blur(0px)', duration: 1.45, stagger: 0.16 }, 0.1);
+  }, 'top 72%');
+
+  // FINAL CTA — media unmasks (cinematic crop-reveal), copy rises
+  const fMedia = own('.cta-final__media');
+  const fItems = ['.cta-final__kicker', '.cta-final__lead', '.cta-final__cta'].flatMap(own);
+  const ctaFinal = document.querySelector('.cta-final');
+  if (ctaFinal) section(ctaFinal, (tl) => {
+    if (fMedia.length) tl.fromTo(fMedia,
+      { clipPath: 'inset(16% 10% 16% 10%)', scale: 0.96, opacity: 0.35, filter: 'blur(6px)' },
+      { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, opacity: 1, filter: 'blur(0px)', duration: 1.5 }, 0);
+    if (fItems.length) tl.fromTo(fItems, { ...rise, y: 56 }, { ...riseTo, duration: 1.1, stagger: 0.12, clearProps: 'transform' }, 0.2);
+  });
+
+  // Keep trigger positions accurate once all media/fonts settle.
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+})();
+
+applyTweaks(TWEAKS_DEFAULTS);
+</script>
+
+<!-- Tweaks panel React component -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" data-presets="react">
+const { useEffect } = React;
+function App() {
+  const [t, setTweak] = useTweaks(window.TWEAKS_DEFAULTS || TWEAKS_DEFAULTS);
+  useEffect(() => { applyTweaks(t); }, [t.accent, t.bg]);
+  return (
+    <TweaksPanel>
+      <TweakSection label="Cor de destaque" />
+      <TweakColor
+        label="Accent" value={t.accent}
+        options={["#8a857a", "#c9c3b5", "#efeae0", "#ff5b22", "#d9ff00"]}
+        onChange={(v) => setTweak('accent', v)}
+      />
+      <TweakSection label="Fundo" />
+      <TweakColor
+        label="Background" value={t.bg}
+        options={["#000000", "#0a0a0a", "#101410", "#efeae0"]}
+        onChange={(v) => setTweak('bg', v)}
+      />
+    </TweaksPanel>
+  );
+}
+window.TWEAKS_DEFAULTS = TWEAKS_DEFAULTS;
+ReactDOM.createRoot(document.getElementById('tweaks-root')).render(<App />);
+</script>
+
+<script src="assets/footer-logo-dots.js"></script>
+<script src="nav-transition.js"></script>
+<script src="nav-mobile.js" defer></script>
+<script>
+(async () => {
+  // Prepend so page-supplied @page / break rules (deck-stage's margin:0,
+  // author CSS) keep source-order precedence over the baseline.
+  const baseCss = document.createElement('style');
+  baseCss.textContent = "@media print {\n  @page { margin: 0.5cm; }\n  html, body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }\n  section, article, figure, table { break-inside: avoid; }\n  *, *::before, *::after {\n    animation-delay: -99s !important; animation-duration: .001s !important;\n    animation-iteration-count: 1 !important; animation-fill-mode: both !important;\n    animation-play-state: running !important; transition-duration: 0s !important;\n  }\n}";
+  document.head.prepend(baseCss);
+  if (document.readyState === 'loading') {
+    await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+  }
+  let ds = document.querySelector('deck-stage');
+  // whenDefined never resolves when nothing registers the element, so only
+  // await it when a <deck-stage> tag exists (and race a timeout regardless).
+  if (ds && !customElements.get('deck-stage')) {
+    try {
+      await Promise.race([
+        customElements.whenDefined('deck-stage'),
+        new Promise((r) => setTimeout(r, 3000)),
+      ]);
+    } catch (e) {}
+    ds = document.querySelector('deck-stage');
+  }
+  // dc-runtime assigns window.DCLogic at init and mounts into #dc-root on
+  // DOMContentLoaded; settle on that subtree so React has rendered before
+  // print(). Non-DC pages fall through to weighing body.
+  const isDc = !ds && 'DCLogic' in window;
+  const settleRoot = ds || (isDc ? document.getElementById('dc-root') : null) || document.body;
+  if (settleRoot) {
+    // Weigh only content children — skip script/style/template so inline
+    // Babel/CSS doesn't register as stable "content" before the framework
+    // has mounted anything.
+    const MEDIA = 'img,svg,canvas,video,picture,iframe,embed,object';
+    const weigh = () => {
+      let text = 0, media = 0;
+      for (const c of settleRoot.children) {
+        const t = c.tagName;
+        if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+        text += (c.textContent || '').trim().length;
+        media += c.querySelectorAll(MEDIA).length + (c.matches(MEDIA) ? 1 : 0);
+      }
+      return text + media * 100;
+    };
+    // "Non-zero and stable" alone is not sufficient to mean rendered: generic
+    // body can carry a static shell while async main content is pending, and
+    // #dc-root can carry the root DC's static text while child refs are still
+    // .sc-placeholder boxes. Gate generic on readyState 'complete', and never
+    // accept stability while a dc-runtime placeholder is present.
+    const isGeneric = settleRoot === document.body;
+    const deadline = Date.now() + 15000;
+    let last = -1, stable = 0;
+    while (Date.now() < deadline) {
+      const n = weigh();
+      const ready =
+        (!isGeneric || document.readyState === 'complete') &&
+        !settleRoot.querySelector('.sc-placeholder');
+      if (n > 0 && n === last && ready) { if (++stable >= 2) break; } else { stable = 0; }
+      last = n;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+  try { await document.fonts.ready; } catch (e) {}
+  // Jump every animation to its end state so print() never captures a slide
+  // mid-entrance. Ordering matters: the 0s-transition style must be live
+  // BEFORE data-deck-active is set so attribute-keyed transitions don't
+  // start a (now-0s) run from the pre-active base.
+  const st = document.createElement('style');
+  st.textContent = '*,*::before,*::after{animation-delay:-99s !important;animation-duration:.001s !important;animation-iteration-count:1 !important;animation-fill-mode:both !important;animation-play-state:running !important;transition-duration:0s !important}';
+  document.head.appendChild(st);
+  for (const d of document.querySelectorAll('deck-stage')) {
+    for (const c of d.children) {
+      const t = c.tagName;
+      if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+      c.setAttribute('data-deck-active', '');
+    }
+  }
+  try {
+    const sweep = () => {
+      for (const a of document.getAnimations()) {
+        try { a.finish(); } catch (e) {
+          try { a.currentTime = (a.effect && a.effect.getComputedTiming().duration) || 0; a.pause(); } catch (e2) {}
+        }
+      }
+    };
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+  } catch (e) {}
+  setTimeout(() => { try { window.print(); } catch (e) {} }, 200);
+})();
+</script>
+</body>
+</html>
