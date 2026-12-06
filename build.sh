@@ -12,6 +12,7 @@ for f in *.html *.css *.js *.ico *.txt *.xml; do
   cp "$f" dist/
 done
 cp -R assets dist/assets
-cp -R uploads/mse dist/uploads/mse
+[ -d uploads/mse ] && cp -R uploads/mse dist/uploads/mse
+find dist -name .DS_Store -delete
 touch dist/.nojekyll
 echo "dist/: $(find dist -type f | wc -l | tr -d ' ') arquivos"
