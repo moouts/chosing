@@ -17,24 +17,10 @@
 .page-light body { background: #ffffff; }
 
 /* ---------- NAV re-contrast (light page) ---------- */
-.page-light .nav.nav--blend { mix-blend-mode: normal; }
 /* white wordmark → black on light bg */
-.page-light .nav__logo img { filter: brightness(0); }
-.page-light .nav__links a,
-.page-light .nav__links a:hover { color: #0a0a0a; }
-.page-light .nav__links a:hover { opacity: .55; }
 
-.page-light .nav__lang-btn { color: #6b6b6b; }
-.page-light .nav__lang-current { color: #6b6b6b; }
-.page-light .nav__lang-btn:hover { border-color: #0a0a0a; color: #0a0a0a; }
-.page-light .nav__lang-btn:hover .nav__lang-current { color: #0a0a0a; }
-.page-light .nav__lang-btn[aria-expanded="true"] { background: #0a0a0a; border-color: #0a0a0a; color: #ffffff; }
-.page-light .nav__lang-btn[aria-expanded="true"] .nav__lang-current { color: #ffffff; }
 
 /* scrolled CTA pill: invert to dark-on-light */
-.page-light .nav-aux .nav__cta { mix-blend-mode: normal; }
-.page-light .nav__cta { background: #0a0a0a; color: #ffffff; }
-.page-light .nav__cta:hover { background: #2a2a2a; color: #ffffff; }
 
 /* ---------- FOOTER re-contrasted to flat white (same as page) ---------- */
 .page-light .footer {
@@ -445,17 +431,6 @@
 /* ----- (CTA subtext defined in the CTA band block above) ----- */
 
 /* ----- Language dropdown: solid black, no shadow ----- */
-.page-light .nav__lang-menu {
-  background: #000000;
-  box-shadow: none;
-  border: 1px solid rgba(255,255,255,0.1);
-}
-.page-light .nav__lang-head { color: #ffffff; }
-.page-light .nav__lang-menu button { color: #ffffff; }
-.page-light .nav__lang-menu button:hover,
-.page-light .nav__lang-menu button[aria-selected="true"]:hover {
-  background: rgba(255,255,255,0.1); color: #ffffff;
-}
 
 @media (max-width: 900px) {
   .about-statement { grid-template-columns: 1fr; }

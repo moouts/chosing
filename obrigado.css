@@ -12,7 +12,6 @@
 .reveal--delay-2 { transition-delay: .16s; }
 
 /* Remover o dropshadow preto do dropdown de idiomas */
-.nav__lang-menu { box-shadow: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
@@ -108,9 +107,6 @@
 .ty__back:hover { background: #ffffff; color: #000000; border-color: #ffffff; }
 
 /* Header (nav) em branco sólido sobre o vídeo — sem mix-blend, máximo contraste */
-.nav.nav--blend { mix-blend-mode: normal; }
-.nav__links a, .nav__links a:hover { color: #ffffff; }
-.nav__lang-btn, .nav__lang-current { color: #ffffff; }
 
 @media (max-width: 720px) {
   .ty__bottom { flex-direction: column; align-items: stretch; }
