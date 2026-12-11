@@ -196,3 +196,17 @@
 .ob__cap{margin:16px 0 0;font:500 12px/1.2 var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
 @media (max-width:1100px){.ob__ctrl{flex-wrap:wrap}.ob__range{flex-basis:100%;margin:0}}
 @media (max-width:767px){.ob__stage{height:min(108vw,520px)}.ob__steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}.ob__step{justify-content:flex-start;padding:0 12px}.ob__play{flex:1;justify-content:center;margin-left:0}}
+
+/* ---------- Contato: headline sobre o card cinza do Meeting (Para companhias / Órgãos públicos) ---------- */
+.ab-cta--card{margin-top:0}
+.ab-cta--card .ab-cta__r{grid-column:7/span 6;display:flex;flex-direction:column;gap:clamp(32px,3.4vw,56px)}
+.ab-cta--card .ab-cta__r .ab-h2{margin:0;max-width:15ch}
+.ab-cta--card .ab-cta__p{padding:clamp(28px,2.8vw,44px);border-top:0;background:#E6E6E4}
+.ab-cta--card .ab-tag{border-color:#C8C8C6}
+@media (max-width:1100px){.ab-cta--card .ab-cta__r{grid-column:7/-1}}
+@media (max-width:767px){.ab-cta--card .ab-cta__r{grid-column:1/-1;gap:24px}.ab-cta--card .ab-cta__p{padding:24px 20px}}
+
+/* ---------- Como trabalhamos: quadradinhos pretos no lugar dos números, sem o fio final ---------- */
+.ab-rows.st-rows{border-bottom:0}
+.st-rows .ab-rows__n{font-size:0;line-height:0;padding-top:clamp(12px,1.1vw,18px)}
+.st-rows .ab-rows__n::before{content:"";display:block;width:10px;height:10px;background:var(--fg)}
