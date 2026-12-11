@@ -705,3 +705,20 @@ html .b-gen__btn .b-gen__ar{transition:transform .25s}
   clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
 .b-hero--light .b-hero__ctas :is(.btn-pill,.tlink):not(#_):not(#__):not(#___)::after,
 .b-hero--light .b-hero__ctas :is(.btn-pill,.tlink):not(#_):not(#__):not(#___)::before{content:none}
+/* hero claro (Para companhias / Para órgãos): cores e contorno originais, com o chanfro atual.
+   O fundo do link é o fio de 1px (preto); o ::before, recuado 1px e com o chanfro compensado, pinta o miolo.
+   "Agendar reunião": miolo preto e texto claro; no hover, miolo branco e texto preto.
+   "Ver projetos": miolo branco (fundo do hero) e texto preto; no hover, miolo preto e texto claro. Troca seca, sem transição. */
+.b-hero--light .b-hero__ctas :is(.btn-pill,.tlink):not(#_):not(#__):not(#___):not(#____){
+  --ln:#000;--in:#000;--tx:#F5F5F3;background:var(--ln);color:var(--tx);box-shadow:none;transition:none}
+.b-hero--light .b-hero__ctas .tlink:not(#_):not(#__):not(#___):not(#____){--in:#fff;--tx:#000}
+.b-hero--light .b-hero__ctas :is(.btn-pill,.tlink):not(#_):not(#__):not(#___):not(#____)::before{
+  content:"";display:block;position:absolute;inset:1px;z-index:-1;width:auto;height:auto;margin:0;left:1px;top:1px;
+  background:var(--in);-webkit-mask:none;mask:none;animation:none;transform:none;
+  clip-path:polygon(0 0,calc(100% - var(--cut) + .41px) 0,100% calc(var(--cut) - .41px),100% calc(100% - var(--cut) + .41px),calc(100% - var(--cut) + .41px) 100%,0 100%)}
+@media (hover:hover){
+  .b-hero--light .b-hero__ctas .btn-pill:not(#_):not(#__):not(#___):not(#____):hover{--in:#fff;--tx:#000;background:var(--ln);color:var(--tx)}
+  .b-hero--light .b-hero__ctas .tlink:not(#_):not(#__):not(#___):not(#____):hover{--in:#000;--tx:#F5F5F3;background:var(--ln);color:var(--tx)}}
+.b-hero--light .b-hero__ctas .btn-pill:not(#_):not(#__):not(#___):not(#____):active{--in:#fff;--tx:#000;background:var(--ln);color:var(--tx)}
+.b-hero--light .b-hero__ctas .tlink:not(#_):not(#__):not(#___):not(#____):active{--in:#000;--tx:#F5F5F3;background:var(--ln);color:var(--tx)}
+.b-hero--light .b-hero__ctas :is(.btn-pill,.tlink):not(#_):not(#__):not(#___):not(#____):focus-visible{background:var(--ln);color:var(--tx);outline:2px solid #000;outline-offset:3px}
