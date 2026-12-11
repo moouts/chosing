@@ -606,3 +606,22 @@ html .b-gen__btn .b-gen__ar{transition:transform .25s}
 .b-acc__more{color:#000;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;transition:opacity .2s ease}
 @media (hover:hover){.b-acc__more:hover{opacity:.6}}
 .b-acc__more:focus-visible{outline:1px solid #000;outline-offset:3px}
+
+/* ---------- Botões retangulares com cantos direitos chanfrados (mesma linguagem dos cards cortados) ----------
+   O chanfro é um clip-path; nos botões com contorno, o fio da diagonal é desenhado por dois gradientes nos cantos,
+   na cor do contorno (--cut-ln). Quando o botão está preenchido, o fio some sobre o preenchimento. */
+:is(.btn-pill,.b-hero__ctas .tlink,.ab-btn,.pj-btn,.b-gen__btn,.pq__btn):not(#_):not(#__){
+  --cut:10px;
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%);
+  border-radius:0;
+  background-image:linear-gradient(to bottom left,transparent 50%,var(--cut-ln,transparent) 50%,var(--cut-ln,transparent) calc(50% + 1.4px),transparent calc(50% + 1.4px)),linear-gradient(to top left,transparent 50%,var(--cut-ln,transparent) 50%,var(--cut-ln,transparent) calc(50% + 1.4px),transparent calc(50% + 1.4px));
+  background-size:var(--cut) var(--cut);background-position:right top,right bottom;background-repeat:no-repeat}
+.b-hero__ctas .tlink:not(#_){--cut-ln:var(--fg)}
+.b-hero--light .b-hero__ctas .tlink:not(#_){--cut-ln:var(--preto)}
+:is(.b-gen__btn,.pq__btn):not(#_){--cut-ln:#fff}
+.btn-pill--fill:not(#_){--cut-ln:var(--papel)}
+.b-hero--light .b-hero__ctas .btn-pill--fill:not(#_){--cut-ln:var(--preto)}
+:is(.ab-btn,.pj-btn):not(#_){--cut-ln:var(--fg)}
+/* CTA do header: o chanfro entra na própria revelação (polígono de 6 pontos, de 0 à largura toda) */
+.nav-aux .nav__cta:not(#_){--cut:8px;clip-path:polygon(0 0,0 0,0 0,0 100%,0 100%,0 100%)}
+.nav.scrolled~.nav-aux .nav__cta:not(#_){clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}

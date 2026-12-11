@@ -151,12 +151,14 @@
 .st-uhead{align-items:end}
 .st-uhead .ab-h2{grid-column:1/span 9}
 .st-car__nav{grid-column:10/-1;justify-self:end;align-self:end;display:flex}
-.st-car__btn{width:56px;height:56px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg);cursor:pointer}
-.st-car__btn+.st-car__btn{margin-left:-1px}
+.st-car__nav{gap:4px}
+.st-car__btn{--c:14px;width:56px;height:56px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:var(--fg);color:var(--papel);cursor:pointer;transition:background-color .2s ease}
+.st-car__btn[data-car-prev]{clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
+.st-car__btn[data-car-next]{clip-path:polygon(var(--c) 0,100% 0,100% 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
 .st-car__btn svg{width:18px;height:18px}
-@media (hover:hover){.st-car__btn:hover{background:var(--fg);color:var(--papel)}}
-.st-car__btn:active{background:var(--fg);color:var(--papel)}
-.st-car__btn:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+@media (hover:hover){.st-car__btn:hover{background:#3A3A3A}}
+.st-car__btn:active{background:#3A3A3A}
+.st-car__btn:focus-visible{outline:0;background:#5C5C5C;box-shadow:inset 0 0 0 2px var(--papel)}
 .st-car{margin-top:clamp(48px,5vw,88px);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .st-uses--car{display:flex;gap:16px;margin:0;will-change:transform}
 .st-uses--car .st-use{flex:0 0 calc((100% - 32px) / 3);box-sizing:border-box;min-height:clamp(300px,24vw,380px);padding:clamp(24px,2.4vw,36px);background:#E6E6E4;gap:12px}
