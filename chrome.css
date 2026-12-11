@@ -373,9 +373,10 @@ html body footer.ft .ft__addr:not(#_){font-size:18px}
 /* ===== LEAD MODAL = "Vamos construir juntos" (#contato) layout: black page, content left, CTA video right (16px inset, 40.5vw) ===== */
 .lead-modal .lead-modal__card{background:#000;color:#fff}
 @media (min-width:901px){
-.lead-modal .lead-modal__card{grid-template-columns:minmax(0,1fr) 40.5vw;padding:16px 16px 16px 0}
-.lead-modal .lead-modal__media{order:2;background:#000}
-.lead-modal .lead-modal__body{order:1;padding-left:80px;padding-right:clamp(32px,4vw,72px)}
+.lead-modal .lead-modal__card{grid-template-columns:50vw minmax(0,1fr);padding:16px 0 16px 16px}
+.lead-modal .lead-modal__media{order:1;background:#000}
+.lead-modal .lead-modal__body{order:2;padding-left:clamp(40px,5vw,96px);padding-right:clamp(40px,5vw,96px)}
+.lead-modal .lead-modal__video{object-position:100% 50%}
 .lead-modal .lead-modal__close{top:32px;right:32px}
 }
 .lead-modal .lead-modal__title{font:400 min(clamp(32px,4vw,68px),6.4svh)/1.02 var(--f);letter-spacing:-.03em;color:#fff}
@@ -413,7 +414,7 @@ html body footer.ft .ft__addr:not(#_){font-size:18px}
 .lead-modal .lead-done__btn--fill:hover{background:transparent;color:#fff}
 .lead-modal .lead-done__ig{color:#fff}
 /* lead modal title on one line: content column wider than the old 660px cap, title never wraps */
-@media (min-width:901px){.lead-modal .lead-modal__in,.lead-modal .lead-done,.lead-modal .lead-modal__foot{max-width:none}.lead-modal .lead-modal__title{white-space:nowrap;font-size:min(clamp(32px,4vw,68px),6.4svh,3.3vw)}}
+@media (min-width:901px){.lead-modal .lead-modal__in,.lead-modal .lead-done,.lead-modal .lead-modal__foot{max-width:none}.lead-modal .lead-modal__title{white-space:nowrap;font-size:min(clamp(32px,4vw,68px),6.4svh,3vw)}}
 /* lead modal footer bar: same side margin as the header (28px), spanning the form column */
 @media (min-width:901px){.lead-modal .lead-modal__foot{max-width:none;width:auto;align-self:stretch;margin-left:calc(var(--hdr-pl,28px) - 80px);margin-right:calc(var(--hdr-pl,28px) - clamp(32px,4vw,72px))}}
 /* lead modal close = menu (3-line) button size: 40×40, 18px X */
