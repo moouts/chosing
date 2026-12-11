@@ -19,6 +19,7 @@
   var SCENES = {
     empresas: {
       lot: [-15, -9, 15, 6], street: [6.2, 9.4], cx: 0,
+      cam: [null, null, [34, 20, 58, 8.5, .45], [40, 18, 60, 8.5, .45]],
       boxes: [
         B(-11, -3, -4, 3.5, 0, 3, 2, 1, 0),            /* pódio da torre */
         B(-10, -2, -5, 2.5, 3, 16, 10, 1, .1, { col: 2.5 }),   /* torre */
@@ -29,9 +30,9 @@
         B(8, -5.5, 13.5, .5, 0, 2.6, 2, 1, .25),         /* baixo à direita */
         B(9.5, -3.6, 12, -1.4, 2.6, 3.8, 1, 0, .7, { lm: .8 }),
         /* cidade ao fundo (só na operação) */
-        B(-14, -14, -10, -10, 0, 11, 8, 1, 0, { bg: 1, lm: .55 }), B(-8, -15, -3, -11, 0, 8, 6, 1, 0, { bg: 1, lm: .55 }),
-        B(-1, -16, 3, -12, 0, 13, 9, 1, 0, { bg: 1, lm: .55 }), B(5, -15, 9, -11, 0, 9, 6, 1, 0, { bg: 1, lm: .55 }),
-        B(11, -14, 15, -10, 0, 12, 8, 1, 0, { bg: 1, lm: .55 })
+        B(-14, -14, -10, -10, 0, 11, 8, 1, 0, { bg: 1, lm: .3 }), B(-8, -15, -3, -11, 0, 8, 6, 1, 0, { bg: 1, lm: .3 }),
+        B(-1, -16, 3, -12, 0, 13, 9, 1, 0, { bg: 1, lm: .3 }), B(5, -15, 9, -11, 0, 9, 6, 1, 0, { bg: 1, lm: .3 }),
+        B(11, -14, 15, -10, 0, 12, 8, 1, 0, { bg: 1, lm: .3 })
       ],
       lines: function (L, s) { /* antena da torre */ L(-7.5, 17.4, .25, -7.5, 20.5, .25); },
       crane: [-13.5, 0, 19, 4.5],
@@ -52,13 +53,13 @@
         B(6.5, -6, 7.5, -5, 13.6, 14, 1, 0, .7, { lm: .9 }),
         B(9, .5, 13.5, 5, 0, 2.2, 2, 1, .3),                               /* anexo */
         B(10.3, 1.8, 12.2, 3.7, 2.2, 3, 1, 0, .7, { lm: .8 }),
-        B(-15, -16, -10, -12, 0, 10, 7, 1, 0, { bg: 1, lm: .55 }), B(-8, -17, -3, -13, 0, 12, 8, 1, 0, { bg: 1, lm: .55 }),
-        B(-1, -17, 3, -13, 0, 9, 6, 1, 0, { bg: 1, lm: .55 }), B(11, -15, 15, -11, 0, 13, 9, 1, 0, { bg: 1, lm: .55 })
+        B(-15, -16, -10, -12, 0, 10, 7, 1, 0, { bg: 1, lm: .3 }), B(-8, -17, -3, -13, 0, 12, 8, 1, 0, { bg: 1, lm: .3 }),
+        B(-1, -17, 3, -13, 0, 9, 6, 1, 0, { bg: 1, lm: .3 }), B(11, -15, 15, -11, 0, 13, 9, 1, 0, { bg: 1, lm: .3 })
       ],
       cols: { x0: -5.9, x1: -.1, n: 8, z: 3.6, h: 4.2, w: .42 },
       lines: function (L, s) { L(7, 14, -5.5, 7, 16.5, -5.5); /* mastro */ L(-13, 0, 5.4, -13, 6, 5.4); },
       fountain: [-11.5, 3.2, 1.6],
-      crane: [12.5, -7.5, 16, -4.5],
+      crane: [12.5, -7.5, 13.5, -4.5],
       trees: [[-14, 5.8], [-9, 6.4], [2.5, 6.4], [6.5, 6.4], [13.5, 6.4]]
     }
   };
@@ -66,7 +67,7 @@
   (function () { var c = SCENES.governo.cols; for (var i = 0; i < c.n; i++) { var x = lerp(c.x0, c.x1, i / (c.n - 1)); SCENES.governo.boxes.push(B(x - c.w / 2, c.z - c.w / 2, x + c.w / 2, c.z + c.w / 2, .35, c.h, 1, 0, .4 + i * .015, { col: 0 })); } })();
 
   /* câmera por etapa: yaw, pitch, distância, alvo y */
-  var CAM = [[-8, 84, 40, 0], [32, 30, 41, 2], [38, 24, 43, 5.5], [44, 22, 44, 5.5]];
+  var CAM = [[-8, 84, 40, 0, .5], [32, 30, 42, 1.5, .48], [36, 22, 46, 6, .4], [42, 20, 47, 6, .4]];
 
   function Obra(fig) {
     var sc = SCENES[fig.getAttribute('data-obra')] || SCENES.empresas;
@@ -88,20 +89,21 @@
       draw();
     }
 
+    function cam(i) { return (sc.cam && sc.cam[i]) || CAM[i]; }
     function camera(t) {
-      var s = Math.min(NST - 1, Math.floor(t / STEP)), p = (t - s * STEP) / STEP, a = CAM[Math.max(0, s - 1)], b = CAM[s];
+      var s = Math.min(NST - 1, Math.floor(t / STEP)), p = (t - s * STEP) / STEP, a = cam(Math.max(0, s - 1)), b = cam(s);
       var k = s === 0 ? 1 : ease(p / .4);
-      var yaw = lerp(a[0], b[0], k), pit = lerp(a[1], b[1], k), dist = lerp(a[2], b[2], k), ty = lerp(a[3], b[3], k);
+      var yaw = lerp(a[0], b[0], k), pit = lerp(a[1], b[1], k), dist = lerp(a[2], b[2], k), ty = lerp(a[3], b[3], k); var cyk = lerp(a[4], b[4], k);
       if (s === 3) yaw += 14 * ease(p);
       if (t > NST * STEP) yaw += 14;
-      var asp = gw / Math.max(1, gh); dist *= Math.max(1, 2.15 / asp);
+      var asp = gw / Math.max(1, gh); dist *= Math.max(1, 1.2 / asp);
       yaw *= Math.PI / 180; pit *= Math.PI / 180;
       var tx = sc.cx, tz = -1;
       C[0] = tx + dist * Math.cos(pit) * Math.sin(yaw); C[1] = ty + dist * Math.sin(pit); C[2] = tz + dist * Math.cos(pit) * Math.cos(yaw);
       F[0] = tx - C[0]; F[1] = ty - C[1]; F[2] = tz - C[2]; var l = Math.hypot(F[0], F[1], F[2]); F[0] /= l; F[1] /= l; F[2] /= l;
       R[0] = -F[2]; R[1] = 0; R[2] = F[0]; l = Math.hypot(R[0], R[2]); R[0] /= l; R[2] /= l;
       U[0] = R[1] * F[2] - R[2] * F[1]; U[1] = R[2] * F[0] - R[0] * F[2]; U[2] = R[0] * F[1] - R[1] * F[0];
-      f = gh * 1.75; ccx = gw / 2; ccy = gh * .54;
+      f = gh * 1.75; ccx = gw / 2; ccy = gh * cyk;
     }
 
     /* escreve um ponto no z-buffer; bias > 0 deixa linhas passarem por cima de faces coplanares */
@@ -205,7 +207,7 @@
       sc.boxes.forEach(function (bx, bi) {
         if (bx.bg) {
           if (city <= 0) return;
-          drawSolid(bx, bi, bx.y1, city * .9, 0, 0);
+          drawSolid(bx, bi, bx.y1, city, 0, 0);
           return;
         }
         var bpz = clamp((sp - bx.t0 * .75) / .45, 0, 1); if (bpz <= 0) return;
@@ -243,7 +245,7 @@
         face(bx.x0, bx.y0, bx.z0, 0, 0, dz, 0, h, 0, -1, 0, 0, side(.28 * lm, dz, bi * 4 + 4));         /* esquerda */
         var top = hTop, tl = .5 * lm;
         face(bx.x0, top, bx.z1, dx, 0, 0, 0, 0, -dz, 0, 1, 0, function () { return tl; });
-        var eL = .9 * m; rect(bx.x0, bx.z0, bx.x1, bx.z1, top, eL);
+        var eL = .9 * m * (bx.bg ? .45 : 1); rect(bx.x0, bx.z0, bx.x1, bx.z1, top, eL);
         line(bx.x0, bx.y0, bx.z1, bx.x0, top, bx.z1, eL); line(bx.x1, bx.y0, bx.z1, bx.x1, top, bx.z1, eL);
         line(bx.x1, bx.y0, bx.z0, bx.x1, top, bx.z0, eL); line(bx.x0, bx.y0, bx.z0, bx.x0, top, bx.z0, eL);
       }
