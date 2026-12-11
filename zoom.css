@@ -1,0 +1,75 @@
+/* CHOSING© — home: "Geração + O que criamos" em uma única jornada de scroll.
+   Palco fixo (sticky 100svh) com fotos do time encaixadas umas nas outras: o scroll afasta a câmera
+   (do detalhe da camiseta ao time em evento), a última foto encolhe até virar um quadro entre as palavras
+   "O que ⬚ criamos" e se dissolve num campo de pontos enquanto os 8 serviços sobem por cima.
+   Textos rolam normalmente sobre o palco; HUD com escala + régua embaixo e trilho de progresso à direita. */
+.zj{position:relative;background:#000;color:#fff;--pad-x:20px;isolation:isolate}
+@media (min-width:768px){.zj{--pad-x:80px}}
+@media (min-width:1921px){.zj{--pad-x:calc((100vw - 1920px) / 2 + 80px)}}
+
+/* palco */
+.zj__track{position:absolute;inset:0;z-index:0;pointer-events:none}
+.zj__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.zj__world{position:absolute;inset:0}
+.zj__l{position:absolute;inset:0;margin:0;transform-origin:50% 50%;will-change:transform;backface-visibility:hidden;--inv:1;outline:calc(var(--inv) * 1px) solid rgba(255,255,255,.6);outline-offset:0;background:#111}
+.zj__l img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15)}
+.zj__l[data-i="0"]{z-index:4}.zj__l[data-i="1"]{z-index:3}.zj__l[data-i="2"]{z-index:2}.zj__l[data-i="3"]{z-index:1}
+.zj__cap{position:absolute;left:0;top:0;display:flex;gap:10px;align-items:center;padding:7px 10px;background:#000;color:#fff;font:400 12px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;transform:scale(var(--inv));transform-origin:0 0;white-space:nowrap}
+.zj__cap span{color:var(--cinza);font-variant-numeric:tabular-nums}
+.zj__stars{position:absolute;inset:0;width:100%;height:100%;opacity:0;display:block}
+.zj__shade{position:absolute;inset:0;background:#000;opacity:.42}
+
+/* HUD: escala + régua */
+.zj__hud{position:absolute;left:50%;bottom:clamp(20px,4.5svh,44px);width:257px;transform:translateX(-50%);color:#fff;font:400 11px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;z-index:2}
+.zj__hud-row{display:flex;justify-content:space-between;margin-bottom:12px}
+.zj__count{font-variant-numeric:tabular-nums}
+.zj__ruler{position:relative;width:257px;height:12px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.zj__ticks{display:block;will-change:transform;color:rgba(255,255,255,.85)}
+.zj__ruler::after{content:"";position:absolute;left:128px;top:0;width:1px;height:12px;background:#fff}
+
+/* trilho de progresso */
+.zj__rail{position:absolute;right:clamp(16px,2vw,32px);top:50%;height:40svh;width:1px;transform:translateY(-50%);background:rgba(255,255,255,.22);z-index:2}
+.zj__rail-fill{position:absolute;left:0;top:0;width:1px;height:100%;background:#fff;transform-origin:0 0;transform:scaleY(0)}
+.zj__rail i{position:absolute;left:-3px;width:7px;height:7px;box-sizing:border-box;border:1px solid #fff;background:#000;transform:translateY(-50%);transition:background-color .25s}
+.zj__rail i.is-on{background:#fff}
+@media (max-width:767px){.zj__rail{display:none}.zj__cap{display:none}}
+
+/* blocos de texto que rolam por cima */
+.zj__blk{position:relative;z-index:1;box-sizing:border-box;display:flex;padding:0 var(--pad-x);min-height:100vh;min-height:100svh}
+.zj__blk--c{min-height:150svh;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:40px}
+.zj__h1{margin:0;max-width:14ch;font:400 clamp(40px,5.4vw,96px)/.98 var(--f);letter-spacing:-.04em;color:#fff;text-wrap:balance}
+.zj__btn{pointer-events:auto}
+.zj__blk--br{min-height:130svh;align-items:flex-end;justify-content:flex-end;padding-bottom:16svh}
+.zj__blk--l{min-height:120svh;align-items:center;justify-content:flex-start}
+.zj__p{margin:0;max-width:17em;font:400 clamp(24px,2.6vw,42px)/1.04 var(--f);letter-spacing:-.04em;color:#fff;text-wrap:pretty}
+.zj__more{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+.zj__blk--split{min-height:170svh;align-items:center;justify-content:center}
+.zj__giant{margin:0;display:flex;align-items:center;justify-content:center;width:100%;font:400 clamp(56px,8.8vw,176px)/1 var(--f);letter-spacing:-.045em;color:#fff;white-space:nowrap}
+.zj__gap{flex:none;display:block;width:30vw;height:1px}
+@media (max-width:767px){.zj__giant{flex-direction:column}.zj__gap{width:1px;height:32svh}}
+
+/* serviços */
+.zj__svc{min-height:88svh;align-items:center}
+.zj__svc--l{justify-content:flex-start}.zj__svc--r{justify-content:flex-end}
+.zj__svc-in{max-width:560px;background:rgba(0,0,0,.55);padding:28px 28px 30px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.zj__n{margin:0 0 22px;font:400 13px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--cinza);font-variant-numeric:tabular-nums}
+.zj__n span{color:#fff}
+.zj__st{margin:0;font:400 clamp(32px,3.4vw,56px)/1 var(--f);letter-spacing:-.035em;color:#fff;text-wrap:balance}
+.zj__sd{margin:18px 0 0;font:400 clamp(17px,1.35vw,21px)/1.45 var(--f);color:#c4c4c4;max-width:34em}
+.zj__sf{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:26px}
+.zj__pills{display:flex;flex-wrap:wrap;gap:8px}
+.zj__sf .pill{color:#fff;border-color:rgba(255,255,255,.4)}
+.zj__sf .tlink{color:#fff;font-size:17px;pointer-events:auto}
+.zj__end{position:relative;height:50svh}
+@media (max-width:767px){.zj__svc{min-height:80svh}.zj__svc--r{justify-content:flex-start}.zj__svc-in{padding:22px 20px 24px}.zj__blk--br{justify-content:flex-start;padding-bottom:12svh}}
+
+/* letras e palavras */
+.zj__wd{display:inline-block;white-space:nowrap}
+.zj__ch{display:inline-block;will-change:transform,opacity}
+.zj__mask{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+
+/* sem movimento: palco estático, nada anima */
+.zj--static .zj__l{transform:none!important}
+.zj--static .zj__l:not([data-i="2"]){display:none}
+.zj--static .zj__stars{display:none}
+@media (prefers-reduced-motion:reduce){.zj__ch,.zj__ticks{will-change:auto}}
