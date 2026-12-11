@@ -228,3 +228,5 @@
 .st-more__i{width:16px;height:16px;flex:none;transition:transform .25s cubic-bezier(.65,0,.35,1)}
 @media (hover:hover){.st-more:hover .st-more__i{transform:translateX(3px)}}
 @media (prefers-reduced-motion:reduce){.st-more__i{transition:none}}
+/* textos dos cards de uso (carrossel "Onde a inteligência entra"): um pouco maiores */
+.st-uses--car .st-use__p{font-size:clamp(18px,1.45vw,20px);line-height:1.45;max-width:36ch}

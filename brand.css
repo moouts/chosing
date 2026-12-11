@@ -700,3 +700,8 @@ html .b-gen__btn .b-gen__ar{transition:transform .25s}
     clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
   .b-hero__ctas .tlink:not(#_):not(#__):not(#___)::after,.b-hero__ctas .tlink:not(#_):not(#__):not(#___)::before{content:none}
   .b-hero__ctas .btn-pill:not(#_):not(#__):not(#___){white-space:nowrap}}
+/* hero claro (Para companhias / Para órgãos públicos): CTAs só com o rótulo, sem o quadrado ↗ */
+.b-hero--light .b-hero__ctas :is(.btn-pill,.tlink):not(#_):not(#__):not(#___){margin-right:0;
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
+.b-hero--light .b-hero__ctas :is(.btn-pill,.tlink):not(#_):not(#__):not(#___)::after,
+.b-hero--light .b-hero__ctas :is(.btn-pill,.tlink):not(#_):not(#__):not(#___)::before{content:none}
