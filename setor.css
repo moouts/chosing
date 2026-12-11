@@ -173,8 +173,8 @@
 .ab-h2.st-h2c{grid-column:1/-1;text-align:center;justify-self:center}
 
 /* ---------- Obra 3D (Para companhias / Órgãos públicos): o prédio do hero construído em pontos, estilo do C do loader ---------- */
-.ob{margin:clamp(56px,6vw,104px) 0 0;color:var(--fg)}
-.ob__stage{position:relative;height:clamp(380px,40vw,620px);background:#000}
+.ob{margin:0 0 clamp(56px,6vw,104px);color:var(--fg)}
+.ob__stage{position:relative;height:clamp(420px,52vw,760px);background:#000}
 .ob__cv{display:block;width:100%;height:100%;image-rendering:pixelated}
 .ob__bar{margin-top:16px;padding:clamp(16px,1.6vw,24px);box-shadow:inset 0 0 0 1px #262626}
 .ob__ctrl{display:flex;align-items:center;gap:12px}
@@ -197,7 +197,7 @@
 .ob__range::-moz-range-thumb{width:10px;height:20px;border:0;border-radius:0;background:var(--fg)}
 .ob__cap{margin:16px 0 0;font:500 12px/1.2 var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
 @media (max-width:1100px){.ob__ctrl{flex-wrap:wrap}.ob__range{flex-basis:100%;margin:0}}
-@media (max-width:767px){.ob__stage{height:min(108vw,520px)}.ob__steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}.ob__step{justify-content:flex-start;padding:0 12px}.ob__play{flex:1;justify-content:center;margin-left:0}}
+@media (max-width:767px){.ob__stage{height:78vw}.ob__steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}.ob__step{justify-content:flex-start;padding:0 12px}.ob__play{flex:1;justify-content:center;margin-left:0}}
 
 /* ---------- Contato: headline sobre o card cinza do Meeting (Para companhias / Órgãos públicos) ---------- */
 .ab-cta--card{margin-top:0}
@@ -218,3 +218,7 @@
 .ab-cta--card .ab-cta__r{grid-column:7/-1;padding-left:clamp(0px,1.6vw,24px)}
 @media (max-width:1100px){.ab-cta--card .ab-cta__r{padding-left:0}}
 @media (max-width:767px){.ab-cta--card .ab-cta__fig{grid-column:1/-1}.st-caps--cards .st-cap__h{text-wrap:balance}}
+/* card da etapa em exibição na animação da obra */
+.st-caps--cards .st-cap{transition:background-color .5s cubic-bezier(.65,0,.35,1)}
+.st-caps--cards .st-cap.is-ob{background:#1C1C1C}
+@media (prefers-reduced-motion:reduce){.st-caps--cards .st-cap{transition:none}}
