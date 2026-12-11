@@ -136,3 +136,36 @@
 .b-hero--light .b-hero__ctas .btn-pill:hover+.tlink{box-shadow:inset 0 1px 0 var(--preto),inset -1px 0 0 var(--preto),inset 0 -1px 0 var(--preto)}
 }
 .b-hero--light .b-hero__ctas a:focus-visible{outline-color:var(--preto)}
+
+/* ---------- O que construímos em cards com canto cortado (mesma linguagem dos cards acima do footer) ---------- */
+.st-caps--cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border-bottom:0}
+.st-caps--cards .st-cap{--cut:clamp(28px,3vw,48px);display:flex;flex-direction:column;align-items:flex-start;gap:16px;min-height:clamp(340px,27vw,440px);padding:clamp(24px,2.4vw,36px);box-sizing:border-box;position:relative;isolation:isolate;background:#333;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+.st-caps--cards .st-cap::before{inset:1px;top:1px;left:1px;right:1px;height:auto;z-index:-1;background:#111;transform:none;clip-path:polygon(0 0,calc(100% - var(--cut) + .41px) 0,100% calc(var(--cut) - .41px),100% 100%,0 100%)}
+.st-caps--cards .st-cap__n{padding-top:0}
+.st-caps--cards .st-cap__h{margin-top:clamp(16px,2vw,32px);max-width:12ch}
+.st-caps--cards .st-cap__p{max-width:44ch}
+.st-caps--cards .st-cap__tags{margin-top:auto;padding-top:8px;flex-direction:row;flex-wrap:wrap}
+@media (max-width:767px){.st-caps--cards{grid-template-columns:minmax(0,1fr)}.st-caps--cards .st-cap{min-height:0;padding:24px 20px 28px}.st-caps--cards .st-cap__h{font-size:32px}}
+
+/* ---------- Onde a inteligência entra: carrossel infinito de cards cinza ---------- */
+.st-uhead{align-items:end}
+.st-uhead .ab-h2{grid-column:1/span 9}
+.st-car__nav{grid-column:10/-1;justify-self:end;align-self:end;display:flex}
+.st-car__btn{width:56px;height:56px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg);cursor:pointer}
+.st-car__btn+.st-car__btn{margin-left:-1px}
+.st-car__btn svg{width:18px;height:18px}
+@media (hover:hover){.st-car__btn:hover{background:var(--fg);color:var(--papel)}}
+.st-car__btn:active{background:var(--fg);color:var(--papel)}
+.st-car__btn:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.st-car{margin-top:clamp(48px,5vw,88px);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.st-uses--car{display:flex;gap:16px;margin:0;will-change:transform}
+.st-uses--car .st-use{flex:0 0 calc((100% - 32px) / 3);box-sizing:border-box;min-height:clamp(300px,24vw,380px);padding:clamp(24px,2.4vw,36px);background:#E6E6E4;gap:12px}
+.st-uses--car .st-use::before{display:none}
+.st-use__ic{display:block;width:32px;height:32px;color:var(--preto)}
+.st-use__svg{display:block;width:100%;height:100%}
+.st-uses--car .st-use__h{margin-top:clamp(56px,6vw,104px)}
+@media (max-width:1100px){.st-uses--car .st-use{flex-basis:calc((100% - 16px) / 2)}.st-uhead .ab-h2{grid-column:1/span 8}.st-car__nav{grid-column:9/-1}}
+@media (max-width:767px){.st-uses--car{gap:12px}.st-uses--car .st-use{flex-basis:84%;min-height:280px;padding:24px 20px}.st-uhead{display:flex;flex-direction:column;align-items:stretch;gap:24px}.st-car__nav{align-self:flex-end}.st-car__btn{width:52px;height:52px}}
+
+/* título centralizado (Por que modelos próprios) */
+.ab-h2.st-h2c{grid-column:1/-1;text-align:center;justify-self:center}
