@@ -722,3 +722,7 @@ html .b-gen__btn .b-gen__ar{transition:transform .25s}
 .b-hero--light .b-hero__ctas .btn-pill:not(#_):not(#__):not(#___):not(#____):active{--in:#fff;--tx:#000;background:var(--ln);color:var(--tx)}
 .b-hero--light .b-hero__ctas .tlink:not(#_):not(#__):not(#___):not(#____):active{--in:#000;--tx:#F5F5F3;background:var(--ln);color:var(--tx)}
 .b-hero--light .b-hero__ctas :is(.btn-pill,.tlink):not(#_):not(#__):not(#___):not(#____):focus-visible{background:var(--ln);color:var(--tx);outline:2px solid #000;outline-offset:3px}
+/* ícone do menu: compensação óptica do chanfro da esquerda (o miolo visível do polígono fica deslocado para a direita) */
+.nav-aux .nav__mb-btn:not(#_):not(#__) .nav__mb-i{translate:2px 0}
+/* hero claro: os dois botões colados, sem vão */
+.b-hero--light .b-hero__ctas:not(#_):not(#__){gap:0}
