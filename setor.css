@@ -169,3 +169,30 @@
 
 /* título centralizado (Por que modelos próprios) */
 .ab-h2.st-h2c{grid-column:1/-1;text-align:center;justify-self:center}
+
+/* ---------- Obra 3D (Para companhias / Órgãos públicos): o prédio do hero construído em pontos, estilo do C do loader ---------- */
+.ob{margin:clamp(56px,6vw,104px) 0 0;color:var(--fg)}
+.ob__stage{position:relative;height:clamp(380px,40vw,620px);background:#000}
+.ob__cv{display:block;width:100%;height:100%;image-rendering:pixelated}
+.ob__bar{margin-top:16px;padding:clamp(16px,1.6vw,24px);box-shadow:inset 0 0 0 1px #262626}
+.ob__ctrl{display:flex;align-items:center;gap:12px}
+.ob__steps{display:flex;gap:8px}
+.ob__step,.ob__play{display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 16px;border:0;border-radius:0;background:transparent;color:var(--dim);box-shadow:inset 0 0 0 1px #262626;font:500 12px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:color .2s ease,box-shadow .2s ease}
+.ob__step span{color:inherit;opacity:.7}
+.ob__step.is-on{color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+@media (hover:hover){.ob__step:hover,.ob__play:hover{color:var(--fg);box-shadow:inset 0 0 0 1px #8C8C8C}.ob__step.is-on:hover{box-shadow:inset 0 0 0 1px var(--fg)}}
+.ob__step:focus-visible,.ob__play:focus-visible,.ob__range:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.ob__play{color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg);margin-left:4px}
+.ob__play i{position:relative;width:10px;height:12px;display:block}
+.ob__play i::before,.ob__play i::after{content:"";position:absolute;top:0;width:3px;height:12px;background:currentColor}
+.ob__play i::before{left:0}.ob__play i::after{right:0}
+.ob__play.is-paused i::before{width:0;height:0;left:1px;background:none;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor}
+.ob__play.is-paused i::after{display:none}
+.ob__range{--p:0%;flex:1;min-width:120px;height:44px;margin:0 0 0 12px;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ob__range::-webkit-slider-runnable-track{height:1px;background:linear-gradient(90deg,var(--fg) var(--p),#262626 var(--p))}
+.ob__range::-moz-range-track{height:1px;background:linear-gradient(90deg,var(--fg) var(--p),#262626 var(--p))}
+.ob__range::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:20px;margin-top:-10px;border:0;border-radius:0;background:var(--fg)}
+.ob__range::-moz-range-thumb{width:10px;height:20px;border:0;border-radius:0;background:var(--fg)}
+.ob__cap{margin:16px 0 0;font:500 12px/1.2 var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
+@media (max-width:1100px){.ob__ctrl{flex-wrap:wrap}.ob__range{flex-basis:100%;margin:0}}
+@media (max-width:767px){.ob__stage{height:min(108vw,520px)}.ob__steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}.ob__step{justify-content:flex-start;padding:0 12px}.ob__play{flex:1;justify-content:center;margin-left:0}}
