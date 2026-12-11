@@ -168,7 +168,7 @@ a{color:inherit}a:hover{color:inherit}
 .b-cta__act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
 .b-cta__act .t-label{color:var(--dim)}
 .b-cta__m{grid-column:9/span 4;position:relative;overflow:hidden;margin:0;aspect-ratio:4/5;background:var(--preto)}
-.b-cta__m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.b-cta__m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.b-cta__m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%;display:block;filter:grayscale(1)}
 /* 09 footer (structure kept, colours refreshed) */
 .footer.s-dark{background:var(--preto);padding-top:clamp(64px,6vw,104px)}
 .footer.s-dark .footer__top{border-top:0;padding-top:0}
@@ -216,7 +216,7 @@ a{color:inherit}a:hover{color:inherit}
 @media (prefers-reduced-motion:reduce){.b-logos__track{animation:none}.b-row__fx{transition:none}}
 
 @media (min-width:768px){.b-hero{--p:16px;padding-top:calc(70px + 1px);padding-bottom:var(--p)}.b-hero__foot{flex:1;margin:0;padding-top:0;grid-template-rows:1fr auto auto 1fr}.b-hero__t{grid-row:2}.b-hero__side{grid-row:3}.b-hero__img{grid-row:1/-1;height:auto;min-height:240px;align-self:stretch;position:relative}.b-hero__img img{position:absolute;inset:0}}
-@media (min-width:768px){.b-hero__t{font-size:min(56px,6.8svh);line-height:1.02}.b-hero__side .t-body{font-size:min(21px,3.2svh)}.b-hero__foot{row-gap:min(28px,3svh)}.b-hero__side{gap:min(28px,3.4svh)}}
+@media (min-width:768px){.b-hero__t{font-size:min(56px,6.8svh);line-height:1.02}.b-hero__side .t-body{font-size:min(21px,3.2svh)}.b-hero__foot{row-gap:min(28px,3svh)}.b-hero__side{gap:min(28px,3.4svh)}}@media (min-width:1101px){.b-hero__t{font-size:min(56px,6.8svh,calc((58vw - 124px) / 13.4))}}@media (min-width:768px) and (max-width:1100px){.b-hero__t{font-size:min(56px,6.8svh,5.8vw)}}
 .nav__lang-flag{display:inline-flex;line-height:0;flex-shrink:0}.nav__lang-flag svg{display:block;width:20px;height:13px}
 .mo{position:fixed;inset:0;z-index:49;background:var(--preto);color:var(--papel);overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
 .mo.open{opacity:1;visibility:visible;transition:opacity .35s ease}
@@ -304,7 +304,7 @@ footer.ft a{color:var(--preto)}
 .ft.ft .ft__box--dark{background:#EBEBE9;color:var(--preto)}
 footer.ft .ft__lang button{color:var(--cinza-txt)}footer.ft .ft__lang button[aria-selected="true"]{color:var(--preto)}
 footer.ft .ft__social a{border-color:var(--preto)}
-footer.ft .ft__h{color:var(--cinza-txt)}
+footer.ft .ft__h{color:#4A4A4A}
 
 /* geração (video bg) */
 .b-gen{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad-x) clamp(40px,7vh,88px);overflow:hidden;isolation:isolate}
@@ -449,7 +449,7 @@ body .case-cursor:not(#_):not(#__){font-size:17.5px;width:114px;height:114px}
 /* fix: text-box trim only applied after line-reveal finished (.ln blocks are BFCs) → heading jumped; use constant equivalent offset instead */
 @media (min-width:1101px){.b-acc .b-acc__l>h2:not(#_):not(#__){text-box:normal;margin-top:-.157em}}
 /* flicker fix (O que criamos image): no per-frame filter on sticky image, own compositor layer */
-.b-acc__fig .b-acc__img:not(#_):not(#__){filter:none}.b-acc .b-acc__fig:not(#_):not(#__){transform:translateZ(0);backface-visibility:hidden}
+.b-acc__fig .b-acc__img:not(#_):not(#__){filter:none}.b-acc__fig .b-acc__img[src*="contrato-time"]:not(#_):not(#__){filter:grayscale(1) contrast(1.22);object-position:50% 55%}.b-acc .b-acc__fig:not(#_):not(#__){transform:translateZ(0);backface-visibility:hidden}
 /* flicker fix (footer cards): arrow transform transition promoted/demoted a layer inside the clip-path box on hover; keep layers permanent */
 .ft .ft__box:not(#_):not(#__){transform:translateZ(0);backface-visibility:hidden}.ft .ft__box .ft__arr:not(#_):not(#__){will-change:transform}
 /* blink fix: bg and text crossed through the same mid-gray at the same time → text vanished mid-transition. Text/icon now switch instantly; only bg fades */
