@@ -230,3 +230,17 @@
 @media (prefers-reduced-motion:reduce){.st-more__i{transition:none}}
 /* textos dos cards de uso (carrossel "Onde a inteligência entra"): um pouco maiores */
 .st-uses--car .st-use__p{font-size:clamp(18px,1.45vw,20px);line-height:1.45;max-width:36ch}
+/* cards de O que criamos: texto um pouco maior */
+.st-caps--cards .st-cap__p{font-size:clamp(18px,1.45vw,20px);line-height:1.45}
+/* setas de navegação: brancas com contorno de 1px que acompanha o chanfro.
+   O fundo do botão é o fio (preto); o ::before, recuado 1px e com o chanfro compensado em .41px, pinta o miolo branco.
+   Hover/toque: miolo preto e seta branca (troca seca, sem transição). */
+.st-car__btn:not(#_){--ln:#000;--in:#fff;position:relative;isolation:isolate;background:var(--ln);color:#000;transition:none}
+.st-car__btn:not(#_)::before{content:"";position:absolute;inset:1px;z-index:-1;background:var(--in)}
+.st-car__btn[data-car-prev]:not(#_)::before{clip-path:polygon(0 0,calc(100% - var(--c) + .41px) 0,100% calc(var(--c) - .41px),100% calc(100% - var(--c) + .41px),calc(100% - var(--c) + .41px) 100%,0 100%)}
+.st-car__btn[data-car-next]:not(#_)::before{clip-path:polygon(calc(var(--c) - .41px) 0,100% 0,100% 100%,calc(var(--c) - .41px) 100%,0 calc(100% - var(--c) + .41px),0 calc(var(--c) - .41px))}
+@media (hover:hover){.st-car__btn:not(#_):hover{--in:#000;background:var(--ln);color:#F5F5F3}}
+.st-car__btn:not(#_):active{--in:#000;background:var(--ln);color:#F5F5F3}
+.st-car__btn:not(#_):focus-visible{--in:#000;background:var(--ln);color:#F5F5F3;box-shadow:none;outline:2px solid #F5F5F3;outline-offset:-7px}
+.st-car__btn:not(#_):disabled{opacity:.35;cursor:default}
+@media (hover:hover){.st-car__btn:not(#_):disabled:hover{--in:#fff;color:#000}}
