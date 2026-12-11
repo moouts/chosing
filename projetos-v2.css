@@ -84,3 +84,6 @@
 .pj-end__a{justify-self:start}
 }
 @media (prefers-reduced-motion:reduce){.pj-i,.pj-tg,.pj-feat__m video,.pj-i__m video{transition:none}}
+
+/* filtros: texto um pouco maior */
+.pj-filters .pj-pill{font-size:16px}

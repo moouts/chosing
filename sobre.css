@@ -70,7 +70,7 @@
 .ab-glyph i{background:var(--fg)}.ab-glyph i.o{background:transparent}
 
 /* ---------- CTA ---------- */
-.ab-cta__g{row-gap:40px;align-items:end;margin-top:clamp(40px,5vw,88px)}
+.ab-cta__g{row-gap:40px;align-items:center;margin-top:clamp(40px,5vw,88px)}
 .ab-cta__fig{grid-column:1/span 5;position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;background:#000}
 .ab-cta__fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ab-cta__p{grid-column:7/span 6;display:flex;flex-direction:column;align-items:flex-start;padding-top:24px;border-top:1px solid var(--rule)}
