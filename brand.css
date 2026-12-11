@@ -607,21 +607,32 @@ html .b-gen__btn .b-gen__ar{transition:transform .25s}
 @media (hover:hover){.b-acc__more:hover{opacity:.6}}
 .b-acc__more:focus-visible{outline:1px solid #000;outline-offset:3px}
 
-/* ---------- Botões retangulares com cantos direitos chanfrados (mesma linguagem dos cards cortados) ----------
-   O chanfro é um clip-path; nos botões com contorno, o fio da diagonal é desenhado por dois gradientes nos cantos,
-   na cor do contorno (--cut-ln). Quando o botão está preenchido, o fio some sobre o preenchimento. */
-:is(.btn-pill,.b-hero__ctas .tlink,.ab-btn,.pj-btn,.b-gen__btn,.pq__btn):not(#_):not(#__){
-  --cut:10px;
-  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%);
-  border-radius:0;
-  background-image:linear-gradient(to bottom left,transparent 50%,var(--cut-ln,transparent) 50%,var(--cut-ln,transparent) calc(50% + 1.4px),transparent calc(50% + 1.4px)),linear-gradient(to top left,transparent 50%,var(--cut-ln,transparent) 50%,var(--cut-ln,transparent) calc(50% + 1.4px),transparent calc(50% + 1.4px));
-  background-size:var(--cut) var(--cut);background-position:right top,right bottom;background-repeat:no-repeat}
-.b-hero__ctas .tlink:not(#_){--cut-ln:var(--fg)}
-.b-hero--light .b-hero__ctas .tlink:not(#_){--cut-ln:var(--preto)}
-:is(.b-gen__btn,.pq__btn):not(#_){--cut-ln:#fff}
-.btn-pill--fill:not(#_){--cut-ln:var(--papel)}
-.b-hero--light .b-hero__ctas .btn-pill--fill:not(#_){--cut-ln:var(--preto)}
-:is(.ab-btn,.pj-btn):not(#_){--cut-ln:var(--fg)}
+/* ---------- Botões retangulares chanfrados (ref.: TerraFirma "Build with us" / "Careers Page") ----------
+   Sempre sólidos, sem contorno: um fio não acompanha a diagonal do chanfro e quebrava os cantos no hover.
+   Chanfro de 8px nos dois cantos direitos. Hover e toque trocam só o tom do fundo (o texto não muda de cor, não pisca).
+   Foco: anel de 2px recuado 6px para dentro, fora do alcance do chanfro. */
+:is(.btn-pill,.b-hero__ctas .tlink,.ab-btn,.pj-btn,.b-gen__btn,.pq__btn,.nav-aux .nav__cta):not(#_):not(#__):not(#___){
+  --cut:8px;--b-bg:#262626;--b-hv:#3A3A3A;--b-fg:#F5F5F3;
+  border-radius:0;border-color:transparent;box-shadow:none;background:var(--b-bg);background-image:none;color:var(--b-fg);
+  transition:background-color .2s cubic-bezier(.65,0,.35,1)}
+:is(.btn-pill,.b-hero__ctas .tlink,.ab-btn,.pj-btn,.b-gen__btn,.pq__btn):not(#_):not(#__):not(#___){
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
+:is(.btn-pill,.b-hero__ctas .tlink,.ab-btn,.pj-btn,.b-gen__btn,.pq__btn,.nav-aux .nav__cta):not(#_):not(#__):not(#___):active,
+.pq__card:active .pq__btn:not(#_):not(#__):not(#___){background:var(--b-hv);color:var(--b-fg);box-shadow:none}
+@media (hover:hover){
+:is(.btn-pill,.b-hero__ctas .tlink,.ab-btn,.pj-btn,.b-gen__btn,.pq__btn,.nav-aux .nav__cta):not(#_):not(#__):not(#___):hover,
+.pq__card:hover .pq__btn:not(#_):not(#__):not(#___){background:var(--b-hv);color:var(--b-fg);box-shadow:none;border-color:transparent}}
+:is(.btn-pill,.b-hero__ctas .tlink,.ab-btn,.pj-btn,.b-gen__btn,.pq__btn,.nav-aux .nav__cta):not(#_):not(#__):not(#___):focus-visible{
+  background:var(--b-hv);color:var(--b-fg);box-shadow:none;outline:2px solid var(--b-fg);outline-offset:-6px}
+.pq__card .pq__btn.is-ink:not(#_):not(#__):not(#___){color:var(--b-fg)}
+/* tons: primário claro sobre fundo escuro, primário escuro sobre fundo claro, secundário cinza */
+.btn-pill.btn-pill--fill:not(#_):not(#__):not(#___){--b-bg:#F5F5F3;--b-hv:#D4D4D2;--b-fg:#000}
+:is(.btn-pill.btn-pill--dark,.b-hero--light .b-hero__ctas .btn-pill--fill):not(#_):not(#__):not(#___){--b-bg:#000;--b-hv:#3A3A3A;--b-fg:#F5F5F3}
+:is(.b-hero--light .b-hero__ctas .tlink,.pq__card--o .pq__btn):not(#_):not(#__):not(#___){--b-bg:#E6E6E4;--b-hv:#D4D4D2;--b-fg:#000}
+:is(.ab-btn.ab-btn,.pj-btn.pj-btn):not(#_):not(#__):not(#___){--b-bg:var(--fg);--b-hv:color-mix(in srgb,var(--fg) 78%,var(--sbg,#808080));--b-fg:var(--sbg)}
+.nav-aux .nav__cta:not(#_):not(#__):not(#___){--b-bg:var(--h-cta-bg);--b-hv:color-mix(in srgb,var(--h-cta-bg) 82%,var(--h-cta-fg));--b-fg:var(--h-cta-fg)}
 /* CTA do header: o chanfro entra na própria revelação (polígono de 6 pontos, de 0 à largura toda) */
 .nav-aux .nav__cta:not(#_){--cut:8px;clip-path:polygon(0 0,0 0,0 0,0 100%,0 100%,0 100%)}
 .nav.scrolled~.nav-aux .nav__cta:not(#_){clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
+/* par de CTAs do hero: 4px entre os blocos chanfrados (ref.: botões divididos da TerraFirma) */
+.b-hero__ctas:not(#_){gap:4px}
