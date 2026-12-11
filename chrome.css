@@ -427,3 +427,5 @@ html body .lead-modal .lead-modal__close:not(#_):not(#__){background:#000;color:
 html body .lead-modal .lead-modal__close:not(#_):not(#__):hover{background:#fff;color:#000;box-shadow:none}
 /* checkbox tick: slightly larger, square caps / mitred corner (box unchanged) */
 html body .lead-modal .lead-modal__check input:checked:not(#_){background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5'/%3E%3C/svg%3E") center/17px no-repeat}
+/* sublinhado do hover do menu: um pouco mais grosso só quando o header está preto (sobre fundo claro) */
+html.hdr-on-light:not(.mo-lock) body .nav__links a,html.hdr-on-light:not(.mo-lock) body .nav__slot-l>span{text-decoration-thickness:max(1.5px,.085em)}

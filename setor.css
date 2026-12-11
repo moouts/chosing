@@ -151,8 +151,8 @@
 .st-uhead{align-items:end}
 .st-uhead .ab-h2{grid-column:1/span 9}
 .st-car__nav{grid-column:10/-1;justify-self:end;align-self:end;display:flex}
-.st-car__nav{gap:4px}
-.st-car__btn{--c:14px;width:56px;height:56px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:var(--fg);color:var(--papel);cursor:pointer;transition:background-color .2s ease}
+.st-car__nav{gap:2px}
+.st-car__btn{--c:11px;width:56px;height:56px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:var(--fg);color:var(--papel);cursor:pointer;transition:background-color .2s ease}
 .st-car__btn[data-car-prev]{clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
 .st-car__btn[data-car-next]{clip-path:polygon(var(--c) 0,100% 0,100% 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
 .st-car__btn svg{width:18px;height:18px}
@@ -222,3 +222,9 @@
 .st-caps--cards .st-cap{transition:background-color .5s cubic-bezier(.65,0,.35,1)}
 .st-caps--cards .st-cap.is-ob{background:#1C1C1C}
 @media (prefers-reduced-motion:reduce){.st-caps--cards .st-cap{transition:none}}
+/* "Entenda…" dos cards: na linha de baixo do texto, com seta no lugar do ponto final */
+.st-cap__p .st-more{display:flex;width:fit-content;align-items:center;gap:8px;margin-top:8px;text-decoration:none}
+.st-more>span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.st-more__i{width:16px;height:16px;flex:none;transition:transform .25s cubic-bezier(.65,0,.35,1)}
+@media (hover:hover){.st-more:hover .st-more__i{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.st-more__i{transition:none}}

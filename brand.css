@@ -635,7 +635,7 @@ html .b-gen__btn .b-gen__ar{transition:transform .25s}
 .nav-aux .nav__cta:not(#_){--cut:10px;clip-path:polygon(0 0,0 0,0 0,0 100%,0 100%,0 100%)}
 .nav.scrolled~.nav-aux .nav__cta:not(#_){clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
 /* par de CTAs do hero: 4px entre os blocos chanfrados (ref.: botões divididos da TerraFirma) */
-.b-hero__ctas:not(#_){gap:4px}
+.b-hero__ctas:not(#_){gap:2px}
 /* botão de menu (3 linhas) = o quadrado "+" da TerraFirma: sólido na cor do CTA, cantos esquerdos chanfrados,
    4px depois do CTA. Hover/toque só escurecem o tom; o ícone não muda de cor. */
 .nav-aux .nav__mb-btn:not(#_):not(#__){--cut:10px;border:0;box-shadow:none;background:var(--h-cta-bg);color:var(--h-cta-fg);
@@ -643,4 +643,60 @@ html .b-gen__btn .b-gen__ar{transition:transform .25s}
 .nav-aux .nav__mb-btn:not(#_):not(#__):active{background:color-mix(in srgb,var(--h-cta-bg) 82%,var(--h-cta-fg));color:var(--h-cta-fg)}
 @media (hover:hover){.nav-aux .nav__mb-btn:not(#_):not(#__):hover{background:color-mix(in srgb,var(--h-cta-bg) 82%,var(--h-cta-fg));color:var(--h-cta-fg)}}
 .nav-aux .nav__mb-btn:not(#_):not(#__):focus-visible{outline:2px solid var(--h-cta-fg);outline-offset:-7px}
-@media (min-width:768px){.nav.scrolled~.nav-aux .nav__mb-btn:not(#_):not(#__){margin-left:4px}}
+@media (min-width:768px){.nav.scrolled~.nav-aux .nav__mb-btn:not(#_):not(#__){margin-left:2px}}
+
+/* ---------- Botão dividido (ref.: TerraFirma "Build with us" + quadrado) ----------
+   Rótulo com os cantos direitos chanfrados + quadrado do mesmo tom, colado a 2px, com os cantos esquerdos chanfrados e a seta ↗.
+   O quadrado é o ::after do próprio link (a área toda é clicável); um único clip-path desenha os dois blocos
+   (o trecho que volta pela base é uma aresta de área zero, por isso o vão de 2px fica vazio). */
+:is(.btn-pill,.b-hero__ctas .tlink,.ab-btn,.pj-btn,.b-gen__btn,.pq__btn,.about-cta__btn,.ty__back):not(#_):not(#__):not(#___){
+  --cut:11px;--g:2px;--sq:56px;
+  position:relative;isolation:isolate;box-sizing:border-box;display:inline-flex;align-items:center;
+  height:var(--sq);min-height:0;padding-top:0;padding-bottom:0;margin-right:calc(var(--g) + var(--sq));border:0;border-radius:0;
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,
+    calc(100% + var(--g) + var(--cut)) 100%,calc(100% + var(--g)) calc(100% - var(--cut)),calc(100% + var(--g)) var(--cut),calc(100% + var(--g) + var(--cut)) 0,
+    calc(100% + var(--g) + var(--sq)) 0,calc(100% + var(--g) + var(--sq)) 100%,calc(100% - var(--cut)) 100%,0 100%)}
+:is(.btn-pill,.b-hero__ctas .tlink,.ab-btn,.pj-btn,.b-gen__btn,.pq__btn,.about-cta__btn,.ty__back):not(#_):not(#__):not(#___)::after{
+  content:"";display:block;position:absolute;z-index:0;top:0;bottom:0;left:calc(100% + var(--g));right:auto;width:var(--sq);height:auto;
+  transform:none;opacity:1;background-color:inherit;background-image:none;border:0;transition:inherit;pointer-events:auto}
+:is(.btn-pill,.b-hero__ctas .tlink,.ab-btn,.pj-btn,.b-gen__btn,.pq__btn,.about-cta__btn,.ty__back):not(#_):not(#__):not(#___)::before{
+  content:"";display:block;position:absolute;z-index:1;top:50%;left:calc(100% + var(--g) + var(--sq) / 2);width:16px;height:16px;margin:-8px 0 0 -8px;
+  background:currentColor;border:0;pointer-events:none;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M3.5 12.5 12 4M5 3.75h7.25V11'/%3E%3C/svg%3E") center/16px 16px no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M3.5 12.5 12 4M5 3.75h7.25V11'/%3E%3C/svg%3E") center/16px 16px no-repeat}
+/* a seta do quadrado substitui as setas que ficavam dentro do rótulo */
+:is(.pq__btn .pq__ar,.b-gen__btn .b-gen__ar,.b-hero__ctas .tlink .tlink__i,.ty__back svg):not(#_):not(#__):not(#___){display:none}
+/* hover (TerraFirma): a seta sai pela diagonal e volta pelo canto oposto; o tom escurece nos dois blocos */
+@keyframes b-ar{0%{transform:none;opacity:1}42%{transform:translate(18px,-18px);opacity:0}43%{transform:translate(-18px,18px);opacity:0}100%{transform:none;opacity:1}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  :is(.btn-pill,.b-hero__ctas .tlink,.ab-btn,.pj-btn,.b-gen__btn,.pq__btn,.about-cta__btn,.ty__back):not(#_):not(#__):not(#___):hover::before,
+  .pq__card:hover .pq__btn:not(#_):not(#__):not(#___)::before{animation:b-ar .5s cubic-bezier(.65,0,.35,1)}}
+/* tons dos botões das páginas Contato e Obrigado (antes pílulas com contorno) */
+.about-cta__btn:not(#_):not(#__):not(#___){--b-bg:#000;--b-hv:#3A3A3A;--b-fg:#F5F5F3;justify-content:center}
+.about-cta__btn.about-cta__btn--outline:not(#_):not(#__):not(#___){--b-bg:#E6E6E4;--b-hv:#D4D4D2;--b-fg:#000}
+.ty__back:not(#_):not(#__):not(#___){--b-bg:#F5F5F3;--b-hv:#D4D4D2;--b-fg:#000}
+:is(.about-cta__btn,.ty__back):not(#_):not(#__):not(#___){background:var(--b-bg);color:var(--b-fg);box-shadow:none;transition:background-color .2s cubic-bezier(.65,0,.35,1)}
+:is(.about-cta__btn,.ty__back):not(#_):not(#__):not(#___):active{background:var(--b-hv);color:var(--b-fg)}
+@media (hover:hover){:is(.about-cta__btn,.ty__back):not(#_):not(#__):not(#___):hover{background:var(--b-hv);color:var(--b-fg);border:0}}
+:is(.about-cta__btn,.ty__back):not(#_):not(#__):not(#___):focus-visible{background:var(--b-hv);outline:2px solid var(--b-fg);outline-offset:-6px}
+@media (max-width:720px){.ty__back:not(#_):not(#__):not(#___){width:calc(100% - var(--g) - var(--sq))}}
+@media (max-width:767px){:is(.btn-pill,.b-hero__ctas .tlink,.ab-btn,.pj-btn,.b-gen__btn,.pq__btn,.about-cta__btn,.ty__back):not(#_):not(#__):not(#___){--sq:52px}}
+/* botões só de rótulo (formulários): chanfro direito, sólidos, cantos retos */
+:is(.careers-bar__submit,#lg-submit):not(#_):not(#__):not(#___){--cut:11px;border:0;border-radius:0;box-shadow:none;
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
+.careers-bar__area-btn:not(#_):not(#__){border-radius:0}
+/* botão de idiomas: mesmo chanfro dos botões (cantos direitos). O contorno de 1px é o fundo do botão recortado,
+   e o ::before (recuado 1px, chanfro compensado em .41px) pinta o miolo; assim o fio acompanha a diagonal. */
+.nav-aux .nav__lang-btn:not(#_):not(#__){--cut:10px;position:relative;isolation:isolate;border:0;background:var(--h-bd);
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
+.nav-aux .nav__lang-btn:not(#_):not(#__)::before{content:"";position:absolute;inset:1px;z-index:-1;background:var(--h-bg);
+  clip-path:polygon(0 0,calc(100% - var(--cut) + .41px) 0,100% calc(var(--cut) - .41px),100% calc(100% - var(--cut) + .41px),calc(100% - var(--cut) + .41px) 100%,0 100%)}
+@media (hover:hover){.nav-aux .nav__lang-btn:not(#_):not(#__):hover{background:var(--h-fg);color:var(--h-fg)}}
+.nav-aux .nav__lang-btn[aria-expanded="true"]:not(#_):not(#__){background:var(--h-fg);color:var(--h-bg)}
+.nav-aux .nav__lang-btn[aria-expanded="true"]:not(#_):not(#__)::before{background:var(--h-fg)}
+/* celular: o par do hero não cabe com dois quadrados; o secundário fica só com o rótulo, numa linha */
+@media (max-width:767px){
+  .b-hero__ctas .tlink:not(#_):not(#__):not(#___){margin-right:0;white-space:nowrap;
+    clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
+  .b-hero__ctas .tlink:not(#_):not(#__):not(#___)::after,.b-hero__ctas .tlink:not(#_):not(#__):not(#___)::before{content:none}
+  .b-hero__ctas .btn-pill:not(#_):not(#__):not(#___){white-space:nowrap}}
