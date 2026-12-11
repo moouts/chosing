@@ -24,15 +24,15 @@
 
   /* ---------- campo de pontos (quadrados, sem arredondar) ---------- */
   var S = [], seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-  for (var k = 0; k < 520; k++) S.push({ x: rnd() * 2 - 1, y: rnd() * 2 - 1, z: rnd(), b: .35 + rnd() * .65 });
+  for (var k = 0; k < 900; k++) S.push({ x: rnd() * 2 - 1, y: rnd() * 2 - 1, z: rnd(), b: .35 + rnd() * .65 });
   function stars(zo, a) {
     var d = Math.min(devicePixelRatio || 1, 2), w = cv.width, h = cv.height; cx.clearRect(0, 0, w, h); if (a <= 0) return;
     var cxp = w / 2, cyp = h / 2, R = Math.max(w, h) * .42;
     for (var i = 0; i < S.length; i++) {
       var s = S[i], z = s.z - zo; z = z - Math.floor(z); z = .04 + z * .96;
       var x = cxp + s.x / z * R * .35, y = cyp + s.y / z * R * .35; if (x < -4 || y < -4 || x > w + 4 || y > h + 4) continue;
-      var near = 1 - z, sz = Math.max(1, Math.round((.6 + near * 2.4) * d));
-      cx.globalAlpha = a * s.b * Math.min(1, near * 1.6 + .15); cx.fillStyle = '#F5F5F3'; cx.fillRect(Math.round(x), Math.round(y), sz, sz);
+      var near = 1 - z, sz = Math.max(1, Math.round((.8 + near * 3) * d));
+      cx.globalAlpha = a * s.b * Math.min(1, near * 2 + .35); cx.fillStyle = '#F5F5F3'; cx.fillRect(Math.round(x), Math.round(y), sz, sz);
     }
     cx.globalAlpha = 1;
   }
