@@ -55,31 +55,51 @@
   function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   function pad(n) { n = Math.min(9999, Math.max(1, Math.round(n))); return ('000' + n).slice(-4); }
 
-  /* ---------- quadro a quadro ---------- */
+  /* ---------- quadro a quadro ----------
+     A (até o parágrafo): as 4 fotos em tela cheia, uma de cada vez, cada uma afastando devagar e se dissolvendo na próxima.
+     B (até a headline): sobre a última foto, as anteriores voltam como quadros encaixados, com fio e legenda.
+     C: o conjunto encolhe até o vão entre "O que" e "criamos".  D: o quadro some num campo de pontos. */
+  var hud = $('.zj__hud'), rail = $('.zj__rail');
   function update(p) {
     if (Math.abs(p - last) < 1e-5) return; last = p;
-    var t, k = 1, wa = 1;
-    if (p <= A.zEnd) t = (p / A.zEnd) * (N - 1);
-    else {
-      t = N - 1;
+    var aEnd = A.br, seg = aEnd / N, ov = seg * .45, k = 1, wa = 1, fr = 0;
+    if (p > A.zEnd) {
       if (p <= A.split) k = 1 + (small - 1) * ease((p - A.zEnd) / (A.split - A.zEnd));
       else if (p <= A.hold) k = small;
       else { var q = clamp((p - A.hold) / (A.fade - A.hold), 0, 1); k = small * (1 - .94 * ease(q)); wa = 1 - ease(q); }
     }
     for (var i = 0; i < N; i++) {
-      var sc = Math.pow(F, i - t) * k, L = layers[i];
-      if (sc > F * 1.02 || sc < .004) { if (!L.__h) { L.style.visibility = 'hidden'; L.__h = 1; } continue; }
-      if (L.__h) { L.style.visibility = ''; L.__h = 0; }
-      L.style.transform = 'scale(' + sc.toFixed(5) + ')'; L.style.setProperty('--inv', (1 / sc).toFixed(4));
+      var L = layers[i], sc, op = 1, wp = 0;
+      if (p <= aEnd || i === N - 1) {
+        /* fase A: tela cheia, afastando (1.24 → 1) ao longo da sua janela; some no fim dela (a de baixo aparece) */
+        var st0 = i * seg - ov, loc = clamp((p - st0) / (seg + ov), 0, 1);
+        sc = 1.24 - .24 * ease(loc);
+        /* saída em cortina: a foto sobe e revela a de baixo, com borda seca (sem dupla exposição) */
+        wp = i < N - 1 ? ease(clamp((p - ((i + 1) * seg - ov)) / ov, 0, 1)) : 0;
+      } else {
+        /* fase B em diante: volta como quadro encaixado na posição do conjunto (de fora para dentro) */
+        var nest = Math.pow(F, i - (N - 1)), order = (N - 2) - i, dur = (A.zEnd - aEnd) * .5, st1 = aEnd + order * dur * .45;
+        var qi = ease(clamp((p - st1) / dur, 0, 1));
+        sc = nest * (1.18 - .18 * qi); op = qi;
+      }
+      sc = Math.max(sc, .0005);
+      L.style.opacity = op.toFixed(3);
+      L.style.clipPath = wp > 0 ? 'inset(0 0 ' + (wp * 100).toFixed(2) + '% 0)' : '';
+      L.style.transform = 'scale(' + sc.toFixed(5) + ')'; L.style.setProperty('--inv', (1 / (sc * k)).toFixed(4));
     }
+    fr = clamp((p - aEnd) / Math.max(.001, (A.zEnd - aEnd) * .5), 0, 1);
+    world.style.setProperty('--fr', fr.toFixed(3));
+    world.style.transform = 'scale(' + k.toFixed(5) + ')';
     world.style.opacity = wa.toFixed(3);
-    /* sombra para leitura sobre as fotos; some quando a foto vira um quadro pequeno */
-    shade.style.opacity = (p <= A.zEnd ? .42 : .42 * (1 - clamp((p - A.zEnd) / (A.split - A.zEnd), 0, 1))).toFixed(3);
-    /* pontos: aparecem quando o quadro se dissolve, avançam com o scroll e somem no fim */
-    var sa = clamp((p - A.hold) / Math.max(.001, A.fade - A.hold), 0, 1) * (1 - clamp((p - .94) / .06, 0, 1));
+    /* sombra para leitura sobre as fotos em tela cheia; some quando vira quadro */
+    var sh = p <= A.zEnd ? .5 : .5 * (1 - clamp((p - A.zEnd) / (A.split - A.zEnd), 0, 1));
+    shade.style.opacity = sh.toFixed(3);
+    /* pontos: aparecem quando o quadro se dissolve e somem antes do fim (sem vazio antes do contato) */
+    var sa = clamp((p - A.hold) / Math.max(.001, A.fade - A.hold), 0, 1) * (1 - clamp((p - .9) / .07, 0, 1));
     cv.style.opacity = sa ? 1 : 0; stars(Math.max(0, p - A.hold) * 2.2, sa);
-    /* HUD */
-    var esc = Math.pow(F, t) / k * (p > A.fade ? Math.pow(9, (p - A.fade) / (1 - A.fade)) : 1);
+    /* HUD + trilho somem juntos no fim */
+    var out = 1 - clamp((p - .93) / .05, 0, 1); hud.style.opacity = out; rail.style.opacity = out;
+    var esc = Math.pow(F, (N - 1) * clamp(p / A.zEnd, 0, 1)) / k * (p > A.fade ? Math.pow(9, (p - A.fade) / (1 - A.fade)) : 1);
     count.textContent = '1:' + pad(esc);
     ticks.style.transform = 'translate3d(' + (-(p * total * .25 % 256)).toFixed(1) + 'px,0,0)';
     fill.style.transform = 'scaleY(' + p.toFixed(4) + ')';
