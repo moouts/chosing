@@ -48,7 +48,9 @@
       var o = document.createElement('canvas'), oc = o.getContext('2d'); o.width = cols; o.height = rows;
       var iw = im.videoWidth || im.naturalWidth, ih = im.videoHeight || im.naturalHeight;
       var ar = cols / rows, sr = iw / ih, sw, sh, sx, sy;
-      if (sr > ar) { sh = ih; sw = sh * ar; sx = (iw - sw) / 2; sy = 0; } else { sw = iw; sh = sw / ar; sx = 0; sy = (ih - sh) / 2; }
+      var op = (im.tagName === 'IMG' ? getComputedStyle(im).objectPosition : '50% 50%').split(' '), fx = parseFloat(op[0]) / 100, fy = parseFloat(op[1] || op[0]) / 100;
+      if (!(fx >= 0 && fx <= 1)) fx = .5; if (!(fy >= 0 && fy <= 1)) fy = .5;
+      if (sr > ar) { sh = ih; sw = sh * ar; sx = (iw - sw) * fx; sy = 0; } else { sw = iw; sh = sw / ar; sx = 0; sy = (ih - sh) * fy; }
       try { oc.drawImage(im, sx, sy, sw, sh, 0, 0, cols, rows); px = oc.getImageData(0, 0, cols, rows).data; } catch (e) { px = null; }
     }
     c.fillStyle = '#F5F5F3'; var cs = cell * d;

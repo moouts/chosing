@@ -159,7 +159,7 @@ html.lm-lock,html.lm-lock body{overflow:hidden}
 .lead-modal__card{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);width:auto;height:auto;max-height:none;margin:0;padding:0;border-radius:0;background:#F5F5F3;color:#000;overflow:hidden;transform:none;clip-path:inset(0)}
 .lead-modal__media{position:relative;min-height:0;overflow:hidden;background:#111}
 .lead-modal__media image-slot,.lead-modal__video{position:absolute;inset:0;width:100%;height:100%}
-.lead-modal__video{display:block;object-fit:cover;object-position:center;filter:grayscale(1)}
+.lead-modal__video{display:block;object-fit:cover;object-position:64% 50%;filter:grayscale(1)}
 .lead-modal__dither{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;image-rendering:pixelated;opacity:0}
 .lead-modal__body{position:relative;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;padding:clamp(28px,6svh,72px) clamp(24px,5vw,96px) clamp(24px,4svh,48px)}
 .lead-modal__in,.lead-done{width:100%;max-width:660px;margin:auto 0}
@@ -378,7 +378,7 @@ html body footer.ft .ft__addr:not(#_){font-size:18px}
 .lead-modal .lead-modal__body{order:1;padding-left:80px;padding-right:clamp(32px,4vw,72px)}
 .lead-modal .lead-modal__close{top:32px;right:32px}
 }
-.lead-modal .lead-modal__title{font:400 min(clamp(36px,4.6vw,80px),7.4svh)/1.02 var(--f);letter-spacing:-.03em;color:#fff}
+.lead-modal .lead-modal__title{font:400 min(clamp(32px,4vw,68px),6.4svh)/1.02 var(--f);letter-spacing:-.03em;color:#fff}
 .lead-modal .lead-modal__sub{font-size:min(21px,3.2svh);color:#c4c4c4}
 .lead-modal .lead-modal__field>svg{color:#8c8c8c}.lead-modal .lead-modal__field:focus-within>svg{color:#fff}
 .lead-modal .lead-modal__form input:not([type="checkbox"]),.lead-modal .lead-modal__form select{color:#fff;background-color:transparent;box-shadow:inset 0 0 0 1px #3a3a3a}
@@ -413,7 +413,7 @@ html body footer.ft .ft__addr:not(#_){font-size:18px}
 .lead-modal .lead-done__btn--fill:hover{background:transparent;color:#fff}
 .lead-modal .lead-done__ig{color:#fff}
 /* lead modal title on one line: content column wider than the old 660px cap, title never wraps */
-@media (min-width:901px){.lead-modal .lead-modal__in,.lead-modal .lead-done,.lead-modal .lead-modal__foot{max-width:none}.lead-modal .lead-modal__title{white-space:nowrap;font-size:min(clamp(36px,4.6vw,80px),7.4svh,3.9vw)}}
+@media (min-width:901px){.lead-modal .lead-modal__in,.lead-modal .lead-done,.lead-modal .lead-modal__foot{max-width:none}.lead-modal .lead-modal__title{white-space:nowrap;font-size:min(clamp(32px,4vw,68px),6.4svh,3.3vw)}}
 /* lead modal footer bar: same side margin as the header (28px), spanning the form column */
 @media (min-width:901px){.lead-modal .lead-modal__foot{max-width:none;width:auto;align-self:stretch;margin-left:calc(var(--hdr-pl,28px) - 80px);margin-right:calc(var(--hdr-pl,28px) - clamp(32px,4vw,72px))}}
 /* lead modal close = menu (3-line) button size: 40×40, 18px X */
