@@ -636,3 +636,11 @@ html .b-gen__btn .b-gen__ar{transition:transform .25s}
 .nav.scrolled~.nav-aux .nav__cta:not(#_){clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
 /* par de CTAs do hero: 4px entre os blocos chanfrados (ref.: botões divididos da TerraFirma) */
 .b-hero__ctas:not(#_){gap:4px}
+/* botão de menu (3 linhas) = o quadrado "+" da TerraFirma: sólido na cor do CTA, cantos esquerdos chanfrados,
+   4px depois do CTA. Hover/toque só escurecem o tom; o ícone não muda de cor. */
+.nav-aux .nav__mb-btn:not(#_):not(#__){--cut:10px;border:0;box-shadow:none;background:var(--h-cta-bg);color:var(--h-cta-fg);
+  clip-path:polygon(var(--cut) 0,100% 0,100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+.nav-aux .nav__mb-btn:not(#_):not(#__):active{background:color-mix(in srgb,var(--h-cta-bg) 82%,var(--h-cta-fg));color:var(--h-cta-fg)}
+@media (hover:hover){.nav-aux .nav__mb-btn:not(#_):not(#__):hover{background:color-mix(in srgb,var(--h-cta-bg) 82%,var(--h-cta-fg));color:var(--h-cta-fg)}}
+.nav-aux .nav__mb-btn:not(#_):not(#__):focus-visible{outline:2px solid var(--h-cta-fg);outline-offset:-7px}
+@media (min-width:768px){.nav.scrolled~.nav-aux .nav__mb-btn:not(#_):not(#__){margin-left:4px}}
