@@ -16,7 +16,9 @@
       var r = box.getBoundingClientRect(), k = dpr(); if (Math.round(r.width * k) !== cv.width || Math.round(r.height * k) !== cv.height) st.size(); if (!st.ok) return;
       x1.drawImage(st.img, 0, 0); var last = -1;
       for (var n = 0; n < ops.length; n += 3) { var c = ops[n + 2]; if (c !== last) { x1.fillStyle = PAL[c]; last = c; } x1.fillRect(ops[n], ops[n + 1], 1, 1); }
-      var F = st.show, W = d.w * F, H = d.h * F, x = Math.round((cv.width - W) / 2), y = Math.round((cv.height - H) * (d.cover ? d.fy : .5));
+      var F = st.show, W = d.w * F, H = d.h * F, fx = parseFloat(box.dataset.fx), x = Math.round((cv.width - W) / 2), y = Math.round((cv.height - H) * (d.cover ? d.fy : .5));
+      /* data-fx: ponto da arte (0–1 na largura) que fica no centro do quadro quando o corte é retrato; o fundo da arte é liso, então a sobra vira fundo */
+      if (!isNaN(fx) && W > cv.width * 1.15) x = Math.max(cv.width - W, Math.round(cv.width / 2 - fx * W));
       ctx.imageSmoothingEnabled = false; ctx.fillStyle = PAL[d.bg]; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(c1, x, y, W, H);
       cv.style.opacity = '1'; if (po) po.style.visibility = 'hidden';
     };

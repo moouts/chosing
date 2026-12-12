@@ -160,3 +160,5 @@
 }
 /* título em uma linha só, em qualquer largura */
 .csec__title{white-space:nowrap;text-wrap:nowrap;font-size:clamp(26px,8.2vw,132px)}
+/* "Atendimento ao Cliente" ocupa a primeira tela inteira; "Quero meu projeto" só aparece ao rolar */
+.contact > .csec:first-of-type{min-height:calc(100svh - clamp(128px, 17vh, 248px));display:flex;flex-direction:column;justify-content:center;padding-bottom:clamp(48px,8vh,96px);box-sizing:border-box}
