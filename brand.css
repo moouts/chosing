@@ -726,3 +726,8 @@ html .b-gen__btn .b-gen__ar{transition:transform .25s}
 .nav-aux .nav__mb-btn:not(#_):not(#__) .nav__mb-i{translate:2px 0}
 /* hero claro: os dois botões colados, sem vão */
 .b-hero--light .b-hero__ctas:not(#_):not(#__){gap:0}
+/* hero da home e botões "Ver soluções" dos cards de Para quem: só o rótulo com o chanfro, sem o quadrado ↗ */
+:is(.b-hero__ctas .btn-pill,.b-hero__ctas .tlink,.pq__btn):not(#_):not(#__):not(#___){margin-right:0;
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
+:is(.b-hero__ctas .btn-pill,.b-hero__ctas .tlink,.pq__btn):not(#_):not(#__):not(#___)::after,
+:is(.b-hero__ctas .btn-pill,.b-hero__ctas .tlink,.pq__btn):not(#_):not(#__):not(#___)::before{content:none}

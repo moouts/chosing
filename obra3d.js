@@ -285,6 +285,30 @@
       rng.addEventListener('pointerdown', function () { rng.__wasPlaying = playing; setPlaying(false); });
       rng.addEventListener('change', function () { rng.__drag = false; if (rng.__wasPlaying && !RM) setPlaying(true); });
     }
+    /* sincronizada com o card "Agente CHOSING© // em execução": cada etapa do agente constrói a sua fatia da obra
+       (a etapa i de n leva a obra de i/n a (i+1)/n do total no tempo da etapa); a última segura o prédio pronto */
+    var agent = sec && sec.querySelector('[data-console]');
+    if (agent) {
+      var FULL = NST * STEP - .02, seg = null;
+      if (RM) T = FULL;
+      else {
+        agent.addEventListener('agent-step', function (e) {
+          var d = e.detail; seg = { a: d.i / d.n * FULL, b: (d.i + 1) / d.n * FULL, t0: performance.now(), ms: d.dur * 1000 };
+          if (d.i === 0) T = 0;
+          start();
+        });
+        loop = function (now) {
+          raf = 0; if (!vis || !seg) return;
+          var k = Math.min(1, (now - seg.t0) / seg.ms);
+          T = Math.max(T, seg.a + (seg.b - seg.a) * k);
+          draw(); if (k < 1) raf = requestAnimationFrame(loop);
+        };
+        start = function () { if (!raf && vis && seg) raf = requestAnimationFrame(loop); };
+        /* o console já pintou a etapa 1 antes deste script: começa por ela */
+        var n0 = agent.querySelectorAll('.st-step').length || 5;
+        seg = { a: 0, b: FULL / n0, t0: performance.now(), ms: 3000 };
+      }
+    }
     new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) start(); }, { rootMargin: '80px' }).observe(fig);
     if (window.ResizeObserver) new ResizeObserver(function () { size(); }).observe(cv); else addEventListener('resize', size);
     size();

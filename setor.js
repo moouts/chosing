@@ -17,6 +17,8 @@
       var s = li.querySelector('.st-step__s');
       if (s) s.textContent = LABEL[st];
     });
+    /* a obra em pixel art (obra3d.js) acompanha a etapa ativa */
+    box.dispatchEvent(new CustomEvent('agent-step', { bubbles: true, detail: { i: active, n: steps.length, dur: 3 } }));
   }
   if (RM) { paint(steps.length - 1); return; }
 

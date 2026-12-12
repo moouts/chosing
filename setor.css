@@ -229,9 +229,9 @@
 @media (hover:hover){.st-more:hover .st-more__i{transform:translateX(3px)}}
 @media (prefers-reduced-motion:reduce){.st-more__i{transition:none}}
 /* textos dos cards de uso (carrossel "Onde a inteligência entra"): um pouco maiores */
-.st-uses--car .st-use__p{font-size:clamp(18px,1.45vw,20px);line-height:1.45;max-width:36ch}
+.st-uses--car .st-use__p{font-size:clamp(20px,1.6vw,22px);line-height:1.45;max-width:36ch}
 /* cards de O que criamos: texto um pouco maior */
-.st-caps--cards .st-cap__p{font-size:clamp(18px,1.45vw,20px);line-height:1.45}
+.st-caps--cards .st-cap__p{font-size:clamp(20px,1.6vw,22px);line-height:1.45}
 /* setas de navegação: brancas com contorno de 1px que acompanha o chanfro.
    O fundo do botão é o fio (preto); o ::before, recuado 1px e com o chanfro compensado em .41px, pinta o miolo branco.
    Hover/toque: miolo preto e seta branca (troca seca, sem transição). */
@@ -244,3 +244,12 @@
 .st-car__btn:not(#_):focus-visible{--in:#000;background:var(--ln);color:#F5F5F3;box-shadow:none;outline:2px solid #F5F5F3;outline-offset:-7px}
 .st-car__btn:not(#_):disabled{opacity:.35;cursor:default}
 @media (hover:hover){.st-car__btn:not(#_):disabled:hover{--in:#fff;color:#000}}
+/* setas do carrossel sem contorno: o fio assume a cor do miolo (branco; preto no hover/toque/foco) */
+.st-car__btn:not(#_){--ln:var(--in)}
+/* obra em pixel art na coluna da esquerda, ao lado do console do agente, sobre o título; sem barra de controles */
+.st-head{align-items:stretch}
+.st-head__l{grid-column:1/span 6;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(32px,4vw,56px);min-width:0}
+.st-head__l .ab-h2{margin:0}
+.st-head .ob{flex:1;display:flex;margin:0;min-height:320px}
+.st-head .ob__stage{flex:1;height:auto;min-height:320px}
+@media (max-width:1100px){.st-head__l{grid-column:1/-1}.st-head .ob{min-height:0}.st-head .ob__stage{flex:none;width:100%;height:min(62vw,520px)}}
