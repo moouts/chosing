@@ -725,9 +725,12 @@ html .b-gen__btn .b-gen__ar{transition:transform .25s}
 /* ícone do menu: compensação óptica do chanfro da esquerda (o miolo visível do polígono fica deslocado para a direita) */
 .nav-aux .nav__mb-btn:not(#_):not(#__) .nav__mb-i{translate:2px 0}
 /* hero claro: os dois botões colados, sem vão */
-.b-hero--light .b-hero__ctas:not(#_):not(#__){gap:0}
+.b-hero--light .b-hero__ctas:not(#_):not(#__){gap:2px}
 /* hero da home e botões "Ver soluções" dos cards de Para quem: só o rótulo com o chanfro, sem o quadrado ↗ */
 :is(.b-hero__ctas .btn-pill,.b-hero__ctas .tlink,.pq__btn):not(#_):not(#__):not(#___){margin-right:0;
   clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
 :is(.b-hero__ctas .btn-pill,.b-hero__ctas .tlink,.pq__btn):not(#_):not(#__):not(#___)::after,
 :is(.b-hero__ctas .btn-pill,.b-hero__ctas .tlink,.pq__btn):not(#_):not(#__):not(#___)::before{content:none}
+/* "Ver soluções": preto no card claro (órgãos), branco no card escuro (companhias) */
+.pq__card--o .pq__btn:not(#_):not(#__):not(#___):not(#____){--b-bg:#000;--b-hv:#3A3A3A;--b-fg:#F5F5F3}
+.pq__card--e .pq__btn:not(#_):not(#__):not(#___):not(#____){--b-bg:#fff;--b-hv:#D4D4D2;--b-fg:#000}

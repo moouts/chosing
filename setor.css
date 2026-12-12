@@ -253,3 +253,21 @@
 .st-head .ob{flex:1;display:flex;margin:0;min-height:320px}
 .st-head .ob__stage{flex:1;height:auto;min-height:320px}
 @media (max-width:1100px){.st-head__l{grid-column:1/-1}.st-head .ob{min-height:0}.st-head .ob__stage{flex:none;width:100%;height:min(62vw,520px)}}
+/* links "Entenda…" um pouco mais abaixo do texto; badges dos cards um pouco maiores */
+.st-cap__p .st-more:not(#_){margin-top:20px}
+.st-cap__tags li:not(#_){height:32px;padding:0 12px;font-size:12px}
+/* carrossel "Onde a inteligência entra": 3 cards e meio, o meio card cortado na borda direita da tela.
+   A faixa vai até a borda da janela; os cards que passam da margem esquerda somem em fade, sem corte seco. */
+.ab-sec:has(> .st-car){overflow-x:clip}
+.st-car:not(#_){overflow:visible;margin-right:calc(-1 * var(--pad-x))}
+.st-uses--car .st-use:not(#_){flex-basis:calc((100% - 48px) / 3.5);transition:opacity .5s cubic-bezier(.22,1,.36,1)}
+.st-uses--car .st-use.is-out:not(#_){opacity:0}
+.st-car.is-jump .st-use:not(#_){transition:none}
+@media (max-width:1100px){.st-uses--car .st-use:not(#_){flex-basis:calc((100% - 32px) / 2.5)}}
+@media (max-width:767px){.st-uses--car .st-use:not(#_){flex-basis:calc((100% - 12px) / 1.25)}}
+@media (prefers-reduced-motion:reduce){.st-uses--car .st-use:not(#_){transition:none}}
+/* obra um pouco maior: coluna da esquerda com 7 colunas da grade */
+.st-head__l:not(#_){grid-column:1/span 7}
+@media (max-width:1100px){.st-head__l:not(#_){grid-column:1/-1}}
+/* obra maior: altura própria (a escala da pixel art é inteira e só sobe a partir de ~460px a 1280) */
+@media (min-width:1101px){.st-head .ob:not(#_){flex:none;min-height:0}.st-head .ob__stage:not(#_){flex:none;width:100%;height:clamp(420px,36vw,600px);min-height:0}.st-head__l:not(#_){gap:40px}}

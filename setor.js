@@ -17,10 +17,39 @@
       var s = li.querySelector('.st-step__s');
       if (s) s.textContent = LABEL[st];
     });
-    /* a obra em pixel art (obra3d.js) acompanha a etapa ativa */
-    box.dispatchEvent(new CustomEvent('agent-step', { bubbles: true, detail: { i: active, n: steps.length, dur: 3 } }));
+    /* a obra em pixel art (obra3d.js) acompanha a etapa ativa (modo por tempo) */
+    if (!scrollMode) box.dispatchEvent(new CustomEvent('agent-step', { bubbles: true, detail: { i: active, n: steps.length, dur: 3 } }));
   }
+  var scrollMode = false;
   if (RM) { paint(steps.length - 1); return; }
+
+  /* modo scroll (GSAP ScrollTrigger): as etapas avançam com a rolagem. No desktop o bloco obra + console fica fixo
+     enquanto as 5 etapas passam (~55% da altura da tela por etapa); no tablet/celular, sem fixar, a rolagem do bloco conduz as etapas. */
+  var G = window.gsap, ST = window.ScrollTrigger;
+  if (G && ST) {
+    scrollMode = true; box.setAttribute('data-scroll', '');
+    G.registerPlugin(ST);
+    var n = steps.length, head = box.closest('.st-head') || box, lastA = -1;
+    var fmt2 = function (v) { return ('0' + Math.floor(v / 60)).slice(-2) + ':' + ('0' + v % 60).slice(-2); };
+    var setP = function (p) {
+      p = Math.max(0, Math.min(1, p)); box.__p = p;
+      var a = p >= .985 ? n : Math.min(n - 1, Math.floor(p * n));
+      if (a !== lastA) { lastA = a; paint(a); }
+      if (time) time.textContent = fmt2(Math.round(p * n * 3));
+      box.dispatchEvent(new CustomEvent('agent-progress', { bubbles: true, detail: { p: p } }));
+    };
+    setP(0);
+    var mm = G.matchMedia();
+    mm.add('(min-width:1101px) and (min-height:760px)', function () {
+      ST.create({ trigger: head, start: 'center center', end: function () { return '+=' + Math.round(innerHeight * .55 * n); },
+        pin: true, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: function (st) { setP(st.progress); } });
+    });
+    mm.add('(max-width:1100px), (max-height:759px)', function () {
+      ST.create({ trigger: head, start: 'top 70%', end: 'bottom 85%', onUpdate: function (st) { setP(st.progress); } });
+    });
+    addEventListener('load', function () { ST.refresh(); });
+    return;
+  }
 
   var active = 0, sec = 0, visible = true, tick = null, hold = 0;
   function fmt(n) { return ('0' + Math.floor(n / 60)).slice(-2) + ':' + ('0' + n % 60).slice(-2); }
@@ -51,9 +80,17 @@
   real.forEach(function (el) { ul.appendChild(cl(el)); });
   var idx = n, step = 0, busy = false;
   function measure() { var a = ul.children[0], b = ul.children[1]; step = b.getBoundingClientRect().left - a.getBoundingClientRect().left; }
+  var kids = [].slice.call(ul.children);
+  /* os cards à esquerda do primeiro visível somem em fade enquanto saem pela margem (em vez de serem cortados por uma borda) */
+  function fade(anim) {
+    if (!anim) car.classList.add('is-jump');
+    kids.forEach(function (li, i) { li.classList.toggle('is-out', i < idx); });
+    if (!anim) { void car.offsetWidth; car.classList.remove('is-jump'); }
+  }
   function place(anim) {
-    ul.style.transition = anim && !RM ? 'transform .7s cubic-bezier(.65,0,.35,1)' : 'none';
+    ul.style.transition = anim && !RM ? 'transform .85s cubic-bezier(.22,1,.36,1)' : 'none';
     ul.style.transform = 'translate3d(' + (-idx * step) + 'px,0,0)';
+    fade(anim && !RM);
   }
   function norm() { busy = false; if (idx >= 2 * n) idx -= n; else if (idx < n) idx += n; place(false); }
   function go(d) { if (busy) return; busy = true; idx += d; place(true); if (RM) norm(); }
