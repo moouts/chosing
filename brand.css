@@ -734,3 +734,6 @@ html .b-gen__btn .b-gen__ar{transition:transform .25s}
 /* "Ver soluções": preto no card claro (órgãos), branco no card escuro (companhias) */
 .pq__card--o .pq__btn:not(#_):not(#__):not(#___):not(#____){--b-bg:#000;--b-hv:#3A3A3A;--b-fg:#F5F5F3}
 .pq__card--e .pq__btn:not(#_):not(#__):not(#___):not(#____){--b-bg:#fff;--b-hv:#D4D4D2;--b-fg:#000}
+/* logos novas do ecossistema: ABAP é quase quadrada, sobe um pouco para ter o mesmo peso visual */
+.b-eco .b-logos__track img[src*="/abap."]:not(#_){height:clamp(42px,4.2vw,64px);max-width:none}
+.b-eco .b-logos__track img[src*="/abes."]:not(#_){height:clamp(30px,3vw,46px);max-width:none}
