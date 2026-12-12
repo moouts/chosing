@@ -96,3 +96,22 @@
 .pj-list:not(.is-list) .pj-i__sec{grid-area:sec;display:block;font-size:18px;text-transform:uppercase;white-space:nowrap;color:#F5F5F3}
 .pj-list:not(.is-list) :is(.pj-i__ar,.pj-i__tags){display:none}
 @media (max-width:767px){.pj-list:not(.is-list){gap:56px}}
+/* topo: título no tamanho e peso do título do hero da home, em duas linhas; filtros na base do título, encostados na margem direita */
+.pj-top__row:not(#_){align-items:flex-end;justify-content:space-between;gap:24px 32px}
+.pj-top__t:not(#_){font-weight:400;font-size:min(56px,6.8svh,calc((58vw - 124px) / 13.4));line-height:1.02;letter-spacing:-.84px;text-wrap:nowrap}
+@media (min-width:768px) and (max-width:1100px){.pj-top__t:not(#_){font-size:min(56px,6.8svh,5.8vw)}}
+.pj-top__row .pj-filters:not(#_){margin:0;flex:none}
+/* filtros com o mesmo polígono dos botões (chanfro nos cantos direitos) e fio de 1px que acompanha o corte */
+.pj-filters .pj-pill:not(#_){--c:9px;--ln:#3A3A3A;--in:#000;isolation:isolate;height:44px;padding:0 20px;border:0;border-radius:0;background:var(--ln);color:#F5F5F3;
+  clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
+.pj-filters .pj-pill:not(#_)::after{content:none}
+.pj-filters .pj-pill:not(#_)::before{content:"";position:absolute;inset:1px;z-index:-1;background:var(--in);
+  clip-path:polygon(0 0,calc(100% - var(--c) + .41px) 0,100% calc(var(--c) - .41px),100% calc(100% - var(--c) + .41px),calc(100% - var(--c) + .41px) 100%,0 100%)}
+@media (hover:hover){.pj-filters .pj-pill:not(#_):hover{--ln:#F5F5F3}}
+.pj-filters .pj-pill[aria-pressed="true"]:not(#_){--ln:#F5F5F3;--in:#F5F5F3;color:#000}
+.pj-filters .pj-pill:not(#_):focus-visible{outline:2px solid #8C8C8C;outline-offset:-5px}
+@media (max-width:767px){.pj-top__row:not(#_){flex-direction:column;align-items:stretch}.pj-top__t:not(#_){font-size:28px;line-height:1.05;letter-spacing:-.02em}
+  .pj-top__row .pj-filters:not(#_){margin:0 calc(var(--pad-x) * -1)}}
+/* "Projetos / que assinamos" sempre em duas linhas: as linhas do reveal ficam em bloco e a quebra vale também no celular */
+.pj-top__t br:not(#_){display:inline}
+.pj-top__t .ln:not(#_):not(#__){display:block}

@@ -158,3 +158,5 @@
   .about-cta__actions { flex-wrap: wrap; }
   .about-cta__actions .about-cta__btn { flex: 1 1 auto; }
 }
+/* título em uma linha só, em qualquer largura */
+.csec__title{white-space:nowrap;text-wrap:nowrap;font-size:clamp(26px,8.2vw,132px)}

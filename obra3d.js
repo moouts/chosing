@@ -291,7 +291,17 @@
     if (agent) {
       var FULL = NST * STEP - .02, seg = null;
       if (RM) T = FULL;
-      else {
+      else if (agent.hasAttribute('data-scroll')) {
+        /* modo scroll: a obra segue o progresso da rolagem, com um leve amortecimento */
+        var tgt = (agent.__p || 0) * FULL; T = tgt;
+        agent.addEventListener('agent-progress', function (e) { tgt = e.detail.p * FULL; start(); });
+        loop = function () {
+          raf = 0; if (!vis) return;
+          var d = tgt - T; T = Math.abs(d) < .01 ? tgt : T + d * .2;
+          draw(); if (T !== tgt) raf = requestAnimationFrame(loop);
+        };
+        start = function () { if (!raf && vis) raf = requestAnimationFrame(loop); };
+      } else {
         agent.addEventListener('agent-step', function (e) {
           var d = e.detail; seg = { a: d.i / d.n * FULL, b: (d.i + 1) / d.n * FULL, t0: performance.now(), ms: d.dur * 1000 };
           if (d.i === 0) T = 0;
