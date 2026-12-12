@@ -87,3 +87,12 @@
 
 /* filtros: texto um pouco maior */
 .pj-filters .pj-pill{font-size:16px}
+/* modo grade: mesmo layout e tipografia dos cards de Projetos da home (mídia 25:24, nome + frente à esquerda, setor em caixa alta à direita) */
+.pj-list:not(.is-list){gap:clamp(64px,6vw,112px) var(--gut)}
+.pj-list:not(.is-list) .pj-i{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"m m" "name sec" "type sec";align-items:start;column-gap:16px;row-gap:0;font:400 clamp(18px,1.5vw,24px)/1.25 var(--f);letter-spacing:-.01em}
+.pj-list:not(.is-list) .pj-i__m{aspect-ratio:25/24;margin-bottom:18px;background:transparent}
+.pj-list:not(.is-list) .pj-i__name{font:inherit;font-size:21px;letter-spacing:-.01em;margin-bottom:4px;color:#F5F5F3}
+.pj-list:not(.is-list) .pj-i__type{grid-area:type;display:block;font-size:21px;color:#8C8C8C}
+.pj-list:not(.is-list) .pj-i__sec{grid-area:sec;display:block;font-size:18px;text-transform:uppercase;white-space:nowrap;color:#F5F5F3}
+.pj-list:not(.is-list) :is(.pj-i__ar,.pj-i__tags){display:none}
+@media (max-width:767px){.pj-list:not(.is-list){gap:56px}}

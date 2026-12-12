@@ -24,10 +24,10 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2" />
 <link rel="stylesheet" href="styles.css" />
 <link rel="stylesheet" href="index-mobile.css" />
-<link rel="stylesheet" href="brand.css?v=1794800000027" />
+<link rel="stylesheet" href="brand.css?v=1794800000028" />
 <link rel="stylesheet" href="chrome.css?v=7" />
 <link rel="stylesheet" href="sobre.css?v=2" />
-<link rel="stylesheet" href="setor.css?v=19" />
+<link rel="stylesheet" href="setor.css?v=20" />
 <style id="intro-critical">
 html{scrollbar-gutter:stable}
 html.intro-lock,html.intro-lock body{overflow:hidden!important;height:100%}
@@ -331,7 +331,7 @@ html.js [data-lines]:not(.is-split),html.js [data-words]:not(.is-split),html.js 
 <script src="assets/footer-logo-dots.js"></script>
 <script src="nav-transition.js"></script>
 <script src="sobre.js?v=1"></script>
-<script src="setor.js?v=1"></script>
+<script src="setor.js?v=3"></script>
 <script src="nav-mobile.js" defer></script>
 <script>(function(){var b=document.querySelector('.mo__tg');if(!b)return;var g=b.closest('.mo__grp');b.addEventListener('click',function(e){e.preventDefault();var info=document.querySelector('.mo__col--info');if(info&&!g.classList.contains('is-open')){info.style.height=info.getBoundingClientRect().height+'px';info.style.alignSelf='start'}var o=g.classList.toggle('is-open');if(info&&!o){setTimeout(function(){if(!g.classList.contains('is-open')){info.style.height='';info.style.alignSelf=''}},450)}b.setAttribute('aria-expanded',o);0});window.addEventListener('resize',function(){var info=document.querySelector('.mo__col--info');if(info&&!g.classList.contains('is-open')){info.style.height='';info.style.alignSelf=''}})})();</script>
 <script>/* snap footer cards to device pixels (fractional y blurs the 1px inset stroke) */(function(){var bs=document.querySelectorAll('.ft__cta .ft__box');if(!bs.length)return;var raf;function snap(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){var d=devicePixelRatio||1;bs.forEach(function(el){el.style.translate='';var r=el.getBoundingClientRect(),y=(r.top+scrollY)*d,x=r.left*d,oy=(Math.round(y)-y)/d,ox=(Math.round(x)-x)/d;el.style.translate=(Math.abs(ox)>.001||Math.abs(oy)>.001)?ox+'px '+oy+'px':''})})}window.addEventListener('load',snap);window.addEventListener('resize',snap);new ResizeObserver(snap).observe(document.body);})();</script>
