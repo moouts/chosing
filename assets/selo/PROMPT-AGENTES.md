@@ -17,16 +17,16 @@ Você vai aplicar o selo de procedência **"Secured by CHOSING©"** no rodapé d
    - HTML: `<script src="/chosing-selo.js" defer></script>` antes de `</body>`.
    - Next.js: `<Script src="/chosing-selo.js" strategy="lazyOnload" />` no layout.
    - Outros frameworks: o equivalente a um script estático com carregamento adiado.
-3. Insira o selo no rodapé, sempre como link para a página do selo, em nova aba:
+3. Insira o selo no rodapé, sempre como link para o site da CHOSING, em nova aba:
 
 ```html
-<a class="chosing-seal" href="[URL da página do selo]" target="_blank" rel="noopener"
+<a class="chosing-seal" href="https://chosingdept.com.br" target="_blank" rel="noopener"
    aria-label="Secured by CHOSING©, AI-First Standard CDS-AI v1.0. Abre em nova aba">
   <chosing-selo></chosing-selo>
 </a>
 ```
 
-   - `[URL da página do selo]`: use a URL oficial que a CHOSING informar. Se não tiver, mantenha o placeholder e avise no resumo final; nunca invente uma URL.
+   - O link é sempre `https://chosingdept.com.br`. Não troque por outro endereço.
    - Em React/JSX, `<chosing-selo></chosing-selo>` funciona como está (custom element). Em TypeScript, declare o elemento em `JSX.IntrinsicElements` se o build reclamar.
    - Com SSR, o elemento é registrado só no navegador; não precisa de nenhum código no servidor.
 
@@ -34,17 +34,17 @@ Você vai aplicar o selo de procedência **"Secured by CHOSING©"** no rodapé d
 
 ```css
 /* Selo CHOSING: tamanho, respiro e foco. Não aplicar filtros, sombras, bordas ou cores. */
-.chosing-seal{display:inline-block;line-height:0;margin:calc(var(--selo-w,280px) * .1) 0}
-.chosing-seal chosing-selo{width:var(--selo-w,280px)}
+.chosing-seal{display:inline-block;line-height:0;margin:calc(var(--selo-w,176px) * .1) 0}
+.chosing-seal chosing-selo{width:var(--selo-w,176px)}
 .chosing-seal:focus-visible{outline:2px solid currentColor;outline-offset:6px}
 @media (max-width:767px){
-  .chosing-seal{--selo-w:220px;display:block;width:var(--selo-w);margin:32px auto}
+  .chosing-seal{--selo-w:168px;display:block;width:var(--selo-w);margin:24px auto}
 }
 ```
 
 ## Posição e tamanho
-- **Desktop:** no rodapé, alinhado ao bloco de informações legais ou de créditos (canto direito ou junto ao copyright). Largura de 240 a 320 px (padrão: 280 px).
-- **Mobile (até 767 px):** no fim do rodapé, centralizado, antes da linha de copyright, com 200 a 240 px (padrão: 220 px).
+- **Desktop:** no rodapé, alinhado ao bloco de informações legais ou de créditos (canto direito ou junto ao copyright). Largura de 160 a 200 px (padrão: 176 px, cerca de 74 px de altura).
+- **Mobile (até 767 px):** no fim do rodapé, centralizado, antes da linha de copyright, com 150 a 180 px (padrão: 168 px).
 - **Peso visual:** igual ao do logo do grupo do cliente, nunca maior que o logo principal do cliente.
 - **Respiro:** nada encostado no selo; no mínimo 24 px de botões flutuantes (chat, WhatsApp, cookies).
 - **Fundo:** funciona em rodapé claro ou escuro. Evite fundos com imagem ou padrão atrás do selo.
@@ -66,8 +66,8 @@ Você vai aplicar o selo de procedência **"Secured by CHOSING©"** no rodapé d
 ## Verificação antes de entregar
 1. Abra o site em 1440, 1280, 768, 390 e 360 px de largura: o selo aparece inteiro, sem scroll horizontal (`document.documentElement.scrollWidth === clientWidth`).
 2. Console sem erros novos.
-3. O link abre a página do selo em nova aba, e o foco por teclado mostra o contorno.
+3. O link abre `https://chosingdept.com.br` em nova aba, e o foco por teclado mostra o contorno.
 4. Em rodapé claro e escuro, o selo fica legível, sem nada sobreposto.
 5. Lighthouse mobile sem queda de Performance ou Acessibilidade em relação a antes.
 
-No resumo final, informe: onde o arquivo foi colocado, em qual componente o selo entrou, a URL usada no link (ou que ficou o placeholder) e prints do rodapé no desktop e no mobile.
+No resumo final, informe: onde o arquivo foi colocado, em qual componente o selo entrou, confirme que o link aponta para `https://chosingdept.com.br` e envie prints do rodapé no desktop e no mobile.
