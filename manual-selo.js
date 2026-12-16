@@ -55,8 +55,8 @@ const err=(t,vis,bg='#F5F5F3')=>`<div class="b no np" style="display:grid;grid-t
 X.seloRegras=()=>add('Selo — Regras e erros','',`<div class="pd">${hd('02 // Selo CHOSING — Regras de uso','Tamanho mínimo, link sempre, oito erros.')}
 <div class="g" style="grid-template-columns:520px minmax(0,1fr)">
 <div class="g" style="grid-template-rows:auto 1fr">
-<div class="b" style="gap:18px"><p class="lbl">Tamanho mínimo · em escala real</p>${[['Holográfico','240 px · rec. 280–320',SH(240)]].map(([a,b,v])=>`<div class="fx" style="align-items:center;gap:20px;justify-content:space-between"><div class="col" style="gap:4px"><span class="mt">${a}</span><span class="sm dim" style="font-size:15px">${b}</span></div>${v}</div>`).join('')}</div>
-<div class="b" style="gap:0"><p class="lbl" style="margin-bottom:8px">Usar</p>${ul(['Só em produtos que a CHOSING construiu ou opera.','Com a versão e o ano corretos.','Sempre com link e texto alternativo.'])}</div></div>
+<div class="b" style="gap:18px"><p class="lbl">Tamanho · em escala real</p>${[['Desktop','176 px · de 160 a 200',176],['Mobile','168 px · de 150 a 180',168]].map(([a,b,w])=>`<div class="fx" style="align-items:center;gap:20px;justify-content:space-between"><div class="col" style="gap:4px"><span class="mt">${a}</span><span class="sm dim" style="font-size:15px">${b}</span></div><chosing-selo style="width:${w}px"></chosing-selo></div>`).join('')}</div>
+<div class="b" style="gap:0"><p class="lbl" style="margin-bottom:8px">Usar</p>${ul(['Só em produtos que a CHOSING construiu ou opera.','Com a versão e o ano corretos.','Sempre com link para chosingdept.com.br e texto alternativo.'])}</div></div>
 <div class="g" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1fr 1fr">
 ${err('Esticar ou distorcer.',SH(240,'transform:scaleX(1.4)'))}
 ${err('Recolorir ou aplicar filtros.',SH(240,'filter:hue-rotate(150deg) saturate(2.4)'))}
@@ -99,11 +99,11 @@ X.seloPrompt=()=>add('Selo — Prompt para agentes de IA','',`<div class="pd">${
 /* 08 download */
 X.seloKit=()=>add('Selo — Download do kit','',`<div class="pd">${hd('02 // Selo CHOSING — Download','Tudo o que o time do cliente precisa.')}
 <div class="g" style="grid-template-columns:1fr 1fr">
-<div class="b k" style="justify-content:space-between"><div class="col" style="gap:28px"><p class="lbl">Kit do selo · ZIP · 0,4 MB</p><a href="${KIT}" download="chosing-selo-kit.zip" style="display:flex;align-items:center;justify-content:space-between;gap:24px;background:${P};color:#000;padding:30px 34px;text-decoration:none"><span class="t4" style="font-size:52px">Baixar kit do selo</span>${M.ic('download','contorno',56)}</a>
+<div class="b k" style="justify-content:space-between"><div class="col" style="gap:28px"><p class="lbl">Kit do selo · ZIP · 68 KB</p><a href="${KIT}" download="chosing-selo-kit.zip" style="display:flex;align-items:center;justify-content:space-between;gap:24px;background:${P};color:#000;padding:30px 34px;text-decoration:none"><span class="t4" style="font-size:52px">Baixar kit do selo</span>${M.ic('download','contorno',56)}</a>
 <div class="col" style="gap:10px"><p class="mt cg">No PDF, use o endereço público:</p><p class="t5" style="font-size:28px;word-break:break-all">${V('URL pública do kit, a validar')}</p><p class="sm cg">Link relativo só funciona na versão HTML. Quando a URL pública existir, ela entra aqui como link clicável.</p></div></div>
-<div class="fx" style="align-items:center;gap:24px">${SH(300)}</div></div>
-<div class="b" style="gap:0"><p class="lbl" style="margin-bottom:10px">Conteúdo do kit · 4 arquivos</p><ul class="rows">${[['chosing-selo-holografico.png','adesivo holográfico, a única versão do selo','84 KB'],['chosing-selo-holografico@2x.png','o mesmo, em 2x para telas de alta densidade','298 KB'],['chosing-selo-snippet.html','HTML + CSS prontos para o rodapé','2 KB'],['README.md','regras de uso em 1 página','1 KB']].map(([a,b,c])=>`<li style="display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:18px 0"><span class="mt">${a}</span><span class="mt dim">${c}</span><span class="sm" style="grid-column:1/-1">${b}</span></li>`).join('')}</ul>
-<p class="sm dim" style="margin-top:auto">Fonte: foto do adesivo original.</p></div>
+<div class="fx" style="align-items:center;gap:24px"><chosing-selo style="width:300px"></chosing-selo></div></div>
+<div class="b" style="gap:0"><p class="lbl" style="margin-bottom:10px">Conteúdo do kit · 3 arquivos</p><ul class="rows">${[['chosing-selo.js','o selo holográfico como componente web <chosing-selo>, arquivo único e sem dependências','90 KB'],['PROMPT-AGENTES.md','prompt para agentes de IA aplicarem o selo no rodapé do cliente','5 KB'],['README.md','regras de uso em 1 página','2 KB']].map(([a,b,c])=>`<li style="display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:18px 0"><span class="mt">${a}</span><span class="mt dim">${c}</span><span class="sm" style="grid-column:1/-1">${b.replace(/</g,'&lt;')}</span></li>`).join('')}</ul>
+<p class="sm dim" style="margin-top:auto">Link do selo: https://chosingdept.com.br, em nova aba.</p></div>
 </div></div>`);
 /* cap 10 — adesivo físico */
 X.seloFisico=()=>add('Aplicações — Selo holográfico físico','',`<div class="pd" style="grid-template-rows:auto minmax(0,1fr)"><p class="lbl">09 // Aplicações — Selo holográfico físico</p>
