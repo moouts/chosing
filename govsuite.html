@@ -24,7 +24,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden!important;height:100%}
 <link rel="stylesheet" href="case.css?v=2" />
 <link rel="stylesheet" href="case-lysch.css?v=2" />
 <link rel="stylesheet" href="case-cta.css" />
-<link rel="stylesheet" href="case-govsuite.css?v=7" />
+<link rel="stylesheet" href="case-govsuite.css?v=8" />
 <script src="image-slot.js" defer></script>
 <link rel="icon" type="image/png" href="assets/favicon-light.png?v=2" media="(prefers-color-scheme: light)" />
 <link rel="icon" type="image/png" href="assets/favicon-dark.png?v=2" media="(prefers-color-scheme: dark)" />
@@ -94,7 +94,10 @@ html.intro-lock,html.intro-lock body{overflow:hidden!important;height:100%}
       <h1 class="cz-intro__lead"><span class="cz-intro__name">GovSuite.</span> ERP municipal com IA própria: a prefeitura inteira em um sistema só.</h1>
       <p class="cz-intro__tag">GovTech</p>
     </div>
-    <figure class="cz-intro__media reveal reveal--delay-1"><img src="assets/govsuite/govsuite-hero.jpg" alt="Página inicial do site da GovSuite: “A prefeitura inteira, em um sistema só.” ao lado do menu do painel em perspectiva" width="2400" height="1500" fetchpriority="high" decoding="async"></figure>
+    <div class="cz-intro__stack">
+    <figure class="cz-intro__media gs-glass reveal reveal--delay-1"><video src="assets/govsuite/govsuite-liquid-glass.mp4" poster="assets/govsuite/govsuite-liquid-glass-poster.jpg" width="1920" height="1080" autoplay muted loop playsinline preload="auto" aria-label="Símbolo da GovSuite em vidro líquido"></video></figure>
+    <figure class="cz-intro__media reveal reveal--delay-2"><img src="assets/govsuite/govsuite-hero.jpg" alt="Página inicial do site da GovSuite: “A prefeitura inteira, em um sistema só.” ao lado do menu do painel em perspectiva" width="2400" height="1500" fetchpriority="high" decoding="async"></figure>
+    </div>
   </section>
   <section class="cz-about">
     <h2 class="cz-about__k reveal">Sobre</h2>
@@ -353,5 +356,6 @@ html.intro-lock,html.intro-lock body{overflow:hidden!important;height:100%}
 <script>(function(){var b=document.querySelector('.mo__tg');if(!b)return;var g=b.closest('.mo__grp');b.addEventListener('click',function(e){e.preventDefault();var info=document.querySelector('.mo__col--info');if(info&&!g.classList.contains('is-open')){info.style.height=info.getBoundingClientRect().height+'px';info.style.alignSelf='start'}var o=g.classList.toggle('is-open');if(info&&!o){setTimeout(function(){if(!g.classList.contains('is-open')){info.style.height='';info.style.alignSelf=''}},700)}b.setAttribute('aria-expanded',o);0});window.addEventListener('resize',function(){var info=document.querySelector('.mo__col--info');if(info&&!g.classList.contains('is-open')){info.style.height='';info.style.alignSelf=''}})})();</script>
 <script>/* snap footer cards to device pixels (fractional y blurs the 1px inset stroke) */(function(){var bs=document.querySelectorAll('.ft__cta .ft__box');if(!bs.length)return;var raf;function snap(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){var d=devicePixelRatio||1;bs.forEach(function(el){el.style.translate='';var r=el.getBoundingClientRect(),y=(r.top+scrollY)*d,x=r.left*d,oy=(Math.round(y)-y)/d,ox=(Math.round(x)-x)/d;el.style.translate=(Math.abs(ox)>.001||Math.abs(oy)>.001)?ox+'px '+oy+'px':''})})}window.addEventListener('load',snap);window.addEventListener('resize',snap);new ResizeObserver(snap).observe(document.body);})();</script>
 <script src="case-cta.js"></script>
+<script>if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll(".gs-glass video").forEach(function(v){v.removeAttribute("autoplay");v.pause()})</script>
 </body>
 </html>

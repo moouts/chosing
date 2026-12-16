@@ -26,3 +26,6 @@ html:has(.case--light),body:has(.case--light){background:#fff}
 /* ficha do projeto sem a linha de cima e sem a linha depois da última linha */
 .case--light .cz-credits__l{border-top:0}
 .case--light .cz-credits__r:last-child{border-bottom:0}
+/* card do símbolo em vidro líquido acima do hero */
+.cz-intro__stack{display:flex;flex-direction:column;gap:clamp(12px,1.4vw,20px);min-width:0}
+.cz-intro__media.gs-glass{aspect-ratio:16/9;background:#E0E0E2}
