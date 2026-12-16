@@ -72,8 +72,8 @@
       el.classList.add('is-hot');
       var src = el.getAttribute('data-video'), po = el.getAttribute('data-poster'), v = pv.querySelector('video');
       if (!v) { v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); pv.appendChild(v); }
-      if (v.getAttribute('src') !== src) { v.poster = po; v.src = src; }
-      if (!RM) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      if (v.getAttribute('src') !== (src || null)) { v.poster = po; if (src) v.src = src; else { v.removeAttribute('src'); v.load(); } }
+      if (src && !RM) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
       pv.classList.add('active');
     }
     list.addEventListener('mousemove', function (e) {
