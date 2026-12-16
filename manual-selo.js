@@ -3,6 +3,7 @@
 const {CH,V,L,LW,LK,hd,add,X}=M;const P='#F5F5F3';
 const AL='Secured by CHOSING, AI-First Standard CDS-AI v1.0, 2026';
 const HOLO='assets/selo/png/chosing-selo-holografico-2x.png';
+const SN=(w,st='')=>`<img src="assets/selo/png/chosing-selo-prism.png" alt="Secured by CHOSING©, AI-First Standard CDS-AI v1.0, 2026" style="display:block;width:${w}px;height:auto;flex:none;${st}">`;
 const SH=(w,st='')=>`<img src="${HOLO}" alt="Secured by CHOSING, AI-First Standard CDS-AI v1.0, 2026" style="display:block;width:${w}px;height:auto;flex:none;${st}">`;
 const ul=a=>`<ul class="rows">${a.map(t=>`<li class="sm" style="padding:11px 0">${t}</li>`).join('')}</ul>`;
 const num=(n,inv)=>`<span style="display:inline-grid;place-items:center;width:30px;height:30px;flex:none;background:${inv?P:'#000'};color:${inv?'#000':P};font:500 15px/1 var(--f)">${n}</span>`;
@@ -58,14 +59,14 @@ X.seloRegras=()=>add('Selo — Regras e erros','',`<div class="pd">${hd('02 // S
 <div class="b" style="gap:18px"><p class="lbl">Tamanho · em escala real</p>${[['Desktop','176 px · de 160 a 200',176],['Mobile','168 px · de 150 a 180',168]].map(([a,b,w])=>`<div class="fx" style="align-items:center;gap:20px;justify-content:space-between"><div class="col" style="gap:4px"><span class="mt">${a}</span><span class="sm dim" style="font-size:15px">${b}</span></div><chosing-selo style="width:${w}px"></chosing-selo></div>`).join('')}</div>
 <div class="b" style="gap:0"><p class="lbl" style="margin-bottom:8px">Usar</p>${ul(['Só em produtos que a CHOSING construiu ou opera.','Com a versão e o ano corretos.','Sempre com link para chosingdept.com.br e texto alternativo.'])}</div></div>
 <div class="g" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1fr 1fr">
-${err('Esticar ou distorcer.',SH(240,'transform:scaleX(1.4)'))}
-${err('Recolorir ou aplicar filtros.',SH(240,'filter:hue-rotate(150deg) saturate(2.4)'))}
-${err('Tirar a moldura.',`<div style="width:240px;clip-path:inset(4% 4% 4% 4%)"><div style="margin:-2% -2%">${SH(250)}</div></div><div style="position:absolute;inset:0;display:grid;place-items:center;pointer-events:none"><div style="width:240px;height:94px;outline:14px solid #F5F5F3;outline-offset:-6px"></div></div>`)}
-${err('Trocar textos ou a versão.',`<div style="position:relative">${SH(240)}<span style="position:absolute;left:104px;bottom:9px;background:#F5F5F3;font:400 11px/1 var(--f);padding:2px 4px 2px 0">CDS-AI · v3.2</span></div>`)}
-${err('Maior que o logo do cliente.',`<div class="col" style="gap:14px;align-items:center"><span class="mt" style="font-size:11px;border:1px solid #000;padding:4px 8px">LOGO CLIENTE</span>${SH(250)}</div>`)}
-${err('Colado em outro selo ou botão.',`<div class="fx" style="align-items:center">${SH(190)}<span class="mt" style="background:#000;color:${P};padding:12px 14px;font-size:11px">FALE CONOSCO</span></div>`)}
-${err('Fundo de baixo contraste.',SH(240),'#D4D4D2')}
-${err('Em produto que a CHOSING não fez.',`<div class="col" style="gap:12px;align-items:center"><span class="sm" style="font-size:13px">[produto de terceiros]</span>${SH(220)}</div>`)}
+${err('Esticar ou distorcer.',SN(240,'transform:scaleX(1.4)'))}
+${err('Recolorir ou aplicar filtros.',SN(240,'filter:sepia(1) hue-rotate(150deg) saturate(3.2)'))}
+${err('Tirar a moldura.',`<div style="width:240px;clip-path:inset(4% 4% 4% 4%)"><div style="margin:-2% -2%">${SN(250)}</div></div><div style="position:absolute;inset:0;display:grid;place-items:center;pointer-events:none"><div style="width:240px;height:94px;outline:14px solid #F5F5F3;outline-offset:-6px"></div></div>`)}
+${err('Trocar textos ou a versão.',`<div style="position:relative">${SN(240)}<span style="position:absolute;left:100px;bottom:15px;background:#A3A5A8;font:400 11px/1 var(--f);padding:2px 4px 2px 0">CDS-AI · v3.2</span></div>`)}
+${err('Maior que o logo do cliente.',`<div class="col" style="gap:14px;align-items:center"><span class="mt" style="font-size:11px;border:1px solid #000;padding:4px 8px">LOGO CLIENTE</span>${SN(250)}</div>`)}
+${err('Colado em outro selo ou botão.',`<div class="fx" style="align-items:center">${SN(190)}<span class="mt" style="background:#000;color:${P};padding:12px 14px;font-size:11px">FALE CONOSCO</span></div>`)}
+${err('Fundo de baixo contraste.',SN(240),'#D4D4D2')}
+${err('Em produto que a CHOSING não fez.',`<div class="col" style="gap:12px;align-items:center"><span class="sm" style="font-size:13px">[produto de terceiros]</span>${SN(220)}</div>`)}
 </div></div></div>`);
 /* 07 código */
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
