@@ -7,3 +7,22 @@
 .gs-r4{--a:-12deg;animation-delay:.06s}.gs-r5{--a:-8deg;animation-delay:.03s}.gs-r6{--a:-4deg}
 @keyframes gs-fan{0%,18%{rotate:0deg}42%,74%{rotate:var(--a)}100%{rotate:0deg}}
 @media (prefers-reduced-motion:reduce){.gs-r{animation:none}}
+
+/* Página com fundo branco (só este case): textos, linhas e header em versão clara. */
+html:has(.case--light),body:has(.case--light){background:#fff}
+.case--light{--text-dim:#6B6B6B;background:#fff;color:#0A0A0A}
+.case--light .cz-intro__name,.case--light .cz-about__p:first-child,.case--light .cz-credits__r dd{color:#0A0A0A}
+.case--light .cz-credits__l{border-top-color:#0A0A0A}
+.case--light .cz-credits__r{border-bottom-color:#D4D4D2}
+.case--light .cz-tile,.case--light .cz-intro__media{background:#F5F5F3}
+.case--light .case-cta__title,.case--light .case-also__eyebrow,.case--light .case-also__title{color:#0A0A0A}
+/* botão da demonstração invertido no fundo branco (mesma troca que a MSE Naval usa) */
+.case--light .case-cta .cta-final__cta{background:#000;color:#fff;border:1.5px solid #000}
+@media (hover:hover){.case--light .case-cta .cta-final__cta:hover{background:#fff;color:#0a0a0a;border-color:#000}}
+.case--light .case-cta .cta-final__cta .arrow::after{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='square' stroke-linejoin='miter'><path d='M7 17 L17 7 M9 7 H17 V15'/></svg>")}
+.case--light .case-cta .cta-final__cta:hover .arrow::after{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='2.2' stroke-linecap='square' stroke-linejoin='miter'><path d='M7 17 L17 7 M9 7 H17 V15'/></svg>")}
+/* sem "Veja também": respiro antes do rodapé */
+.case--light .case-cta{margin-bottom:clamp(120px,16vh,240px)}
+/* ficha do projeto sem a linha de cima e sem a linha depois da última linha */
+.case--light .cz-credits__l{border-top:0}
+.case--light .cz-credits__r:last-child{border-bottom:0}
