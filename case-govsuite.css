@@ -58,6 +58,5 @@ html:has(.case--light),body:has(.case--light){background:#fff}
 .gs-ph1{animation-delay:-.5s!important}.gs-ph2{animation-delay:1.5s!important;object-position:50% 30%}
 .gs-ph3{animation-delay:3.5s!important;object-position:50% 45%}.gs-ph4{animation-delay:5.5s!important}
 @keyframes gs-ph{0%{opacity:0}6.25%,25%{opacity:1}31.25%,100%{opacity:0}}
-.gs-photos::after{content:"";position:absolute;inset:0;background:rgba(3,4,14,.5);z-index:1}
-.cz-tile.gs-photos>.gs-wm{inset:auto;left:50%;top:50%;width:57.4%;height:auto;object-fit:contain;translate:-50% -50%;z-index:2}
+.cz-tile.gs-photos>.gs-wm{inset:auto;left:50%;top:50%;width:57.4%;height:auto;object-fit:contain;translate:-50% -50%;z-index:2;filter:drop-shadow(0 2px 14px rgba(3,4,14,.45))}
 @media (prefers-reduced-motion:reduce){.cz-tile.gs-photos>.gs-ph{animation:none}.cz-tile.gs-photos>.gs-ph1{opacity:1}}
