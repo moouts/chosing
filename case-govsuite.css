@@ -60,3 +60,6 @@ html:has(.case--light),body:has(.case--light){background:#fff}
 @keyframes gs-ph{0%{opacity:0}6.25%,25%{opacity:1}31.25%,100%{opacity:0}}
 .cz-tile.gs-photos>.gs-wm{inset:auto;left:50%;top:50%;width:57.4%;height:auto;object-fit:contain;translate:-50% -50%;z-index:2;filter:drop-shadow(0 2px 14px rgba(3,4,14,.45))}
 @media (prefers-reduced-motion:reduce){.cz-tile.gs-photos>.gs-ph{animation:none}.cz-tile.gs-photos>.gs-ph1{opacity:1}}
+/* caneca menor: a foto inteira, centralizada, sobre o mesmo azul do fundo dela */
+.gs-mug,.case--light .gs-mug{background:#121C40}
+.cz-tile.gs-mug>img{inset:auto;left:50%;top:50%;width:auto;height:108%;aspect-ratio:1200/1000;object-fit:contain;translate:-50% -50%}
