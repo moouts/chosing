@@ -3,8 +3,8 @@
 .gs-sym{background:#0F1C43}
 .gs-sym__svg{position:absolute;left:50%;top:50%;height:42%;width:auto;aspect-ratio:1;overflow:visible;fill:#F8FAFC;translate:-50% -38%}
 .gs-r{transform-box:view-box;transform-origin:0 0}
-/* anima uma vez a cada entrada na tela (classe .is-in posta pelo script da página) */
-.gs-sym.is-in .gs-r{animation:gs-fan 2.6s cubic-bezier(.22,1,.36,1) both}
+/* leque em loop enquanto o card está na tela (classe .is-in posta e tirada pelo script da página) */
+.gs-sym.is-in .gs-r{animation:gs-fan 3.2s cubic-bezier(.22,1,.36,1) infinite both}
 .gs-sym__svg>polygon:first-child{transform-box:view-box;transform-origin:0 100%}
 .gs-sym.is-in .gs-sym__svg>polygon:first-child{animation:gs-tri .7s cubic-bezier(.16,1,.3,1) both}
 @keyframes gs-tri{from{scale:.86;opacity:0}to{scale:1;opacity:1}}
