@@ -1,7 +1,7 @@
 /* GovSuite — tile vivo do símbolo: triângulo e seis raios que abrem em leque a partir do mesmo vértice
    (o raio de cima gira −24° e o de baixo −4°, com 30 ms entre eles, como no manual da marca). */
 .gs-sym{background:#0F1C43}
-.gs-sym__svg{position:absolute;left:50%;top:50%;height:42%;width:auto;aspect-ratio:1;overflow:visible;fill:#F8FAFC;translate:-50% -38%}
+.gs-sym__svg{position:absolute;left:50%;top:50%;height:32%;width:auto;aspect-ratio:1;overflow:visible;fill:#F8FAFC;translate:-50% -38%}
 .gs-r{transform-box:view-box;transform-origin:0 0}
 /* leque em loop enquanto o card está na tela (classe .is-in posta e tirada pelo script da página) */
 .gs-sym.is-in .gs-r{animation:gs-fan 3.2s cubic-bezier(.22,1,.36,1) infinite both}
