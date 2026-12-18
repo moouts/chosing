@@ -36,8 +36,8 @@ html:has(.case--light),body:has(.case--light){background:#fff}
 .cz-intro__stack{display:flex;flex-direction:column;gap:clamp(12px,1.4vw,20px);min-width:0}
 .cz-intro__media.gs-glass{aspect-ratio:16/9}
 .case--light .cz-intro__media.gs-glass{background:#E2E2E4}
-/* símbolo menor dentro do card: o vídeo ocupa 40% da largura, centralizado, no mesmo cinza do fundo do vídeo */
-.cz-intro__media.gs-glass>video{inset:auto;left:50%;top:50%;width:40%;height:auto;aspect-ratio:16/9;translate:-50% -50%;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent)}
+/* símbolo menor dentro do card: o vídeo ocupa 32% da largura, centralizado, no mesmo cinza do fundo do vídeo */
+.cz-intro__media.gs-glass>video{inset:auto;left:50%;top:50%;width:32%;height:auto;aspect-ratio:16/9;translate:-50% -50%;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent)}
 /* intro: GovTech acima do título */
 .case--light .cz-intro__tag{margin:0 0 20px}
 /* painel: a janela recortada sobre um fundo que troca entre as cores da paleta a cada 0,5 s */
