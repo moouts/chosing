@@ -40,8 +40,8 @@ html:has(.case--light),body:has(.case--light){background:#fff}
 .cz-intro__media.gs-glass>video{inset:auto;left:50%;top:50%;width:32%;height:auto;aspect-ratio:16/9;translate:-50% -50%;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent)}
 /* intro: GovTech acima do título */
 .case--light .cz-intro__tag{margin:0 0 20px}
-/* painel: a janela recortada sobre um fundo que troca entre as cores da paleta a cada 0,5 s */
-.gs-flash{background:#0F1C43;animation:gs-flash 5.5s step-end infinite}
+/* painel: a janela recortada sobre um fundo que troca entre as cores da paleta a cada 1 s */
+.gs-flash{background:#0F1C43;animation:gs-flash 11s step-end infinite}
 .case--light .gs-flash{background:#0F1C43}
 .cz-tile.gs-flash>img{inset:auto;left:8%;top:10.6667%;width:84%;height:89.3333%;object-fit:fill;border-radius:1.39% 1.39% 0 0/2.32% 2.32% 0 0}
 @keyframes gs-flash{
@@ -51,3 +51,13 @@ html:has(.case--light),body:has(.case--light){background:#fff}
 @media (prefers-reduced-motion:reduce){.gs-flash{animation:none}}
 /* tipografia: entrada ligada ao scroll (GSAP); a imagem cresce de dentro do recorte */
 .gs-type img{will-change:transform,clip-path}
+/* assinatura sobre fotos que se alternam (2 s cada, com fusão de 0,5 s) */
+.gs-photos{background:#03040E}
+.case--light .gs-photos{background:#03040E}
+.cz-tile.gs-photos>.gs-ph{opacity:0;animation:gs-ph 8s linear infinite both}
+.gs-ph1{animation-delay:-.5s!important}.gs-ph2{animation-delay:1.5s!important;object-position:50% 30%}
+.gs-ph3{animation-delay:3.5s!important;object-position:50% 45%}.gs-ph4{animation-delay:5.5s!important}
+@keyframes gs-ph{0%{opacity:0}6.25%,25%{opacity:1}31.25%,100%{opacity:0}}
+.gs-photos::after{content:"";position:absolute;inset:0;background:rgba(3,4,14,.5);z-index:1}
+.cz-tile.gs-photos>.gs-wm{inset:auto;left:50%;top:50%;width:57.4%;height:auto;object-fit:contain;translate:-50% -50%;z-index:2}
+@media (prefers-reduced-motion:reduce){.cz-tile.gs-photos>.gs-ph{animation:none}.cz-tile.gs-photos>.gs-ph1{opacity:1}}
